@@ -41,6 +41,17 @@ describe("placeTooltip", () => {
     expect(corner.arrow).toBe(10);
   });
 
+  it("starts at the window's edge when the tooltip is wider than the window", () => {
+    const at = placeTooltip(
+      { left: 300, top: 300, width: 20, height: 20 },
+      { width: 500, height: 30 },
+      {
+        width: 400,
+      },
+    );
+    expect(at.left).toBe(6);
+  });
+
   it("waits for a mouse and not for the keyboard", () => {
     expect(tooltipDelay(true)).toBe(0);
     expect(tooltipDelay(false)).toBe(350);
@@ -101,11 +112,111 @@ describe("TooltipLayer", () => {
     expect(tip()).toBeVisible();
   });
 
-  it("takes the title away so the browser does not show its own beside it", () => {
+  it("takes the title away while hovered so the browser does not show its own beside it", () => {
     const { explained } = setup();
     fireEvent.mouseOver(explained);
     expect(explained).not.toHaveAttribute("title");
-    expect(explained).toHaveAttribute("data-tip", "Reads the repository again");
+    after(400);
+    fireEvent.mouseOut(explained, { relatedTarget: document.body });
+    expect(explained).toHaveAttribute("title", "Reads the repository again");
+    expect(explained).not.toHaveAttribute("data-tip");
+  });
+
+  it("keeps the title away after Escape while the pointer still rests on the control", () => {
+    const { explained } = setup();
+    fireEvent.mouseOver(explained);
+    after(400);
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(tip()).toBeNull();
+    expect(explained).not.toHaveAttribute("title");
+    fireEvent.mouseOut(explained, { relatedTarget: document.body });
+    expect(explained).toHaveAttribute("title", "Reads the repository again");
+  });
+
+  it("shows no text once the app has removed the title", () => {
+    function Control({ hint }: { hint?: string }) {
+      return (
+        <div>
+          <TooltipLayer />
+          <button type="button" title={hint}>
+            Reload
+          </button>
+        </div>
+      );
+    }
+    const { rerender } = render(<Control hint="Old hint" />);
+    const button = screen.getByRole("button", { name: "Reload" });
+    fireEvent.mouseOver(button);
+    after(400);
+    expect(tip()).toHaveTextContent("Old hint");
+    fireEvent.mouseOut(button, { relatedTarget: document.body });
+    rerender(<Control />);
+    fireEvent.mouseOver(button);
+    after(400);
+    expect(tip()).toBeNull();
+    expect(button).not.toHaveAttribute("title");
+  });
+
+  it("shows the new text once the app has changed the title", () => {
+    function Control({ hint }: { hint: string }) {
+      return (
+        <div>
+          <TooltipLayer />
+          <button type="button" title={hint}>
+            Reload
+          </button>
+        </div>
+      );
+    }
+    const { rerender } = render(<Control hint="Old hint" />);
+    const button = screen.getByRole("button", { name: "Reload" });
+    fireEvent.mouseOver(button);
+    after(400);
+    // Changed while hovered: the new title is the app's and is not overwritten on leaving.
+    rerender(<Control hint="New hint" />);
+    fireEvent.mouseOut(button, { relatedTarget: document.body });
+    expect(button).toHaveAttribute("title", "New hint");
+    fireEvent.mouseOver(button);
+    after(400);
+    expect(tip()).toHaveTextContent("New hint");
+  });
+
+  it("still reaches a titled control nested inside the hovered one", () => {
+    render(
+      <div>
+        <TooltipLayer />
+        <div title="Outer">
+          <button type="button" title="Inner">
+            Inner control
+          </button>
+        </div>
+      </div>,
+    );
+    const outer = screen.getByTitle("Outer");
+    const inner = screen.getByRole("button", { name: "Inner control" });
+    fireEvent.mouseOver(outer);
+    after(400);
+    expect(tip()).toHaveTextContent("Outer");
+    fireEvent.mouseOut(outer, { relatedTarget: inner });
+    fireEvent.mouseOver(inner);
+    after(400);
+    expect(tip()).toHaveTextContent("Inner");
+    // The pointer is still inside the outer one: the browser would show its title otherwise.
+    expect(outer).not.toHaveAttribute("title");
+    fireEvent.mouseOut(inner, { relatedTarget: document.body });
+    expect(outer).toHaveAttribute("title", "Outer");
+    expect(inner).toHaveAttribute("title", "Inner");
+  });
+
+  it("gives a title taken by the keyboard back when the focus moves on", async () => {
+    jest.useRealTimers();
+    const { icon } = setup();
+    await userEvent.tab();
+    await userEvent.tab();
+    expect(await screen.findByRole("tooltip")).toHaveTextContent("Settings");
+    expect(icon).not.toHaveAttribute("title");
+    await userEvent.tab();
+    expect(icon).toHaveAttribute("title", "Settings");
   });
 
   it("says nothing about a control with nothing to say", () => {
@@ -140,6 +251,60 @@ describe("TooltipLayer", () => {
     expect(icon).not.toHaveAttribute("aria-describedby");
   });
 
+  describe("placement after render", () => {
+    const sizes = { width: 120, height: 28 };
+    let anchorBox = { left: 1000, top: 40, width: 24, height: 24 };
+    beforeEach(() => {
+      jest.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockImplementation(function (
+        this: HTMLElement,
+      ) {
+        return this.getAttribute("role") === "tooltip" ? sizes.width : 0;
+      });
+      jest.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockImplementation(function (
+        this: HTMLElement,
+      ) {
+        return this.getAttribute("role") === "tooltip" ? sizes.height : 0;
+      });
+      jest.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (
+        this: HTMLElement,
+      ) {
+        const box =
+          this.tagName === "BUTTON" ? anchorBox : { left: 0, top: 0, width: 0, height: 0 };
+        return { ...box, right: box.left + box.width, bottom: box.top + box.height } as DOMRect;
+      });
+      anchorBox = { left: 1000, top: 40, width: 24, height: 24 };
+    });
+    afterEach(() => jest.restoreAllMocks());
+
+    it("measures the rendered tooltip for the keyboard's zero delay, not a size of nothing", () => {
+      const { explained } = setup();
+      act(() => {
+        explained.focus();
+      });
+      fireEvent.focusIn(explained);
+      after(0);
+      // A 120 px tooltip at the 1024 px window's right edge: 1024 - 120 - 6.
+      expect(tip()).toHaveAttribute("data-ready", "yes");
+      expect(tip()!.style.left).toBe(`${window.innerWidth - sizes.width - 6}px`);
+      expect(tip()).toHaveAttribute("data-pos", "bottom");
+    });
+
+    it("is placed again when its control has moved at the end of an animation", () => {
+      const { explained } = setup();
+      fireEvent.mouseOver(explained);
+      after(400);
+      expect(tip()!.style.left).toBe(`${window.innerWidth - sizes.width - 6}px`);
+      // A sheet slides in: the control ends 400 px further left and lower.
+      anchorBox = { left: 600, top: 300, width: 24, height: 24 };
+      act(() => {
+        document.body.dispatchEvent(new Event("animationend", { bubbles: true }));
+      });
+      expect(tip()!.style.left).toBe(`${600 + 12 - sizes.width / 2}px`);
+      expect(tip()!.style.top).toBe(`${300 - sizes.height - 8}px`);
+      expect(tip()).toHaveAttribute("data-pos", "top");
+    });
+  });
+
   it.each([
     ["the mouse leaves", (el: HTMLElement) => fireEvent.mouseOut(el, { relatedTarget: null })],
     ["focus moves on", (el: HTMLElement) => fireEvent.focusOut(el)],
@@ -147,7 +312,7 @@ describe("TooltipLayer", () => {
     ["something scrolls", () => fireEvent.scroll(document)],
     ["the control is pressed", (el: HTMLElement) => fireEvent.mouseDown(el)],
     ["the window resizes", () => fireEvent(window, new Event("resize"))],
-  ])("goes away when %s, and the control no longer points at it", (_, act_) => {
+  ])("goes away when %s, and the control stops pointing at it", (_, act_) => {
     const { explained } = setup();
     fireEvent.mouseOver(explained);
     after(400);

@@ -1,0 +1,412 @@
+{
+  "bg": {
+    "ground": {
+      "$type": "color",
+      "$value": "{ref.color.slate.16}",
+      "$description": "Page background behind every surface."
+    },
+    "sunken": {
+      "$type": "color",
+      "$value": "{ref.color.slate.18}",
+      "$description": "A hollow in a surface: an input, code, a track, and a second band."
+    },
+    "surface": {
+      "$type": "color",
+      "$value": "{ref.color.slate.21}",
+      "$description": "Panel on the page background."
+    },
+    "raised": {
+      "$type": "color",
+      "$value": "{ref.color.slate.24}",
+      "$description": "A card or a control on a panel, and the selected option of a segment, chip, page number or tile."
+    },
+    "float": {
+      "$type": "color",
+      "$value": "{ref.color.slate.28}",
+      "$description": "Menu, popover and sheet above the page."
+    },
+    "hover": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": {
+          "$ref": "#/ref/color/slate/94/$value/components"
+        },
+        "alpha": 0.06,
+        "hex": {
+          "$ref": "#/ref/color/slate/94/$value/hex"
+        }
+      },
+      "$description": "Hovered row, item or quiet control, laid over its background."
+    },
+    "selected": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": {
+          "$ref": "#/ref/color/blue/70/$value/components"
+        },
+        "alpha": 0.14,
+        "hex": {
+          "$ref": "#/ref/color/blue/70/$value/hex"
+        }
+      },
+      "$description": "The selected row of a list or a table; a selected control is raised instead."
+    }
+  },
+  "fg": {
+    "default": {
+      "$type": "color",
+      "$value": "{ref.color.slate.94}",
+      "$description": "Primary text."
+    },
+    "secondary": {
+      "$type": "color",
+      "$value": "{ref.color.slate.82}",
+      "$description": "Secondary text, such as lead paragraphs and quiet controls."
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "{ref.color.slate.72}",
+      "$description": "Meta text, captions and placeholders; the quietest colour that still counts as text."
+    },
+    "faint": {
+      "$type": "color",
+      "$value": "{ref.color.slate.45}",
+      "$description": "Decoration only; never the only carrier of information."
+    },
+    "on-fill": {
+      "$type": "color",
+      "$value": "{ref.color.slate.16}",
+      "$description": "Text and icons on every full intent fill."
+    }
+  },
+  "border": {
+    "default": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": {
+          "$ref": "#/ref/color/slate/80/$value/components"
+        },
+        "alpha": 0.12,
+        "hex": {
+          "$ref": "#/ref/color/slate/80/$value/hex"
+        }
+      },
+      "$description": "Hairline division inside one surface, and the edge of a button; decoration without a contrast target."
+    },
+    "strong": {
+      "$type": "color",
+      "$value": "{ref.color.slate.60}",
+      "$description": "Outline of inputs, selects and other fields, at 3:1 against every opaque background."
+    }
+  },
+  "intent": {
+    "signal": {
+      "$type": "color",
+      "$value": "{ref.color.blue.70}",
+      "$description": "Interactive fill, icon, selection bar and dot."
+    },
+    "signal-wash": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": {
+          "$ref": "#/ref/color/blue/70/$value/components"
+        },
+        "alpha": 0.16,
+        "hex": {
+          "$ref": "#/ref/color/blue/70/$value/hex"
+        }
+      },
+      "$description": "Quiet background for interactive and open states, such as a badge or a notice."
+    },
+    "signal-text": {
+      "$type": "color",
+      "$value": "{ref.color.blue.80}",
+      "$description": "Text and links in the signal colour, on the ground and on its own wash."
+    },
+    "ok": {
+      "$type": "color",
+      "$value": "{ref.color.green.75}",
+      "$description": "Success fill and icon colour for success and done states: dots, meters, solid badges."
+    },
+    "ok-wash": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": {
+          "$ref": "#/ref/color/green/75/$value/components"
+        },
+        "alpha": 0.16,
+        "hex": {
+          "$ref": "#/ref/color/green/75/$value/hex"
+        }
+      },
+      "$description": "Quiet background for success and done states, such as a badge or a notice."
+    },
+    "ok-text": {
+      "$type": "color",
+      "$value": "{ref.color.green.80}",
+      "$description": "Text for success and done states, on the page and on its own wash."
+    },
+    "warn": {
+      "$type": "color",
+      "$value": "{ref.color.orange.75}",
+      "$description": "Warning fill and icon colour for warning and due-soon states: dots, meters, solid badges."
+    },
+    "warn-wash": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": {
+          "$ref": "#/ref/color/orange/75/$value/components"
+        },
+        "alpha": 0.16,
+        "hex": {
+          "$ref": "#/ref/color/orange/75/$value/hex"
+        }
+      },
+      "$description": "Quiet background for warning and due-soon states, such as a badge or a notice."
+    },
+    "warn-text": {
+      "$type": "color",
+      "$value": "{ref.color.orange.80}",
+      "$description": "Text for warning and due-soon states, on the page and on its own wash."
+    },
+    "plan": {
+      "$type": "color",
+      "$value": "{ref.color.yellow.80}",
+      "$description": "Planned fill and icon colour for planned states: dots, meters, solid badges."
+    },
+    "plan-wash": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": {
+          "$ref": "#/ref/color/yellow/80/$value/components"
+        },
+        "alpha": 0.16,
+        "hex": {
+          "$ref": "#/ref/color/yellow/80/$value/hex"
+        }
+      },
+      "$description": "Quiet background for planned states, such as a badge or a notice."
+    },
+    "plan-text": {
+      "$type": "color",
+      "$value": "{ref.color.yellow.85}",
+      "$description": "Text for planned states, on the page and on its own wash."
+    },
+    "bad": {
+      "$type": "color",
+      "$value": "{ref.color.red.70}",
+      "$description": "Error fill and icon colour for error, failure and overdue states: dots, meters, solid badges."
+    },
+    "bad-wash": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": {
+          "$ref": "#/ref/color/red/70/$value/components"
+        },
+        "alpha": 0.16,
+        "hex": {
+          "$ref": "#/ref/color/red/70/$value/hex"
+        }
+      },
+      "$description": "Quiet background for error, failure and overdue states, such as a badge or a notice."
+    },
+    "bad-text": {
+      "$type": "color",
+      "$value": "{ref.color.red.80}",
+      "$description": "Text for error, failure and overdue states, on the page and on its own wash."
+    }
+  },
+  "series": {
+    "1": {
+      "$type": "color",
+      "$value": "{ref.color.azure.65}",
+      "$description": "Categorical colour 1 of data series and identities; never an intent."
+    },
+    "2": {
+      "$type": "color",
+      "$value": "{ref.color.green.80}",
+      "$description": "Categorical colour 2 of data series and identities; never an intent."
+    },
+    "3": {
+      "$type": "color",
+      "$value": "{ref.color.violet.80}",
+      "$description": "Categorical colour 3 of data series and identities; never an intent."
+    },
+    "4": {
+      "$type": "color",
+      "$value": "{ref.color.pink.60}",
+      "$description": "Categorical colour 4 of data series and identities; never an intent."
+    }
+  },
+  "focus": {
+    "ring": {
+      "$type": "color",
+      "$value": "{ref.color.blue.75}",
+      "$description": "The one keyboard focus indicator, measured at its offset against every background."
+    }
+  },
+  "overlay": {
+    "scrim": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": {
+          "$ref": "#/ref/color/slate/10/$value/components"
+        },
+        "alpha": 0.64,
+        "hex": {
+          "$ref": "#/ref/color/slate/10/$value/hex"
+        }
+      },
+      "$description": "Backdrop behind modal layers."
+    }
+  },
+  "shadow": {
+    "raised": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 1,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 2,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          },
+          "color": {
+            "colorSpace": "oklch",
+            "components": [0, 0, "none"],
+            "alpha": 0.4,
+            "hex": "#000000"
+          }
+        }
+      ],
+      "$description": "Shadow for the raised depth."
+    },
+    "float": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 8,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 24,
+            "unit": "px"
+          },
+          "spread": {
+            "value": -8,
+            "unit": "px"
+          },
+          "color": {
+            "colorSpace": "oklch",
+            "components": [0, 0, "none"],
+            "alpha": 0.55,
+            "hex": "#000000"
+          }
+        },
+        {
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 2,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 6,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          },
+          "color": {
+            "colorSpace": "oklch",
+            "components": [0, 0, "none"],
+            "alpha": 0.35,
+            "hex": "#000000"
+          }
+        }
+      ],
+      "$description": "Shadow for the float depth."
+    },
+    "overlay": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 24,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 64,
+            "unit": "px"
+          },
+          "spread": {
+            "value": -16,
+            "unit": "px"
+          },
+          "color": {
+            "colorSpace": "oklch",
+            "components": [0, 0, "none"],
+            "alpha": 0.7,
+            "hex": "#000000"
+          }
+        },
+        {
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 4,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 12,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          },
+          "color": {
+            "colorSpace": "oklch",
+            "components": [0, 0, "none"],
+            "alpha": 0.4,
+            "hex": "#000000"
+          }
+        }
+      ],
+      "$description": "Shadow for the overlay depth."
+    }
+  }
+}

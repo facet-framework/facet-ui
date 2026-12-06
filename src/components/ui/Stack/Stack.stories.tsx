@@ -3,7 +3,8 @@ import StackWithLogic from ".";
 import Text from "../Text";
 
 const meta: Meta<typeof StackWithLogic> = {
-  title: "Primitives/Stack",
+  title: "Deprecated/Stack",
+  tags: ["deprecated"],
   component: StackWithLogic,
   parameters: {
     docs: {

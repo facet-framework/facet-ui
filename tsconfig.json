@@ -3,15 +3,17 @@
   "compilerOptions": {
     "outDir": "dist",
     "types": ["jest", "@testing-library/jest-dom", "node"],
-    "noEmit": true
+    "noEmit": true,
+    "paths": {
+      "@facet-tools/ui": ["./src/index.ts"],
+      "@facet-tools/ui/primitives": ["./src/primitives.ts"]
+    }
   },
   "include": [
     "src/**/*.ts",
     "src/**/*.tsx",
     ".storybook/**/*.ts",
     ".storybook/**/*.tsx",
-    ".storybook-facet/**/*.ts",
-    ".storybook-facet/**/*.tsx",
     "tsup.config.ts",
     "tsup.standalone.config.ts",
     "jest.config.ts"

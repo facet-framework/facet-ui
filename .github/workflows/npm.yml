@@ -82,5 +82,5 @@ jobs:
           node-version: 24
           package-manager-cache: false
       - run: npm install --global npm@11.19.0
-      - name: Stage the package for npm approval
-        run: sh scripts/release-npm-publish.sh "${TAG#v}" "$RUNNER_TEMP/facet-ui"
+      - name: Stage packages for npm approval
+        run: sh scripts/release-npm-publish.sh "${TAG#v}" "$RUNNER_TEMP/facet-ui" release-source

@@ -2,7 +2,8 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import TextWithLogic from ".";
 
 const meta: Meta<typeof TextWithLogic> = {
-  title: "Primitives/Text",
+  title: "Deprecated/Text",
+  tags: ["deprecated"],
   component: TextWithLogic,
   parameters: {
     docs: {

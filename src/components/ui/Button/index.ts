@@ -1,8 +1,4 @@
-import Button from "./Button";
-import { withButtonLogic } from "./Button.hoc";
+import { ButtonControl } from "./Button";
 
-export default withButtonLogic(Button);
-
+export default ButtonControl;
 export * from "./Button";
-export * from "./Button.hoc";
-export { Button };

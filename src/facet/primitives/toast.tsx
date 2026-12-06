@@ -1,4 +1,6 @@
 import {
+  forwardRef,
+  type Ref,
   useCallback,
   useEffect,
   useId,
@@ -7,6 +9,7 @@ import {
   type CSSProperties,
   type ReactNode,
 } from "react";
+import { type DomProps, mergeClassNames } from "../../component-dom";
 import { useText } from "../i18n/TextProvider";
 import { Icon } from "./Icon";
 import { OverlayLayer, useOverlay } from "./overlayHost";
@@ -20,7 +23,7 @@ export const TOAST_EXIT_MS = 240;
 export const TOAST_UNDONE_MS = 3000;
 const TICK_MS = 250;
 
-export type ToastProps = {
+export type ToastProps = DomProps & {
   /** The confirmation or notice. */
   children: ReactNode;
   tone?: "neutral" | "ok" | "bad";
@@ -52,17 +55,24 @@ export type ToastProps = {
  * calls `onExpire` and is gone, and "Undo" with it. The remaining time shows as a draining bar
  * and as whole seconds, so it stays visible when motion is reduced.
  */
-export function Toast({
-  children,
-  tone = "neutral",
-  onUndo,
-  irreversible,
-  duration = 8,
-  onExpire,
-  onDismissed,
-  undoneText,
-  action,
-}: ToastProps) {
+export const Toast = forwardRef(ToastRender);
+
+function ToastRender(
+  {
+    children,
+    tone = "neutral",
+    onUndo,
+    irreversible,
+    duration = 8,
+    onExpire,
+    onDismissed,
+    undoneText,
+    action,
+    className,
+    ...rest
+  }: ToastProps,
+  forwardedRef: Ref<HTMLDivElement>,
+) {
   const { t } = useText();
   const restId = useId();
   const timed = duration != null;
@@ -136,10 +146,12 @@ export function Toast({
   if (undone) {
     return (
       <div
-        className="t-toast"
+        ref={forwardedRef}
+        className={mergeClassNames("t-toast", className)}
         role="status"
         data-tone={tone}
         data-leaving={phase === "leaving" ? "true" : undefined}
+        {...rest}
       >
         <Icon name="rotateLeft" size={16} />
         <span>{undoneText ?? t("primitives.toast.undone")}</span>
@@ -149,7 +161,8 @@ export function Toast({
   const withUndo = !!onUndo && !irreversible && running;
   return (
     <div
-      className="t-toast"
+      ref={forwardedRef}
+      className={mergeClassNames("t-toast", className)}
       role="status"
       data-tone={tone}
       data-leaving={phase === "leaving" ? "true" : undefined}
@@ -159,6 +172,7 @@ export function Toast({
       onPointerLeave={release}
       onFocus={hold}
       onBlur={release}
+      {...rest}
     >
       <Icon name={icon} size={16} className={tone === "neutral" ? undefined : `t-${tone}`} />
       <span className="t-toast__text">{children}</span>
@@ -192,7 +206,7 @@ export function Toast({
   );
 }
 
-export type ToastRegionProps = {
+export type ToastRegionProps = DomProps & {
   /** The toasts, newest last. */
   children?: ReactNode;
   /** In the page flow instead of fixed at the bottom of the viewport (stories, patterns). */
@@ -204,7 +218,12 @@ export type ToastRegionProps = {
  * raised inside a panel or sheet still sits at the bottom of the viewport. It adds no live
  * region (each toast is one) and is only as large as its toasts, so it covers nothing else.
  */
-export function ToastRegion({ children, inline }: ToastRegionProps) {
+export const ToastRegion = forwardRef(ToastRegionRender);
+
+function ToastRegionRender(
+  { children, inline, className, ...rest }: ToastRegionProps,
+  forwardedRef: Ref<HTMLDivElement>,
+) {
   const { markerRef, host, shown } = useOverlay(true, undefined, {
     modal: false,
     portal: !inline,
@@ -213,8 +232,13 @@ export function ToastRegion({ children, inline }: ToastRegionProps) {
     <OverlayLayer markerRef={markerRef} host={host} portal={!inline}>
       {shown ? (
         <div
-          className={inline ? "t-toast-region t-toast-region--inline" : "t-toast-region"}
+          ref={forwardedRef}
+          className={mergeClassNames(
+            inline ? "t-toast-region t-toast-region--inline" : "t-toast-region",
+            className,
+          )}
           data-testid="toast-region"
+          {...rest}
         >
           {children}
         </div>

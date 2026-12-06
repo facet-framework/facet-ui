@@ -1,0 +1,100 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Grid, Icon, Row, Stack, Surface, Text } from "../../../src/facet";
+import pkg from "../../../package.json";
+import { navigate } from "../../navigate";
+import { docsComponents } from "../../docs";
+import { CodeBlock } from "../../blocks/CodeBlock";
+import { FacetMark } from "../../blocks/FacetMark";
+
+export const install = `npm install ${pkg.name}@${pkg.version} react react-dom`;
+
+export const usage = `import "${pkg.name}/styles.css";
+import { AppShell, TextProvider } from "${pkg.name}";
+
+<TextProvider locale="en">
+  <AppShell theme={{ theme: "facet", mode: "dark" }}>…</AppShell>
+</TextProvider>
+`;
+
+export const ways = [
+  {
+    icon: "layers",
+    title: "Foundations",
+    line: "Colour, type, space, motion and states.",
+    path: "?path=/docs/foundations-overview--docs",
+  },
+  {
+    icon: "diamond",
+    title: "Tokens",
+    line: "The 87 public roles and their values.",
+    path: "?path=/docs/tokens-reference--docs",
+  },
+  {
+    icon: "grid",
+    title: "Components",
+    line: "The building blocks, grouped by task.",
+    path: "?path=/docs/components-overview--docs",
+  },
+  {
+    icon: "flow",
+    title: "Patterns",
+    line: "Components working together in a flow.",
+    path: "?path=/docs/patterns-overview--docs",
+  },
+];
+
+export const H1 = docsComponents.h1;
+
+<Meta title="Introduction/Welcome" />
+
+<header className="facet-intro__head">
+  <FacetMark size={44} />
+  <H1>FACET Design System</H1>
+  <Text
+    as="p"
+    variant="meta"
+    tone="muted"
+    mono
+    className="facet-intro__package"
+  >{`${pkg.name}@${pkg.version}`}</Text>
+</header>
+
+<Text as="p" variant="body" tone="secondary" className="facet-intro__lead">
+  {"React components and design tokens for FACET apps, in dark and light."}
+</Text>
+
+<Grid min={200} gap={3} className="facet-intro__ways sb-unstyled">
+  {ways.map((way) => (
+    <a
+      key={way.title}
+      href={way.path}
+      className="facet-intro__way sb-unstyled"
+      onClick={(event) => {
+        event.preventDefault();
+        navigate(way.path);
+      }}
+    >
+      <Surface variant="raised" className="facet-intro__card">
+        <Stack gap={2}>
+          <Row gap={2}>
+            <Icon name={way.icon} size={18} />
+            <Text variant="heading">{way.title}</Text>
+          </Row>
+          <Text variant="base" tone="secondary">
+            {way.line}
+          </Text>
+        </Stack>
+      </Surface>
+    </a>
+  ))}
+</Grid>
+
+## Install
+
+<CodeBlock code={install} />
+
+<CodeBlock code={usage} />
+
+The type is IBM Plex Sans and IBM Plex Mono, for example from `@fontsource/ibm-plex-sans` and
+`@fontsource/ibm-plex-mono`. [Get started](?path=/docs/introduction-get-started--docs) builds a
+first page step by step.

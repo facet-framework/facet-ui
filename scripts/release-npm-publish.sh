@@ -1,37 +1,37 @@
 #!/bin/sh
-# Stage the verified tarball for npm approval through trusted publishing.
+# Stage the verified tarballs for npm approval through trusted publishing.
 set -eu
 
 fail() { printf 'release-npm-publish: %s\n' "$*" >&2; exit 2; }
-[ "$#" -eq 2 ] || fail 'usage: release-npm-publish.sh VERSION DIST'
+[ "$#" -ge 2 ] && [ "$#" -le 3 ] || fail 'usage: release-npm-publish.sh VERSION DIST [SOURCE]'
 here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 version=$1
+. "$here/release-packages.sh"
+if [ "$#" -eq 3 ]; then release_packages_for_source "$3"; fi
 sh "$here/release-assets-check.sh" "$version" "$2"
 cd -- "$2"
-tarball="./facet-tools-ui-$version.tgz"
-package="@facet-tools/ui@$version"
-metadata=$(tar -xOzf "$tarball" package/package.json) || fail 'cannot read the package manifest'
-printf '%s\n' "$metadata" | jq -e --arg version "$version" '
-  .name == "@facet-tools/ui" and .version == $version' >/dev/null ||
-  fail "tarball manifest does not describe $package"
-
 scratch=$(mktemp -d)
 trap 'rm -rf -- "$scratch"' EXIT
 trap 'exit 2' HUP INT TERM
-openssl dgst -sha512 -binary -out "$scratch/digest" "$tarball" || fail "cannot compute integrity for $package"
-digest=$(openssl base64 -A -in "$scratch/digest") || fail "cannot encode integrity for $package"
-integrity="sha512-$digest"
 err="$scratch/npm-error"
 registry=https://registry.npmjs.org
-if found=$(npm view "$package" dist.integrity --registry "$registry" 2>"$err"); then
-  if [ "$found" = "$integrity" ]; then
+pending=""
+# Check all registry versions before staging any package.
+for name in $release_packages; do
+  package="@facet-tools/$name@$version"
+  tarball="./facet-tools-$name-$version.tgz"
+  openssl dgst -sha512 -binary -out "$scratch/digest" "$tarball" ||
+    fail "cannot compute integrity for $package"
+  digest=$(openssl base64 -A -in "$scratch/digest") || fail "cannot encode integrity for $package"
+  if found=$(npm view "$package" dist.integrity --registry "$registry" 2>"$err"); then
+    [ "$found" = "sha512-$digest" ] || fail "$package is published with different or missing integrity"
     echo "release-npm-publish: $package is already published with this tarball; skipped"
-    exit 0
+  elif grep -Fxq 'npm error code E404' "$err"; then
+    pending="$pending $name"
+  else
+    fail "cannot query $package: $(cat "$err")"
   fi
-  fail "$package is published with different or missing integrity"
-elif ! grep -Fxq 'npm error code E404' "$err"; then
-  fail "cannot query $package: $(cat "$err")"
-fi
+done
 
 # Candidates through the first stable version use latest, as do stable releases.
 case "$version" in
@@ -39,11 +39,16 @@ case "$version" in
   *-*) tag=next ;;
   *) tag=latest ;;
 esac
-if npm stage publish "$tarball" --access public --provenance --tag "$tag" --registry "$registry" 2>"$err"; then
-  cat "$err" >&2
-  echo "release-npm-publish: $package staged with dist-tag $tag, awaiting approval on npmjs.com"
-elif grep -Fxq 'npm error code E409' "$err" && grep -Fq 'Cannot publish over previously staged version' "$err"; then
-  echo "release-npm-publish: $package staged earlier, tag fixed at staging; awaiting approval on npmjs.com"
-else
-  fail "cannot stage $package: $(cat "$err")"
-fi
+# Stage dependencies first so they can be approved before their consumers.
+for name in $pending; do
+  package="@facet-tools/$name@$version"
+  tarball="./facet-tools-$name-$version.tgz"
+  if npm stage publish "$tarball" --access public --provenance --tag "$tag" --registry "$registry" 2>"$err"; then
+    cat "$err" >&2
+    echo "release-npm-publish: $package staged with dist-tag $tag, awaiting approval on npmjs.com"
+  elif grep -Fxq 'npm error code E409' "$err" && grep -Fq 'Cannot publish over previously staged version' "$err"; then
+    echo "release-npm-publish: $package staged earlier, tag fixed at staging; awaiting approval on npmjs.com"
+  else
+    fail "cannot stage $package: $(cat "$err")"
+  fi
+done

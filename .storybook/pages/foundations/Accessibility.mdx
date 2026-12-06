@@ -1,0 +1,48 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Field, TextInput } from "../../../src/facet";
+import source from "../../../docs/accessibility.md?raw";
+import { DoDont } from "../../blocks/DoDont";
+import { DocMarkdown } from "../../blocks/DocMarkdown";
+import { ContrastReport, ForcedColorsTable } from "../../blocks/foundations";
+
+<Meta title="Foundations/Accessibility" />
+
+# Accessibility
+
+The token build measures every text and background pair in both modes, forced colours hand every
+role to the system, and each component has a contract that tests hold it to. Every story in this
+Storybook fails on an axe violation.
+
+## Contrast
+
+Text needs 4.5:1, controls, icons and the focus ring 3:1. These are the pairs the build measured.
+
+<ContrastReport />
+
+## Forced colours
+
+Under `forced-colors: active` the user's colours win. Each public role becomes a system colour;
+depth comes from borders, and a selected option carries a `Highlight` outline.
+
+<ForcedColorsTable />
+
+## Do and don’t
+
+<DoDont
+  rule="Every input has a visible label"
+  why="A placeholder disappears as soon as the reader types; the label stays and names the field for a screen reader."
+  do={{
+    caption: "The label stands above the input.",
+    render: () => (
+      <Field label="Name">{(id) => <TextInput id={id} placeholder="Ada Lovelace" />}</Field>
+    ),
+  }}
+  dont={{
+    caption: "Only a placeholder names the input.",
+    render: () => <TextInput aria-label="Name" placeholder="Name" />,
+  }}
+/>
+
+## The component contract
+
+<DocMarkdown source={source} base="docs" skipTitle />

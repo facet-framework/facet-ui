@@ -11,7 +11,8 @@ class InputError extends Error {
 import ErrorStateWithLogic from ".";
 
 const meta: Meta<typeof ErrorStateWithLogic> = {
-  title: "FACET UI/ErrorState",
+  title: "Deprecated/ErrorState",
+  tags: ["deprecated"],
   component: ErrorStateWithLogic,
   parameters: {
     docs: {

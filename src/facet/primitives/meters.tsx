@@ -1,11 +1,13 @@
-import type { ReactNode } from "react";
+import { forwardRef, type Ref, type ReactNode } from "react";
+import { type DomProps } from "../../component-dom";
 import { useText } from "../i18n/TextProvider";
+import { type Measure } from "./charts";
 
 const cx = (...parts: (string | false | null | undefined)[]) => parts.filter(Boolean).join(" ");
 
-export type RingMeterProps = {
+export type RingMeterProps = DomProps & {
   /** A share between 0 and 1. `null` is not measured: a dashed ring and a dash, never zero. */
-  value: number | null;
+  value: Measure;
   /** The accessible name, e.g. "Scenarios with a test". */
   label: string;
   /** Text in the middle; the whole percent of `value` by default. */
@@ -22,15 +24,22 @@ export type RingMeterProps = {
  * statement. It is a `meter` like the bar `Meter`, for places where a figure
  * stands on its own, e.g. at the head of a card.
  */
-export function RingMeter({
-  value,
-  label,
-  display,
-  valueText,
-  tone = "signal",
-  size = 96,
-  stroke = 8,
-}: RingMeterProps) {
+export const RingMeter = forwardRef(RingMeterRender);
+
+function RingMeterRender(
+  {
+    value,
+    label,
+    display,
+    valueText,
+    tone = "signal",
+    size = 96,
+    stroke = 8,
+    className,
+    ...rest
+  }: RingMeterProps,
+  forwardedRef: Ref<HTMLDivElement>,
+) {
   const { t } = useText();
   const measured = value != null && Number.isFinite(value);
   const share = measured ? Math.max(0, Math.min(1, value)) : 0;
@@ -41,7 +50,8 @@ export function RingMeter({
   const centre = size / 2;
   return (
     <div
-      className={cx("t-ring", !measured && "t-ring--unmeasured")}
+      ref={forwardedRef}
+      className={cx("t-ring", !measured && "t-ring--unmeasured", className)}
       role="meter"
       aria-label={label}
       aria-valuemin={0}
@@ -53,6 +63,7 @@ export function RingMeter({
           : t("primitives.meter.unmeasured")
       }
       style={{ width: size, height: size }}
+      {...rest}
     >
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-hidden="true">
         <circle
@@ -70,7 +81,7 @@ export function RingMeter({
             r={radius}
             strokeDasharray={`${dash.toFixed(2)} ${(circumference - dash).toFixed(2)}`}
             transform={`rotate(-90 ${centre} ${centre})`}
-            style={{ strokeWidth: stroke, stroke: `var(--t-${tone})` }}
+            style={{ strokeWidth: stroke, stroke: `var(--t-intent-${tone})` }}
           />
         ) : null}
       </svg>

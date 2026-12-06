@@ -1,0 +1,9 @@
+const name = '--t-fg-default'
+const style = { paddingInline: 'var(--t-space-sm)', columnGap: `var(--t-space-sm)` }
+const element = <div style={style} data-name="--t-border-default" />
+const fallback = `var(--t-fg-default, ${value("var(--t-fg-secondary)")}) var(--t-border-default)`
+node.style.getPropertyValue('--t-fg-default')
+expect(read()).toBe("var(--t-fg-default)")
+const dynamic = `var(--t-${tone})`
+const issue = "var(--t-dur-1, 120ms) var(--t-dots)"
+// --t-ink remains here for documentation.

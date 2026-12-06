@@ -1,0 +1,42 @@
+import { Canvas, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "../../../src/facet/patterns/FilterSort.stories";
+import { PatternGuide } from "../../blocks/PatternGuide";
+
+<Meta of={Stories} />
+
+# Browse a collection
+
+The reader looks for one item in a long list and needs search, filters, sorting and paging that behave the same everywhere.
+
+<Canvas of={Stories.Flow} />
+
+<PatternGuide
+  solution={[
+    "`Collection` is the frame: toolbar above, optional distribution band, the body, pagination below.",
+    "`CollectionToolbar` holds the search field and the facets; `Reset` clears both. It has no sort control where a table header exists.",
+    "Sorting is a click on the column header: it toggles ascending and descending and is announced with `aria-sort`. `sortRows` puts unmeasured values last in both directions.",
+    "The caller filters and sorts; `DataTable` shows the rows it is given. `Pagination` moves between pages, and its range is a polite live region that says what the filter left.",
+    "`Collection` also draws every other state of the list: loading, empty, empty after filtering and error. Pass `state` and the matching content, and see [empty and error states](?path=/docs/patterns-loading-empty-error-and-offline--docs).",
+  ]}
+  whenNot={[
+    "For fewer than about ten rows; show them all.",
+    "For free-text search across a whole product; use a search page with results.",
+    "For a list that is not tabular; use `ListRow` with a view switch.",
+  ]}
+  dos={[
+    "Show the count of each facet, so the reader knows what a filter leaves.",
+    "Keep the toolbar in place while the list changes.",
+    "Offer a reset on a list that is empty after filtering.",
+  ]}
+  donts={[
+    "Do not build a list frame of your own for a single screen.",
+    "Do not page a list of a few rows.",
+    "Do not hide the sort direction; `DataTable` shows it in the header.",
+    "Do not add a separate sort menu next to a table that has sortable headers.",
+  ]}
+  keyboard={[
+    "Tab reaches the search field, each facet, the table headers and the pager in reading order.",
+    "Enter or Space on a column header sorts by it.",
+  ]}
+  components={["Collection", "CollectionToolbar", "DataTable", "Pagination"]}
+/>

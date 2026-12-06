@@ -2,7 +2,8 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import ButtonWithLogic from ".";
 
 const meta: Meta<typeof ButtonWithLogic> = {
-  title: "Atoms/Button",
+  title: "Deprecated/Button",
+  tags: ["deprecated"],
   component: ButtonWithLogic,
   parameters: {
     docs: {

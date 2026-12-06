@@ -1,0 +1,14 @@
+{
+  "breakpoint": {
+    "medium": {
+      "$type": "dimension",
+      "$value": "{ref.breakpoint.768px}",
+      "$description": "First width of the medium class; narrower viewports are compact."
+    },
+    "wide": {
+      "$type": "dimension",
+      "$value": "{ref.breakpoint.1024px}",
+      "$description": "First width of the wide class."
+    }
+  }
+}

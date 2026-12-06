@@ -1,8 +1,4 @@
-import Text from "./Text";
-import { withTextLogic } from "./Text.hoc";
+import { TextControl } from "./Text";
 
-export default withTextLogic(Text);
-
+export default TextControl;
 export * from "./Text";
-export * from "./Text.hoc";
-export { Text };

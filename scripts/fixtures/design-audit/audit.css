@@ -1,0 +1,25 @@
+/* #abcdef rgb(10 10 10)
+   --comment: 17px 10s var(--t-comment); */
+/* prettier-ignore */
+:root {
+  --t-brand: #AbC 2px 100ms;
+  --local: #AABBCC rgba(1, 2, 3, 0.5) 1rem 1s;
+}
+/* prettier-ignore */
+#012345:hover {
+  color: #aBcD;
+  background: linear-gradient(#AABBCCDD, rgb(1 2 3), hsl(1 2% 3%), hsla(1, 2%, 3%, 0.5));
+  border-color: oklch(50% 0.1 20) oklab(50% 0 0) lab(50% 0 0) lch(50% 0 0) color(srgb 0 0 0);
+  padding: 0px -0rem 0.0em .5em -2px 1REM 0 1vh;
+  transition-duration: 0ms, 0.25s;
+  color: var( --t-brand , var(--t-fallback, #aabbcc));
+  outline-color: var(--t-brand);
+  background-color: var(--obsolete);
+  content: "fake; --quoted: 44px; }";
+  background-image: url(example-7px.svg);
+}
+@media (min-width: 800px) {
+  .nested:hover {
+    margin: calc(100% - 2em);
+  }
+}

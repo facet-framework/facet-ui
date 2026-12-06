@@ -1,0 +1,49 @@
+{
+  "chart": {
+    "axis-label": {
+      "$type": "color",
+      "$value": "{fg.muted}",
+      "$description": "Tick labels and axis titles of a chart, at the contrast of muted text on every chart background."
+    },
+    "axis-line": {
+      "$type": "color",
+      "$value": "{border.default}",
+      "$description": "The baseline of a chart; a hairline inside one surface."
+    },
+    "grid": {
+      "$type": "color",
+      "$value": "{border.default}",
+      "$description": "Grid lines behind the data of a chart; a hairline inside one surface."
+    },
+    "crosshair": {
+      "$type": "color",
+      "$value": "{border.default}",
+      "$description": "The guide line that follows the pointer over a chart."
+    },
+    "unmeasured": {
+      "$type": "color",
+      "$value": "{border.strong}",
+      "$description": "Outline and hatching of a mark that was not measured, at 3:1 against every chart background."
+    },
+    "tooltip-bg": {
+      "$type": "color",
+      "$value": "{bg.inverse}",
+      "$description": "Surface of the tooltip that reads out a chart position."
+    },
+    "tooltip-fg": {
+      "$type": "color",
+      "$value": "{fg.inverse}",
+      "$description": "Text on the chart tooltip."
+    },
+    "grid-width": {
+      "$type": "dimension",
+      "$value": "{size.hairline}",
+      "$description": "Stroke width of grid lines, the axis line and the crosshair."
+    },
+    "mark-width": {
+      "$type": "dimension",
+      "$value": "{size.rule}",
+      "$description": "Stroke width of a data line."
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "name": "@facet-tools/stylelint-config",
+  "version": "0.1.0-rc.4",
+  "description": "Stylelint rules for the FACET design system.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/facet-framework/facet-ui.git",
+    "directory": "packages/stylelint-config"
+  },
+  "type": "module",
+  "files": [
+    "*.mjs",
+    "LICENSE",
+    "README.md"
+  ],
+  "exports": {
+    ".": "./index.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "stylelint": "^16.0.0"
+  },
+  "dependencies": {
+    "@facet-tools/design-tokens": "workspace:*",
+    "color-name": "^2.0.0",
+    "postcss-value-parser": "^4.2.0"
+  }
+}

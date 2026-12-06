@@ -1,0 +1,50 @@
+name: Proposal (RFC)
+description: Propose a new component, token, role or a breaking change to the design system.
+title: "RFC: "
+labels: ["rfc"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - New component
+        - New token or role
+        - Change to an existing token or component API
+        - Deprecation or removal
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What a product cannot do today, with a synthetic example. Name the existing components and roles you tried first.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: The name (following the naming grammar), the API or token values, and the states it has. For a token, give the role it fills and the contrast pairs it needs.
+    validations:
+      required: true
+  - type: textarea
+    id: accessibility
+    attributes:
+      label: Accessibility and modes
+      description: Keyboard use, names read by assistive technology, and behaviour in the dark and light modes and with forced colours.
+    validations:
+      required: true
+  - type: textarea
+    id: compatibility
+    attributes:
+      label: Compatibility
+      description: What breaks for existing users, the version step you expect (see docs/design-system/governance.md) and, for a deprecation, the replacement.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+    validations:
+      required: false

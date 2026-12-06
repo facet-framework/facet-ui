@@ -1,0 +1,92 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Columns, Surface } from "../../../src/facet";
+import { DoDont } from "../../blocks/DoDont";
+import { BreakpointScale, ContainerScale, LayoutScale } from "../../blocks/foundations";
+import { IndexList } from "../../blocks/IndexList";
+
+<Meta title="Foundations/Layout and breakpoints" />
+
+# Layout and breakpoints
+
+Content widths and container classes let a layout follow the space it has, not the window. Two
+breakpoints start the medium and the wide class; anything narrower is compact.
+
+## Content widths
+
+<LayoutScale />
+
+`--t-layout-chrome-height` is the height of the fixed bars at the top. The shell measures its bars
+and sets it, so sticky content and scroll padding leave them free.
+
+## Container classes
+
+The app, the page, the head of the shell, every grid cell and any element with `t-container` is a
+size container. A container query reads the nearest one.
+
+<ContainerScale />
+
+## Breakpoints
+
+A custom property cannot appear in a media query, so the breakpoints are constants of
+`@facet-tools/ui/tokens`, not CSS tokens.
+
+<BreakpointScale />
+
+## When to use which
+
+- `layout-width-text` is the column of running text and of a form; `layout-width-reading` is
+  records and wide content; `layout-width-max` is the widest a page grows.
+- Use a container query for a card, a list or a pane; use a media query only for the page frame.
+- The shell switches between its desktop and its phone layout at the medium width.
+- Design the compact class first and add from medium up.
+
+## Do and don’t
+
+<DoDont
+  rule="Let the container decide"
+  why="A part of the page lives in panes and slots of any width; a fixed width breaks in all but one of them."
+  do={{
+    caption: "Columns follow the width of their container.",
+    render: () => (
+      <div className="t-container" style={{ inlineSize: "100%" }}>
+        <Columns layout="main-side">
+          <Surface variant="raised">Main</Surface>
+          <Surface variant="raised">Side</Surface>
+        </Columns>
+      </div>
+    ),
+  }}
+  dont={{
+    caption: "A column with a fixed pixel width.",
+    render: () => (
+      <Surface variant="raised" style={{ inlineSize: "420px" }}>
+        Main
+      </Surface>
+    ),
+  }}
+/>
+
+## Rules
+
+- Cap a page with `Page variant` or a `t-width-*` class instead of a pixel width.
+- Do not add a width of your own to a media or container query; a test holds every width to the
+  constants.
+- Do not hide a feature below medium; change its layout.
+
+## Related
+
+<IndexList
+  label="Related"
+  items={[
+    {
+      title: "Columns",
+      sub: "Columns that follow their container.",
+      path: "?path=/docs/components-layout-columns--docs",
+    },
+    {
+      title: "Templates",
+      sub: "Page layouts at three widths.",
+      path: "?path=/docs/templates-overview--docs",
+    },
+  ]}
+/>

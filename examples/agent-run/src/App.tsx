@@ -118,7 +118,7 @@ export function App() {
               <Segment
                 label="Replay speed"
                 value={c.speed}
-                onChange={c.setSpeed}
+                onValueChange={c.setSpeed}
                 options={[
                   { value: "1", label: "1×" },
                   { value: "4", label: "4×" },
@@ -161,7 +161,7 @@ export function App() {
         />
       }
     >
-      <Page width="wide">
+      <Page variant="wide">
         <Stack gap={6}>
           <Grid min={180} gap={4} fit>
             <Surface>
@@ -225,7 +225,7 @@ export function App() {
                       <Avatar
                         name={a.name}
                         size={26}
-                        busy={snap.active.some((x) => x.agent === a.id)}
+                        loading={snap.active.some((x) => x.agent === a.id)}
                       />
                       {a.name}
                     </Row>
@@ -271,7 +271,7 @@ export function App() {
                           <Avatar
                             name={a.name}
                             size={40}
-                            busy={!!now}
+                            loading={!!now}
                             status={now ? "signal" : doneMine === mine.length ? "ok" : undefined}
                           />
                           <Stack gap={0}>

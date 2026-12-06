@@ -1,0 +1,93 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Stack, Surface, Text } from "../../../src/facet";
+import { DoDont } from "../../blocks/DoDont";
+import { LineScale, RadiusScale } from "../../blocks/foundations";
+import { IndexList } from "../../blocks/IndexList";
+
+<Meta title="Foundations/Radius and borders" />
+
+# Radius and borders
+
+Four radius roles round corners from 6 px to a pill. Two size roles draw every border, rule and
+ring.
+
+## Radius
+
+<RadiusScale />
+
+## Line widths
+
+<LineScale />
+
+## When to use which
+
+- `radius-control` rounds controls, chips, badges and small cards; `radius-panel` panels, cards and
+  popovers; `radius-sheet` sheets and dialogs.
+- `radius-pill` is fully round: pills, dots and thin marks such as a bar or an indicator.
+- `size-hairline` is the border width. `size-rule` is a strong edge, a selection bar and a data
+  line.
+- A nested shape is never rounder than the shape around it.
+
+## Do and don’t
+
+<DoDont
+  rule="No decorative borders"
+  why="A line separates two things; a border around content that needs no separation is noise."
+  do={{
+    caption: "The surface carries its own quiet edge.",
+    render: () => <Surface>Three records need a decision.</Surface>,
+  }}
+  dont={{
+    caption: "A strong border drawn around the surface.",
+    render: () => (
+      <Surface style={{ border: "var(--t-size-rule) solid var(--t-border-strong)" }}>
+        Three records need a decision.
+      </Surface>
+    ),
+  }}
+/>
+
+<DoDont
+  rule="One card, not a card in a card"
+  why="Each nested edge adds a frame without adding meaning; group inside a surface with space."
+  do={{
+    caption: "One surface, the parts separated by space.",
+    render: () => (
+      <Surface>
+        <Stack gap={3}>
+          <Text variant="heading">Coverage</Text>
+          <Text tone="secondary">30 of 42 records are backed.</Text>
+        </Stack>
+      </Surface>
+    ),
+  }}
+  dont={{
+    caption: "A raised card nested inside a surface.",
+    render: () => (
+      <Surface>
+        <Stack gap={3}>
+          <Text variant="heading">Coverage</Text>
+          <Surface variant="raised">30 of 42 records are backed.</Surface>
+        </Stack>
+      </Surface>
+    ),
+  }}
+/>
+
+## Related
+
+<IndexList
+  label="Related"
+  items={[
+    {
+      title: "Surface",
+      sub: "A panel that lifts content off the page.",
+      path: "?path=/docs/components-layout-surface--docs",
+    },
+    {
+      title: "Elevation and layers",
+      sub: "Shadows and the order of layers.",
+      path: "?path=/docs/foundations-elevation-and-layers--docs",
+    },
+  ]}
+/>

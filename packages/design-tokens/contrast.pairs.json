@@ -1,0 +1,309 @@
+{
+  "$description": "Every foreground and background pair the components draw, with its minimum WCAG 2.x ratio (ADR 0001, decision 7). The build measures each pair in every theme and mode and fails when one is below its target. Translucent roles are composited over the background they sit on. A pair without a target is measured for information only.",
+  "targets": {
+    "text": 4.5,
+    "non-text": 3
+  },
+  "seriesDistance": {
+    "$description": "Minimum OKLab distance between categorical series colours under Machado (2009) simulation at full severity. Adjacent series sit side by side in a chart, so they must stay further apart than any other pair. The values sit below today's lowest measurements (adjacent: 0.108 tritan; any pair: 0.039 tritan) so the build fails only when a series colour moves closer.",
+    "count": 4,
+    "adjacent": {
+      "normal": 0.1,
+      "deutan": 0.08,
+      "protan": 0.08,
+      "tritan": 0.08
+    },
+    "any": {
+      "normal": 0.08,
+      "deutan": 0.05,
+      "protan": 0.05,
+      "tritan": 0.03
+    }
+  },
+  "lists": {
+    "intent": ["signal", "ok", "warn", "plan", "bad"],
+    "n": ["1", "2", "3", "4"],
+    "fill": ["signal", "bad"]
+  },
+  "backgrounds": {
+    "opaque": ["bg-ground", "bg-sunken", "bg-surface", "bg-raised", "bg-float"],
+    "state-under": ["bg-ground", "bg-surface", "bg-raised", "bg-float"],
+    "chart": ["bg-ground", "bg-surface", "bg-raised"],
+    "grounds": [
+      "@opaque",
+      "bg-ground-translucent over bg-ground",
+      "bg-ground-translucent over bg-surface",
+      "bg-ground-translucent over bg-raised",
+      "bg-hover over @state-under",
+      "bg-pressed over @state-under",
+      "bg-selected over @state-under"
+    ],
+    "pyramid": [
+      "intent-signal-wash over bg-raised",
+      "bg-hover over intent-signal-wash over bg-raised",
+      "bg-selected over intent-signal-wash over bg-raised"
+    ],
+    "states-sunken": [
+      "bg-hover over bg-sunken",
+      "bg-pressed over bg-sunken",
+      "bg-selected over bg-sunken"
+    ],
+    "selected": [
+      "bg-selected over @state-under",
+      "bg-selected over bg-sunken",
+      "bg-hover over bg-selected over @state-under"
+    ]
+  },
+  "pairs": [
+    {
+      "group": "text",
+      "$description": "Running text on every background it can stand on, including chrome and row states.",
+      "foreground": ["fg-default", "fg-secondary", "fg-muted"],
+      "background": ["@grounds"],
+      "target": "text"
+    },
+    {
+      "group": "intent-text",
+      "$description": "Intent text on the page, on its own wash, and body text inside that wash.",
+      "foreground": ["intent-{intent}-text"],
+      "background": ["@opaque", "intent-{intent}-wash over @opaque"],
+      "target": "text"
+    },
+    {
+      "group": "intent-text",
+      "$description": "Body text inside an intent wash, such as a notice.",
+      "foreground": ["fg-default"],
+      "background": ["intent-{intent}-wash over @opaque"],
+      "target": "text"
+    },
+    {
+      "group": "intent-text",
+      "$description": "Selected text in signal colour, such as a pressed button or a checked chip.",
+      "foreground": ["intent-signal-text"],
+      "background": ["bg-selected over @state-under"],
+      "target": "text"
+    },
+    {
+      "group": "on-fill",
+      "$description": "Text and icons on a solid intent fill, such as a primary button.",
+      "foreground": ["fg-on-fill"],
+      "background": ["intent-{intent}"],
+      "target": "text"
+    },
+    {
+      "group": "text",
+      "$description": "Tooltip and toast text.",
+      "foreground": ["fg-inverse"],
+      "background": ["bg-inverse"],
+      "target": "text"
+    },
+    {
+      "group": "text",
+      "$description": "Selected text in panels and code wells.",
+      "foreground": ["fg-default"],
+      "background": ["bg-selection over bg-surface", "bg-selection over bg-sunken"],
+      "target": "text"
+    },
+    {
+      "group": "text",
+      "$description": "Pyramid layers at rest, hovered and selected: their name, value and meta line.",
+      "foreground": ["fg-default", "fg-secondary"],
+      "background": ["@pyramid"],
+      "target": "text"
+    },
+    {
+      "group": "outline",
+      "$description": "The edge of a selected pyramid layer.",
+      "foreground": ["intent-signal"],
+      "background": ["bg-selected over intent-signal-wash over bg-raised"],
+      "target": "non-text"
+    },
+    {
+      "group": "outline",
+      "$description": "A hovered quiet button inside a toast, outlined in the inverse text colour.",
+      "foreground": ["fg-inverse"],
+      "background": ["bg-inverse"],
+      "target": "non-text"
+    },
+    {
+      "group": "focus",
+      "$description": "The focus ring inside a toast, drawn in the inverse text colour.",
+      "foreground": ["fg-inverse"],
+      "background": ["bg-inverse"],
+      "target": "non-text"
+    },
+    {
+      "group": "non-text",
+      "$description": "Intent fills as icons, dots, meters and solid badges.",
+      "foreground": ["intent-{intent}"],
+      "background": ["@opaque"],
+      "target": "non-text"
+    },
+    {
+      "group": "outline",
+      "$description": "Outlines of inputs, selects and other fields.",
+      "foreground": ["border-strong"],
+      "background": ["@opaque"],
+      "target": "non-text"
+    },
+    {
+      "group": "outline",
+      "$description": "The edge of a selected row against its own background.",
+      "foreground": ["intent-signal"],
+      "background": ["bg-selected over @state-under"],
+      "target": "non-text"
+    },
+    {
+      "group": "focus",
+      "$description": "The focus ring at its offset, on every background and state around a control.",
+      "foreground": ["focus-ring"],
+      "background": ["@grounds"],
+      "target": "non-text"
+    },
+    {
+      "group": "focus",
+      "$description": "The focus ring at its offset inside an intent wash, such as a notice.",
+      "foreground": ["focus-ring"],
+      "background": ["intent-{intent}-wash over @opaque"],
+      "target": "non-text"
+    },
+    {
+      "group": "series",
+      "$description": "Data series as graphical objects on chart backgrounds.",
+      "foreground": ["series-{n}"],
+      "background": ["@chart"],
+      "target": "non-text"
+    },
+    {
+      "group": "chart-text",
+      "$description": "Tick labels and axis titles on chart backgrounds.",
+      "foreground": ["chart-axis-label"],
+      "background": ["@chart"],
+      "target": "text"
+    },
+    {
+      "group": "chart-text",
+      "$description": "The chart tooltip text on its surface.",
+      "foreground": ["chart-tooltip-fg"],
+      "background": ["chart-tooltip-bg"],
+      "target": "text"
+    },
+    {
+      "group": "state",
+      "$description": "Text of a selected control on the selected surface, at rest and hovered or pressed (a selected item keeps the hover wash when pressed), also inside a sunken track such as a segment.",
+      "foreground": ["fg-selected"],
+      "background": ["@selected"],
+      "target": "text"
+    },
+    {
+      "group": "state",
+      "$description": "Text of a control inside a sunken track on the hover, pressed and selected washes; quiet text steps up to fg-default on hover and press.",
+      "foreground": ["fg-default", "fg-secondary"],
+      "background": ["@states-sunken"],
+      "target": "text"
+    },
+    {
+      "group": "state",
+      "$description": "Row text on a selected row while it is hovered or pressed: a selected item keeps the hover wash when pressed.",
+      "foreground": ["fg-default", "fg-secondary"],
+      "background": ["bg-hover over bg-selected over @state-under"],
+      "target": "text"
+    },
+    {
+      "group": "state",
+      "$description": "Label of a solid button while it is hovered or pressed: the hover and pressed washes lie over the fill.",
+      "foreground": ["fg-on-fill"],
+      "background": [
+        "intent-{fill}",
+        "bg-hover over intent-{fill}",
+        "bg-pressed over intent-{fill}"
+      ],
+      "target": "text"
+    },
+    {
+      "group": "state",
+      "$description": "Label of a danger button, at rest, hovered and pressed.",
+      "foreground": ["intent-bad-text"],
+      "background": ["bg-raised", "bg-hover over bg-raised", "bg-pressed over bg-raised"],
+      "target": "text"
+    },
+    {
+      "group": "state",
+      "$description": "The error message under a field.",
+      "foreground": ["fg-invalid"],
+      "background": ["@opaque"],
+      "target": "text"
+    },
+    {
+      "group": "outline",
+      "$description": "The outline of an invalid field, on every opaque background.",
+      "foreground": ["border-invalid"],
+      "background": ["@opaque"],
+      "target": "non-text"
+    },
+    {
+      "group": "outline",
+      "$description": "The selected edge and indicator against the selected surface, also inside a sunken track and while hovered.",
+      "foreground": ["intent-signal"],
+      "background": ["@selected"],
+      "target": "non-text"
+    },
+    {
+      "group": "focus",
+      "$description": "The inset focus ring on a selected item, at rest and hovered or pressed.",
+      "foreground": ["focus-ring"],
+      "background": ["@selected"],
+      "target": "non-text"
+    },
+    {
+      "group": "info",
+      "$description": "The read-only outline, which marks a field that cannot be changed, measured for information only.",
+      "foreground": ["border-readonly"],
+      "background": ["bg-sunken over bg-surface"]
+    },
+    {
+      "group": "chart-unmeasured",
+      "$description": "The outline and hatching of a mark that was not measured, on chart backgrounds.",
+      "foreground": ["chart-unmeasured"],
+      "background": ["@chart"],
+      "target": "non-text"
+    },
+    {
+      "group": "info",
+      "$description": "Decorative text, measured for information only.",
+      "foreground": ["fg-faint"],
+      "background": ["bg-surface", "bg-sunken"]
+    },
+    {
+      "group": "info",
+      "$description": "Disabled controls, which WCAG exempts, measured for information only.",
+      "foreground": ["fg-disabled"],
+      "background": ["bg-disabled over bg-surface", "bg-disabled over bg-raised"]
+    },
+    {
+      "group": "info",
+      "$description": "The disabled outline, measured for information only.",
+      "foreground": ["border-disabled"],
+      "background": ["bg-surface"]
+    },
+    {
+      "group": "info",
+      "$description": "Hairlines and the button edge, which are decoration, measured for information only.",
+      "foreground": ["border-default"],
+      "background": ["bg-surface", "bg-raised"]
+    },
+    {
+      "group": "info",
+      "$description": "A sunken well against its panel, measured for information only.",
+      "foreground": ["bg-sunken"],
+      "background": ["bg-surface"]
+    },
+    {
+      "group": "identity",
+      "$description": "Initials on an avatar: the text colour on the avatar's data colour at 24 % over every background it can stand on.",
+      "foreground": ["fg-default"],
+      "background": ["series-{n}@0.24 over @opaque"],
+      "target": "text"
+    }
+  ]
+}

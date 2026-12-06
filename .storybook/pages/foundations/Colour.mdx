@@ -1,0 +1,162 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Badge, Dot, Row, Text } from "../../../src/facet";
+import { DoDont } from "../../blocks/DoDont";
+import { ColourRoles } from "../../blocks/foundations";
+import { IndexList } from "../../blocks/IndexList";
+
+<Meta title="Foundations/Colour" />
+
+# Colour
+
+Colour is a role, never a value. The role says what a colour is for; the palette decides which
+colour that is. There is one palette, FACET, in a dark and a light mode.
+
+Each role below is painted twice, by the role itself in a dark and in a light scope. The values
+come from the token build, written as `oklch()`.
+
+## Surfaces
+
+From the page (`ground`) to the floating layer (`float`). `sunken` is a hollow such as a field or a
+code block; `hover` lies over a row or a quiet control; `selected` marks the chosen row of a list.
+
+<ColourRoles
+  names={[
+    "--t-bg-ground",
+    "--t-bg-sunken",
+    "--t-bg-surface",
+    "--t-bg-raised",
+    "--t-bg-float",
+    "--t-bg-hover",
+    "--t-bg-selected",
+  ]}
+/>
+
+## Text
+
+`default` is for reading, `secondary` and `muted` for supporting text. `faint` is decoration only,
+never the only carrier of information. `on-fill` sits on any full intent fill.
+
+<ColourRoles
+  names={["--t-fg-default", "--t-fg-secondary", "--t-fg-muted", "--t-fg-faint", "--t-fg-on-fill"]}
+/>
+
+## Lines and focus
+
+`border-default` separates parts of a surface and draws the hairline edge of a button, a select and
+a chip, whose fill, label or chevron already mark them. `border-strong` outlines a text field (input,
+text area, search) and an empty checkbox or switch track at 3:1 on every ground: nothing inside them
+names them, so their boundary has to be seen. `focus-ring` draws the keyboard focus.
+
+<ColourRoles
+  names={["--t-border-default", "--t-border-strong", "--t-focus-ring", "--t-overlay-scrim"]}
+/>
+
+## Signal and intent
+
+`signal` marks what is interactive or open. `ok`, `warn`, `plan` and `bad` carry a state. Each has a
+fill, a calm wash and a text tone that reads on the ground and on its own wash.
+
+<ColourRoles
+  names={["signal", "ok", "warn", "plan", "bad"].flatMap((intent) => [
+    `--t-intent-${intent}`,
+    `--t-intent-${intent}-wash`,
+    `--t-intent-${intent}-text`,
+  ])}
+/>
+
+The four data colours are on [Data visualisation](?path=/docs/foundations-data-visualisation--docs).
+
+## When to use which
+
+- Paint a page with `bg-ground`, a panel with `bg-surface`, a card or control on a panel with
+  `bg-raised`, a menu or sheet with `bg-float`.
+- A selected option of a segment, a chip, a page number or a tile is raised: `bg-raised` with
+  `shadow-raised`. A selected row keeps `bg-selected` and a bar in `intent-signal`.
+- Put coloured text on the ground or on its wash with the `-text` tone, never with the fill.
+- Use `intent-*` for a state and `series-*` for a person or a data series, never the other way
+  round.
+
+## Do and don’t
+
+<DoDont
+  rule="Take every colour from a role"
+  why="A role follows the mode and forced colours; a raw value is right in one mode at best."
+  do={{
+    caption: "Supporting text in the secondary role.",
+    render: () => <Text tone="secondary">Updated two days ago</Text>,
+  }}
+  dont={{
+    caption: "Supporting text in a hand-picked grey.",
+    render: () => <Text style={{ color: "gray" }}>Updated two days ago</Text>,
+  }}
+/>
+
+<DoDont
+  rule="An intent colour means a state"
+  why="Each intent says one thing; colour used for decoration weakens every place it means something."
+  do={{
+    caption: "Green says backed; a plain count stays neutral.",
+    render: () => (
+      <Row gap={2}>
+        <Badge tone="ok">backed</Badge>
+        <Badge>12 files</Badge>
+      </Row>
+    ),
+  }}
+  dont={{
+    caption: "A plain count in red, to catch the eye.",
+    render: () => <Badge tone="bad">12 files</Badge>,
+  }}
+/>
+
+<DoDont
+  rule="Never colour alone"
+  why="Some readers cannot tell the hues apart, and forced colours remove them; a word must say it too."
+  do={{
+    caption: "Each dot stands beside the name of its state.",
+    render: () => (
+      <Row gap={3}>
+        <Row gap={1}>
+          <Dot tone="ok" />
+          <Text>Backed</Text>
+        </Row>
+        <Row gap={1}>
+          <Dot tone="bad" />
+          <Text>Failed</Text>
+        </Row>
+      </Row>
+    ),
+  }}
+  dont={{
+    caption: "Two dots, told apart only by their hue.",
+    render: () => (
+      <Row gap={2}>
+        <Dot tone="ok" />
+        <Dot tone="bad" />
+      </Row>
+    ),
+  }}
+/>
+
+## Related
+
+<IndexList
+  label="Related"
+  items={[
+    {
+      title: "Accessibility",
+      sub: "Every text and background pair, measured in both modes.",
+      path: "?path=/docs/foundations-accessibility--docs",
+    },
+    {
+      title: "Token reference",
+      sub: "Every public role with its values.",
+      path: "?path=/docs/tokens-reference--docs",
+    },
+    {
+      title: "Interaction states",
+      sub: "How hover, selection and focus use these roles.",
+      path: "?path=/docs/foundations-interaction-states--docs",
+    },
+  ]}
+/>

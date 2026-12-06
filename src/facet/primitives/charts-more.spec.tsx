@@ -57,9 +57,11 @@ describe("BandChart", () => {
     expect(container.querySelector(".t-band__none")).not.toBeNull();
   });
 
-  it("writes a missing end as a dash when only the median is known", () => {
+  it("names a missing end as not measured when only the median is known", () => {
     render(<BandChart label="Age" min={null} max={null} median={4} />);
-    expect(screen.getByRole("img", { name: "Age: min – · median 4 · max –" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("img", { name: "Age: min not measured · median 4 · max not measured" }),
+    ).toBeInTheDocument();
   });
 });
 
@@ -70,7 +72,7 @@ describe("CalendarHeatmap", () => {
     { date: "2026-03-05", count: null },
   ];
 
-  it("fills a gapless grid, counts unlisted days as zero and outlines unmeasured ones", () => {
+  it("fills a gapless grid, counts unlisted days as zero and hatches unmeasured ones", () => {
     const { container } = render(
       <CalendarHeatmap label="Commits" days={days} from="2026-03-02" to="2026-03-08" />,
     );
@@ -81,7 +83,7 @@ describe("CalendarHeatmap", () => {
     expect(cells).toHaveLength(7);
     const unmeasured = container.querySelector('rect[data-date="2026-03-05"]')!;
     expect(unmeasured).toHaveClass("t-cal__day--unmeasured");
-    expect((unmeasured as SVGElement).style.fill).toBe("");
+    expect((unmeasured as SVGElement).style.fill).toMatch(/^url\(/);
     expect(unmeasured.querySelector("title")).toHaveTextContent("2026-03-05: not measured");
     const empty = container.querySelector('rect[data-date="2026-03-03"]')!;
     expect(empty.querySelector("title")).toHaveTextContent("2026-03-03: 0");
@@ -274,10 +276,11 @@ describe("Sunburst", () => {
     );
   });
 
-  it("colours categories past the fourth with mixes, never a repeat of the first", () => {
+  it("colours the first four categories with the four series colours, then repeats", () => {
     expect(categoryColor(0)).toBe("var(--t-series-1)");
-    expect(categoryColor(4)).toContain("var(--t-series-1) 55%, var(--t-series-2)");
-    expect(categoryColor(4)).not.toBe(categoryColor(0));
+    expect(categoryColor(3)).toBe("var(--t-series-4)");
+    expect(categoryColor(4)).toBe(categoryColor(0));
+    expect(categoryColor(7)).toBe("var(--t-series-4)");
   });
 });
 
@@ -292,6 +295,20 @@ describe("Treemap", () => {
       { x: 0, y: 0, w: 100, h: 50 },
     );
     expect(cells.map((c) => c.w * c.h)).toEqual([2500, 1250, 1250]);
+  });
+
+  it("splits a tall area across its height", () => {
+    const cells = layoutTreemap(
+      [
+        { key: "a", value: 3 },
+        { key: "b", value: 1 },
+      ],
+      { x: 0, y: 0, w: 40, h: 100 },
+    );
+    expect(cells).toEqual([
+      { key: "a", value: 3, x: 0, y: 0, w: 40, h: 75 },
+      { key: "b", value: 1, x: 0, y: 75, w: 40, h: 25 },
+    ]);
   });
 
   it("names each cell and makes it a toggle only when cells can be picked", async () => {
@@ -374,7 +391,7 @@ describe("ShareBar", () => {
     ).toBeInTheDocument();
     const segs = container.querySelectorAll<HTMLElement>(".t-share > span");
     expect(segs).toHaveLength(2);
-    expect(segs[0].style.background).toBe("var(--t-ok)");
+    expect(segs[0].style.background).toBe("var(--t-intent-ok)");
   });
 
   it("is named none and draws an empty track for a zero whole", () => {

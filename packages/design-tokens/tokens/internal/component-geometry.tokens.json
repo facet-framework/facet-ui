@@ -1,0 +1,781 @@
+{
+  "appbar": {
+    "$type": "dimension",
+    "command-height": {
+      "$value": {
+        "value": 36,
+        "unit": "px"
+      },
+      "$description": "Height for appbar command."
+    },
+    "command-min-width": {
+      "$value": {
+        "value": 120,
+        "unit": "px"
+      },
+      "$description": "Min width for appbar command."
+    },
+    "command-width": {
+      "$value": {
+        "value": 420,
+        "unit": "px"
+      },
+      "$description": "Width for appbar command."
+    },
+    "min-height": {
+      "$value": "{ref.space.56}",
+      "$description": "Min height for appbar."
+    }
+  },
+  "area-bar": {
+    "$type": "dimension",
+    "edge-fade": {
+      "$value": "{ref.space.40}",
+      "$description": "Length of the fade over the clipped edge of the tab strip."
+    },
+    "min-height": {
+      "$value": {
+        "value": 104,
+        "unit": "px"
+      },
+      "$description": "Min height for area bar."
+    },
+    "separator-height": {
+      "$value": "{ref.space.20}",
+      "$description": "Height for area bar separator."
+    },
+    "tab-inset": {
+      "$value": "{ref.space.12}",
+      "$description": "Inset shared by the tab strip divider, indicator and inline tabs."
+    },
+    "tab-min-height": {
+      "$value": "{ref.space.40}",
+      "$description": "Min height for area bar tab."
+    },
+    "tab-min-height-coarse": {
+      "$value": "{ref.space.44}",
+      "$description": "Minimum tab height on coarse pointer devices."
+    }
+  },
+  "avatar": {
+    "$type": "dimension",
+    "busy-outline-inset": {
+      "$value": "{ref.space.3}",
+      "$description": "Outline inset for avatar busy."
+    },
+    "status-size": {
+      "$value": "{ref.space.8}",
+      "$description": "Min height for avatar status."
+    }
+  },
+  "badge": {
+    "$type": "dimension",
+    "height": {
+      "$value": {
+        "value": 22,
+        "unit": "px"
+      },
+      "$description": "Height for badge."
+    },
+    "marker-size": {
+      "$value": "{ref.space.6}",
+      "$description": "Width and height of the badge status mark."
+    }
+  },
+  "band": {
+    "$type": "dimension",
+    "max-height": {
+      "$value": "{ref.space.96}",
+      "$description": "Max height for band."
+    }
+  },
+  "bars": {
+    "$type": "dimension",
+    "column-width": {
+      "$value": "{ref.space.80}",
+      "$description": "Column width for bars."
+    },
+    "fill-min-width": {
+      "$value": "{ref.space.2}",
+      "$description": "Min width for bars fill."
+    },
+    "row-min-height": {
+      "$value": {
+        "value": 30,
+        "unit": "px"
+      },
+      "$description": "Min height for bars row."
+    },
+    "track-height": {
+      "$value": "{ref.space.8}",
+      "$description": "Height for bars track."
+    }
+  },
+  "btn": {
+    "$type": "dimension",
+    "min-height": {
+      "$value": {
+        "value": 34,
+        "unit": "px"
+      },
+      "$description": "Min height for btn."
+    },
+    "small-min-height": {
+      "$value": "{ref.space.28}",
+      "$description": "Min height for btn small."
+    }
+  },
+  "chart": {
+    "$type": "dimension",
+    "legend-swatch-size": {
+      "$value": "{ref.space.12}",
+      "$description": "Height for chart legend swatch."
+    }
+  },
+  "checkbox": {
+    "$type": "dimension",
+    "box-size": {
+      "$value": {
+        "value": 18,
+        "unit": "px"
+      },
+      "$description": "Width and height of the checkbox's box."
+    },
+    "mark-size": {
+      "$value": "{ref.space.12}",
+      "$description": "Width and height of the check and the dash in the box."
+    },
+    "target-size": {
+      "$value": "{ref.space.24}",
+      "$description": "Width and height of the checkbox's target, the unseen input over the box (WCAG 2.5.8)."
+    }
+  },
+  "chip": {
+    "$type": "dimension",
+    "min-height": {
+      "$value": {
+        "value": 26,
+        "unit": "px"
+      },
+      "$description": "Min height for chip."
+    }
+  },
+  "cols-main-side": {
+    "$type": "dimension",
+    "column-width": {
+      "$value": {
+        "value": 280,
+        "unit": "px"
+      },
+      "$description": "Column width for cols main side."
+    },
+    "column-width-limit": {
+      "$value": {
+        "value": 360,
+        "unit": "px"
+      },
+      "$description": "Column width for cols main side."
+    }
+  },
+  "confirm": {
+    "$type": "dimension",
+    "outline-inset": {
+      "$value": "{ref.space.3}",
+      "$description": "Outline inset for confirm."
+    }
+  },
+  "crumbs": {
+    "$type": "dimension",
+    "caret-outset": {
+      "$value": "{ref.space.4}",
+      "$description": "How far the sibling caret's target reaches past its glyph chip on each side, so the target meets the minimum size without moving the separators."
+    },
+    "find-min-height": {
+      "$value": {
+        "value": 34,
+        "unit": "px"
+      },
+      "$description": "Min height for crumbs find."
+    },
+    "menu-max-height": {
+      "$value": {
+        "value": 420,
+        "unit": "px"
+      },
+      "$description": "Max height for crumbs menu."
+    },
+    "menu-max-width": {
+      "$value": {
+        "value": 360,
+        "unit": "px"
+      },
+      "$description": "Max width for crumbs menu."
+    },
+    "menu-viewport-gutter": {
+      "$value": "{ref.space.32}",
+      "$description": "Viewport gutter for crumbs menu."
+    },
+    "min-width": {
+      "$value": {
+        "value": 240,
+        "unit": "px"
+      },
+      "$description": "Min width for crumbs."
+    },
+    "mobile-menu-gap": {
+      "$value": "{ref.space.4}",
+      "$description": "Gap below the breadcrumb trail on a narrow viewport."
+    }
+  },
+  "dialog": {
+    "$type": "dimension",
+    "viewport-gutter": {
+      "$value": "{ref.space.32}",
+      "$description": "Viewport gutter for dialog."
+    },
+    "width": {
+      "$value": {
+        "value": 560,
+        "unit": "px"
+      },
+      "$description": "Width for dialog."
+    }
+  },
+  "dist": {
+    "$type": "dimension",
+    "band-height": {
+      "$value": "{ref.space.10}",
+      "$description": "Height for dist band."
+    },
+    "seg-min-width": {
+      "$value": "{ref.space.3}",
+      "$description": "Min width for dist seg."
+    }
+  },
+  "dot": {
+    "$type": "dimension",
+    "open-outline-width": {
+      "$value": {
+        "value": 1.5,
+        "unit": "px"
+      },
+      "$description": "Outline width for dot open."
+    },
+    "size": {
+      "$value": "{ref.space.8}",
+      "$description": "Height for dot."
+    }
+  },
+  "focus": {
+    "$type": "dimension",
+    "spread-inner": {
+      "$value": "{ref.space.3}",
+      "$description": "Spread of the inner focus ring."
+    },
+    "spread-outer": {
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "Spread of the outer focus ring."
+    }
+  },
+  "history": {
+    "$type": "dimension",
+    "foot-min-height": {
+      "$value": {
+        "value": 36,
+        "unit": "px"
+      },
+      "$description": "Min height for history foot."
+    }
+  },
+  "historynav": {
+    "$type": "dimension",
+    "block-start": {
+      "$value": "{ref.space.8}",
+      "$description": "Block start for historynav."
+    },
+    "viewport-gutter": {
+      "$value": "{ref.space.16}",
+      "$description": "Viewport gutter for historynav."
+    },
+    "width": {
+      "$value": {
+        "value": 380,
+        "unit": "px"
+      },
+      "$description": "Width for historynav."
+    }
+  },
+  "input": {
+    "$type": "dimension",
+    "min-height": {
+      "$value": {
+        "value": 38,
+        "unit": "px"
+      },
+      "$description": "Min height for input."
+    }
+  },
+  "kbd": {
+    "$type": "dimension",
+    "height": {
+      "$value": "{ref.space.20}",
+      "$description": "Height for kbd."
+    }
+  },
+  "linechart": {
+    "$type": "dimension",
+    "axis-width": {
+      "$value": "{ref.space.40}",
+      "$description": "Width for linechart axis."
+    },
+    "key-height": {
+      "$value": "{ref.space.8}",
+      "$description": "Height for linechart key: the box a short stroke of the series line is drawn in."
+    },
+    "key-width": {
+      "$value": "{ref.space.24}",
+      "$description": "Width for linechart key: long enough to show every forced-colours dash pattern once."
+    },
+    "x-height": {
+      "$value": {
+        "value": 18,
+        "unit": "px"
+      },
+      "$description": "Height for linechart x."
+    }
+  },
+  "loading": {
+    "$type": "dimension",
+    "min-height": {
+      "$value": "{ref.space.44}",
+      "$description": "Min height for loading."
+    }
+  },
+  "meter": {
+    "$type": "dimension",
+    "height": {
+      "$value": "{ref.space.6}",
+      "$description": "Height for meter."
+    },
+    "thin-height": {
+      "$value": "{ref.space.3}",
+      "$description": "Height for meter thin."
+    }
+  },
+  "motion": {
+    "$type": "dimension",
+    "distance-rise": {
+      "$value": "{ref.space.8}",
+      "$description": "Travel for rise."
+    }
+  },
+  "nav": {
+    "$type": "dimension",
+    "badge-line-height": {
+      "$value": {
+        "value": 18,
+        "unit": "px"
+      },
+      "$description": "Line height for nav badge."
+    },
+    "badge-min-width": {
+      "$value": {
+        "value": 18,
+        "unit": "px"
+      },
+      "$description": "Min width for nav badge."
+    },
+    "divider-height": {
+      "$value": "{ref.space.20}",
+      "$description": "Height for nav divider."
+    },
+    "item-block-end": {
+      "$value": "{ref.space.8}",
+      "$description": "Block end for nav item."
+    },
+    "item-height": {
+      "$value": {
+        "value": 36,
+        "unit": "px"
+      },
+      "$description": "Height for nav item."
+    },
+    "item-indicator-inset": {
+      "$value": "{ref.space.12}",
+      "$description": "Inset at each inline edge of the selected navigation item indicator."
+    }
+  },
+  "page": {
+    "$type": "dimension",
+    "narrow-max-width": {
+      "$value": {
+        "value": 880,
+        "unit": "px"
+      },
+      "$description": "Max width for page narrow."
+    },
+    "narrow-padding-block-end": {
+      "$type": "dimension",
+      "$value": "{ref.space.88}",
+      "$description": "Padding at the block end of the page (narrow)."
+    },
+    "padding-block-end": {
+      "$type": "dimension",
+      "$value": "{ref.space.120}",
+      "$description": "Padding at the block end of the page."
+    }
+  },
+  "pager": {
+    "$type": "dimension",
+    "num-height": {
+      "$value": {
+        "value": 30,
+        "unit": "px"
+      },
+      "$description": "Height for pager num."
+    }
+  },
+  "popover": {
+    "$type": "dimension",
+    "min-width": {
+      "$value": {
+        "value": 240,
+        "unit": "px"
+      },
+      "$description": "Min width for popover."
+    }
+  },
+  "pyramid": {
+    "$type": "dimension",
+    "layer-min-width": {
+      "$value": {
+        "value": 260,
+        "unit": "px"
+      },
+      "$description": "Min width for pyramid layer."
+    }
+  },
+  "scrim": {
+    "$type": "dimension",
+    "backdrop-blur": {
+      "$value": "{ref.space.6}",
+      "$description": "Backdrop blur for scrim."
+    }
+  },
+  "search": {
+    "$type": "dimension",
+    "hero-min-height": {
+      "$value": {
+        "value": 72,
+        "unit": "px"
+      },
+      "$description": "Min height for search hero."
+    },
+    "min-height": {
+      "$value": {
+        "value": 38,
+        "unit": "px"
+      },
+      "$description": "Min height for search."
+    }
+  },
+  "segment": {
+    "$type": "dimension",
+    "opt-min-height": {
+      "$value": "{ref.space.28}",
+      "$description": "Min height for segment opt."
+    },
+    "radius-addition": {
+      "$value": "{ref.space.3}",
+      "$description": "Radius addition for segment."
+    }
+  },
+  "select": {
+    "$type": "dimension",
+    "min-height": {
+      "$value": {
+        "value": 38,
+        "unit": "px"
+      },
+      "$description": "Min height for select: the height of a text input, so the two line up in a form."
+    },
+    "small-min-height": {
+      "$value": "{ref.space.28}",
+      "$description": "Min height for the small select, as a small button."
+    },
+    "list-max-height": {
+      "$value": {
+        "value": 320,
+        "unit": "px"
+      },
+      "$description": "Greatest height of the select's open list before it scrolls."
+    }
+  },
+  "share": {
+    "$type": "dimension",
+    "height": {
+      "$value": "{ref.space.6}",
+      "$description": "Height for share."
+    }
+  },
+  "sheet": {
+    "$type": "dimension",
+    "edge-inset": {
+      "$value": "{ref.space.12}",
+      "$description": "Block end for sheet right."
+    },
+    "grip-height": {
+      "$value": "{ref.space.4}",
+      "$description": "Height for sheet grip."
+    },
+    "grip-width": {
+      "$value": "{ref.space.40}",
+      "$description": "Width for sheet grip."
+    },
+    "inline-travel": {
+      "$value": "{ref.space.24}",
+      "$description": "Travel for sheet right."
+    },
+    "right-width": {
+      "$value": {
+        "value": 560,
+        "unit": "px"
+      },
+      "$description": "Width for sheet right."
+    }
+  },
+  "shell": {
+    "$type": "dimension",
+    "head-backdrop-blur": {
+      "$value": {
+        "value": 14,
+        "unit": "px"
+      },
+      "$description": "Backdrop blur for shell head."
+    },
+    "inactive-blur": {
+      "$value": {
+        "value": 1.5,
+        "unit": "px"
+      },
+      "$description": "Blur for shell."
+    },
+    "mobile-bar-height": {
+      "$value": {
+        "value": 57,
+        "unit": "px"
+      },
+      "$description": "Fallback top bar height before the compact mobile bar is measured."
+    },
+    "toast-clearance": {
+      "$value": "{ref.space.16}",
+      "$description": "Gap between the mobile tab bar and the toast region."
+    }
+  },
+  "shimmer": {
+    "$type": "dimension",
+    "blur": {
+      "$value": "{ref.space.6}",
+      "$description": "Blur for shimmer."
+    }
+  },
+  "size": {
+    "$type": "dimension",
+    "grid-column-min-width": {
+      "$value": {
+        "value": 240,
+        "unit": "px"
+      },
+      "$description": "Column width for grid."
+    },
+    "sr-box": {
+      "$value": {
+        "value": 1,
+        "unit": "px"
+      },
+      "$description": "Clipped box size for screen-reader-only text."
+    },
+    "target-min": {
+      "$value": "{ref.space.24}",
+      "$description": "Minimum target size in both axes."
+    }
+  },
+  "sun": {
+    "$type": "dimension",
+    "swatch-size": {
+      "$value": "{ref.space.10}",
+      "$description": "Height for sun swatch."
+    }
+  },
+  "swatch": {
+    "$type": "dimension",
+    "size": {
+      "$value": "{ref.space.20}",
+      "$description": "Height for swatch."
+    }
+  },
+  "switch": {
+    "$type": "dimension",
+    "thumb-inset": {
+      "$value": "{ref.space.3}",
+      "$description": "Inline start for switch thumb."
+    },
+    "thumb-size": {
+      "$value": "{ref.space.16}",
+      "$description": "Height for switch thumb."
+    },
+    "thumb-travel": {
+      "$value": "{ref.space.16}",
+      "$description": "Travel for switch."
+    },
+    "track-height": {
+      "$value": {
+        "value": 22,
+        "unit": "px"
+      },
+      "$description": "Height for switch track."
+    },
+    "track-width": {
+      "$value": {
+        "value": 38,
+        "unit": "px"
+      },
+      "$description": "Width for switch track."
+    }
+  },
+  "tab": {
+    "$type": "dimension",
+    "indicator-inset": {
+      "$value": "{ref.space.8}",
+      "$description": "Inset at each inline edge of the selected tab indicator."
+    }
+  },
+  "tab-panel": {
+    "$type": "dimension",
+    "enter-travel": {
+      "$value": "{ref.space.6}",
+      "$description": "Travel for tab in."
+    }
+  },
+  "tabbar": {
+    "$type": "dimension",
+    "backdrop-blur": {
+      "$value": "{ref.space.16}",
+      "$description": "Backdrop blur for tabbar."
+    },
+    "dot-inline-end": {
+      "$value": "{ref.space.4}",
+      "$description": "Inline end for tabbar dot."
+    },
+    "dot-size": {
+      "$value": {
+        "value": 7,
+        "unit": "px"
+      },
+      "$description": "Height for tabbar dot."
+    }
+  },
+  "text": {
+    "$type": "dimension",
+    "underline-offset-action": {
+      "$value": {
+        "value": 3,
+        "unit": "px"
+      },
+      "$description": "Gap between action text and its underline."
+    }
+  },
+  "textarea": {
+    "$type": "dimension",
+    "min-height": {
+      "$value": {
+        "value": 120,
+        "unit": "px"
+      },
+      "$description": "Min height for textarea."
+    }
+  },
+  "timeline": {
+    "$type": "dimension",
+    "item-inline-start": {
+      "$value": {
+        "value": 9.5,
+        "unit": "px"
+      },
+      "$description": "Inline start for timeline item."
+    },
+    "mark-size": {
+      "$value": "{ref.space.20}",
+      "$description": "Height for timeline mark."
+    }
+  },
+  "toast": {
+    "$type": "dimension",
+    "exit-travel": {
+      "$value": "{ref.space.12}",
+      "$description": "Travel for toast out."
+    },
+    "min-height": {
+      "$value": "{ref.space.48}",
+      "$description": "Min height for toast."
+    },
+    "rail": {
+      "$value": "{ref.space.3}",
+      "$description": "Thickness of the toast intent rail."
+    },
+    "region-block-end": {
+      "$value": "{ref.space.24}",
+      "$description": "Block end for toast region."
+    },
+    "region-viewport-gutter": {
+      "$value": "{ref.space.32}",
+      "$description": "Viewport gutter for toast region."
+    },
+    "track-height": {
+      "$value": "{ref.space.3}",
+      "$description": "Height for toast track."
+    }
+  },
+  "toolbar": {
+    "$type": "dimension",
+    "search-flex": {
+      "$value": {
+        "value": 320,
+        "unit": "px"
+      },
+      "$description": "Flex for toolbar search."
+    },
+    "search-min-width": {
+      "$value": {
+        "value": 200,
+        "unit": "px"
+      },
+      "$description": "Min width for toolbar search."
+    }
+  },
+  "tooltip": {
+    "$type": "dimension",
+    "arrow-overhang": {
+      "$value": "{ref.space.4}",
+      "$description": "Distance the tooltip arrow extends from its bubble."
+    },
+    "arrow-size": {
+      "$value": "{ref.space.8}",
+      "$description": "Side length of the square that forms the tooltip arrow."
+    },
+    "layer-max-width": {
+      "$value": {
+        "value": 320,
+        "unit": "px"
+      },
+      "$description": "Max width for tooltip layer."
+    },
+    "layer-viewport-gutter": {
+      "$value": "{ref.space.12}",
+      "$description": "Viewport gutter for tooltip layer."
+    }
+  }
+}

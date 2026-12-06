@@ -1,8 +1,4 @@
-import Hairline from "./Hairline";
-import { withHairlineLogic } from "./Hairline.hoc";
+import { HairlineControl } from "./Hairline";
 
-export default withHairlineLogic(Hairline);
-
+export default HairlineControl;
 export * from "./Hairline";
-export * from "./Hairline.hoc";
-export { Hairline };

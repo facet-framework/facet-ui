@@ -25,16 +25,39 @@ Build before testing: the integration tests load the published CommonJS and ESM
 entry points. Coverage must meet the thresholds in `jest.config.ts`.
 
 `src/components/` contains presentational React components. `src/facet/` contains controls, collections, layouts and localization; `src/design-system/` contains tokens and typography. Stories and tests live beside their source.
-`test/` supplies test utilities. `dist/` is generated and excluded from Git.
+The Storybook is the documentation: `pnpm storybook` serves it. Each exported component has one story file under `src/facet/stories/`, filed in a group of `.storybook/blocks/catalogue.ts`, and `parameters.facet` carries its guidance; a test fails when an export has no catalogue entry or story file. Foundations, tokens, patterns and the introduction are MDX pages in `.storybook/pages/`. `test/` supplies test utilities. `dist/` is generated and excluded from Git.
 
 Use synthetic examples. Add regression coverage for behavior changes and preserve
-public entry points. Run `pnpm format` before submitting. Preserve third-party
+public entry points. Run `pnpm format` before submitting, and `pnpm verify` runs all checks. Preserve third-party
 notices and identify copied material and its upstream license.
 
 This repository publishes curated releases. An accepted change may be integrated
 with related work before the next tagged release; acceptance does not imply an
 immediate package release. Maintainers review the final source and built artifacts
 together.
+
+Run the separate [Storybook visual regression check](test/visual-regression.md)
+when a change affects rendered stories, styles or tokens.
+
+## Proposing changes
+
+A new component, token or role, a change to a component API and every deprecation
+starts as a proposal: open an issue from the template "Proposal (RFC)". The proposal
+states the problem, the design, the accessibility and mode behaviour and the effect on
+existing users. The owner decides on product questions and records the decision in the
+issue; the pull request then links it. Small fixes need no proposal.
+[docs/design-system/governance.md](docs/design-system/governance.md) describes the flow,
+the versioning rules for the design-system packages, the
+deprecation period and the release process.
+
+## Changelog
+
+Every user-visible change adds a bullet to `## Unreleased` in `CHANGELOG.md`, under
+`### Added`, `### Changed`, `### Deprecated`, `### Removed` or `### Fixed`. The bullet
+names its component, token, theme attribute, stylesheet or package in a code span; a
+test fails otherwise. Mark breaking changes with **Breaking:** and deprecations with
+**Deprecated:**, and name the replacement. The format is in section 6 of the governance
+document.
 
 ## Rights and contributor agreement
 
@@ -74,9 +97,10 @@ licenses, and take responsibility for the submitted patch.
 
 The Release workflow verifies the reviewed `release/<version>` pull request
 after squash merge to `main`. After approval of the `release` environment,
-it tags the squash commit and publishes the attested package tarball and
-checksum as a GitHub release. A manual Release run checks and builds the
-package as a dry run.
+it tags the squash commit and publishes the attested package tarballs
+and their checksums as one GitHub release. A manual Release run checks
+and builds the packages as a dry run.
 
-The npm workflow stages the verified tarball from a published GitHub release
-through trusted publishing. A maintainer approves the staged package on npmjs.com.
+The npm workflow stages the verified tarballs from a published GitHub release
+through trusted publishing. A maintainer approves `@facet-tools/design-tokens`
+first and then the UI and lint packages at the same version on npmjs.com.

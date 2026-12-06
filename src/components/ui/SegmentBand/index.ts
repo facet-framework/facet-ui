@@ -1,8 +1,4 @@
-import SegmentBand from "./SegmentBand";
-import { withSegmentBandLogic } from "./SegmentBand.hoc";
+import { SegmentBandControl } from "./SegmentBand";
 
-export default withSegmentBandLogic(SegmentBand);
-
+export default SegmentBandControl;
 export * from "./SegmentBand";
-export * from "./SegmentBand.hoc";
-export { SegmentBand };

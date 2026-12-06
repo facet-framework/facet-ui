@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import SegmentBandWithLogic from ".";
-import { color } from "../../../design-system/tokens";
 
 const meta: Meta<typeof SegmentBandWithLogic> = {
-  title: "Atoms/SegmentBand",
+  title: "Deprecated/SegmentBand",
+  tags: ["deprecated"],
   component: SegmentBandWithLogic,
   parameters: {
     docs: {
@@ -28,9 +28,9 @@ type Story = StoryObj<typeof meta>;
 export const Lifecycle: Story = {
   args: {
     segments: [
-      { key: "active", label: "active", value: 11, color: color.ink },
-      { key: "planned", label: "planned", value: 4, color: color.plan },
-      { key: "deprecated", label: "deprecated", value: 2, color: color.line2 },
+      { key: "active", label: "active", value: 11, color: "var(--t-intent-ok)" },
+      { key: "planned", label: "planned", value: 4, color: "var(--t-intent-plan)" },
+      { key: "deprecated", label: "deprecated", value: 2, color: "var(--t-fg-muted)" },
     ],
   },
 };
@@ -40,14 +40,14 @@ export const TestKinds: Story = {
   args: {
     height: 6,
     segments: [
-      { key: "unit", label: "Unit", value: 42, color: color.signal },
-      { key: "integration", label: "Integration", value: 18, color: color.signalMid },
-      { key: "e2e", label: "End-to-end", value: 7, color: color.line2 },
+      { key: "unit", label: "Unit", value: 42, color: "var(--t-series-1)" },
+      { key: "integration", label: "Integration", value: 18, color: "var(--t-series-2)" },
+      { key: "e2e", label: "End-to-end", value: 7, color: "var(--t-series-3)" },
     ],
   },
 };
 
 /** Empty set — the band stays a quiet line. */
 export const Empty: Story = {
-  args: { segments: [{ key: "active", label: "active", value: 0, color: color.ink }] },
+  args: { segments: [{ key: "active", label: "active", value: 0, color: "var(--t-intent-ok)" }] },
 };

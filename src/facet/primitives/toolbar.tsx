@@ -1,4 +1,14 @@
-import { type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
+import { deprecatedProp, useControllableValue } from "../../component-state";
+import {
+  forwardRef,
+  type Ref,
+  type ReactElement,
+  type RefAttributes,
+  type CSSProperties,
+  type KeyboardEvent,
+  type ReactNode,
+} from "react";
+import { type DomProps, mergeClassNames } from "../../component-dom";
 
 const cx = (...parts: (string | false | null | undefined)[]) => parts.filter(Boolean).join(" ");
 
@@ -26,7 +36,7 @@ export function rovingKey(
   items[to].focus();
 }
 
-export type ToolbarProps = {
+export type ToolbarProps = DomProps & {
   label: string;
   children: ReactNode;
   orientation?: "horizontal" | "vertical";
@@ -38,16 +48,23 @@ export type ToolbarProps = {
 };
 
 /** A group of tools; the arrow keys move between them. */
-export function Toolbar({
-  label,
-  children,
-  orientation = "horizontal",
-  floating,
-  className,
-  style,
-}: ToolbarProps) {
+export const Toolbar = forwardRef(ToolbarRender);
+
+function ToolbarRender(
+  {
+    label,
+    children,
+    orientation = "horizontal",
+    floating,
+    className,
+    style,
+    ...rest
+  }: ToolbarProps,
+  forwardedRef: Ref<HTMLDivElement>,
+) {
   return (
     <div
+      ref={forwardedRef}
       role="toolbar"
       aria-label={label}
       aria-orientation={orientation}
@@ -59,6 +76,7 @@ export function Toolbar({
         className,
       )}
       onKeyDown={(e) => rovingKey(e, orientation)}
+      {...rest}
     >
       {children}
     </div>
@@ -66,33 +84,74 @@ export function Toolbar({
 }
 
 /** A thin divider between groups inside a `Toolbar`. */
-export function ToolbarSeparator() {
-  return <span className="t-tools__sep" role="separator" />;
+export const ToolbarSeparator = forwardRef(ToolbarSeparatorRender);
+
+function ToolbarSeparatorRender(
+  { className, ...rest }: DomProps,
+  forwardedRef: Ref<HTMLSpanElement>,
+) {
+  return (
+    <span
+      ref={forwardedRef}
+      className={mergeClassNames("t-tools__sep", className)}
+      role="separator"
+      {...rest}
+    />
+  );
 }
 
 export type Swatch<V extends string> = { value: V; label: string; color: string };
 
-export type ColorSwatchesProps<V extends string> = {
+export type ColorSwatchesProps<V extends string> = DomProps & {
   label: string;
-  value: V;
+  value?: V;
+  defaultValue?: V;
+  onValueChange?: (value: V) => void;
   options: Swatch<V>[];
+  /** @deprecated Use onValueChange. */
   onChange?: (value: V) => void;
 };
 
 /** A choice of colours, one round button per colour; the name of each is its label. */
-export function ColorSwatches<V extends string>({
-  label,
-  value,
-  options,
-  onChange,
-}: ColorSwatchesProps<V>) {
+export const ColorSwatches = forwardRef(ColorSwatchesRender) as <V extends string>(
+  props: ColorSwatchesProps<V> & RefAttributes<HTMLDivElement>,
+) => ReactElement | null;
+
+function ColorSwatchesRender<V extends string>(
+  {
+    label,
+    value: givenValue,
+    defaultValue,
+    options,
+    onValueChange,
+    onChange,
+    className,
+    ...rest
+  }: ColorSwatchesProps<V>,
+  forwardedRef: Ref<HTMLDivElement>,
+) {
+  const notify = deprecatedProp(
+    "ColorSwatches",
+    "onChange",
+    "onValueChange",
+    onValueChange,
+    onChange,
+  );
+  const [selection, setValue] = useControllableValue<V>(
+    givenValue,
+    defaultValue ?? options[0]?.value,
+    notify,
+  );
+  const value = selection ?? options[0]?.value;
   return (
     <div
-      className="t-swatches"
+      ref={forwardedRef}
+      className={mergeClassNames("t-swatches", className)}
       role="radiogroup"
       aria-label={label}
       tabIndex={-1}
       onKeyDown={(e) => rovingKey(e, "horizontal")}
+      {...rest}
     >
       {options.map((o) => (
         <button
@@ -104,8 +163,8 @@ export function ColorSwatches<V extends string>({
           aria-label={o.label}
           title={o.label}
           tabIndex={o.value === value ? 0 : -1}
-          style={{ background: o.color }}
-          onClick={() => onChange?.(o.value)}
+          style={{ backgroundColor: o.color }}
+          onClick={() => setValue(o.value)}
         />
       ))}
     </div>

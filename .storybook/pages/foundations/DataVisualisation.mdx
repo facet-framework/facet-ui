@@ -1,0 +1,81 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Distribution, LineChart, Metric, Row } from "../../../src/facet";
+import source from "../../../docs/design-system/data-visualisation.md?raw";
+import { DoDont } from "../../blocks/DoDont";
+import { DocMarkdown } from "../../blocks/DocMarkdown";
+import { ColourRoles } from "../../blocks/foundations";
+import { IndexList } from "../../blocks/IndexList";
+import { Specimen } from "../../blocks/Specimen";
+
+<Meta title="Foundations/Data visualisation" />
+
+# Data visualisation
+
+Charts read the same in every application: four data colours, one set of axis and grid colours,
+and a hatched mark for what was not measured.
+
+## The data colours
+
+A chart assigns them in order; a fifth category starts again at the first. The same four colours
+tell people and agents apart.
+
+<ColourRoles prefix="--t-series-" />
+
+<Specimen caption="Two series on one axis, named by a legend; a missing value leaves a gap.">
+  <LineChart
+    label="Open records"
+    categories={["Mon", "Tue", "Wed", "Thu"]}
+    series={[
+      { key: "a", label: "Atlas", values: [4, 6, 5, 9] },
+      { key: "b", label: "Core", values: [2, 3, null, 4] },
+    ]}
+  />
+</Specimen>
+
+<Specimen caption="A part that was not measured is hatched and named, never drawn as zero.">
+  <Distribution
+    label="Records by state"
+    parts={[
+      { key: "open", label: "Open", value: 12 },
+      { key: "closed", label: "Closed", value: 30 },
+      { key: "draft", label: "Draft", value: null },
+    ]}
+  />
+</Specimen>
+
+## Do and don’t
+
+<DoDont
+  rule="Not measured is not zero"
+  why="A zero claims a measurement; a missing value must say that nothing was measured."
+  do={{
+    caption: "The metric says the value was not measured.",
+    render: () => <Metric label="Drift" value={null} />,
+  }}
+  dont={{
+    caption: "A zero for a value nobody measured.",
+    render: () => <Metric label="Drift" value={0} />,
+  }}
+/>
+
+## The rules
+
+<DocMarkdown source={source} skipTitle />
+
+## Related
+
+<IndexList
+  label="Related"
+  items={[
+    {
+      title: "LineChart",
+      sub: "Series over ordered categories.",
+      path: "?path=/docs/components-data-display-linechart--docs",
+    },
+    {
+      title: "Distribution",
+      sub: "The parts of a whole, pickable.",
+      path: "?path=/docs/components-data-display-distribution--docs",
+    },
+  ]}
+/>

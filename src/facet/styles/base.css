@@ -3,15 +3,37 @@
  * live beside other stylesheets without collisions.
  */
 
+/* stylelint-disable facet/no-raw-color, facet/no-raw-px -- App glow and dot paint geometry. */
+@layer facet.tokens {
+  /* Keep each gradient on one line for computed custom-property compatibility. */
+  .t-app:not([data-t-theme]):not([data-t-theme] .t-app),
+  [data-t-theme="facet"][data-t-mode="dark"] {
+    /* prettier-ignore */
+    --facet-app-glow: radial-gradient(1200px 600px at 20% -10%, oklch(0.7122 0.1492 268.88 / 0.08), transparent 60%);
+    --facet-app-dots: radial-gradient(oklch(0.7564 0.0522 265.29 / 0.07) 1px, transparent 1.2px);
+  }
+
+  [data-t-theme="facet"][data-t-mode="light"] {
+    /* prettier-ignore */
+    --facet-app-glow: radial-gradient(1200px 600px at 20% -10%, oklch(0.5311 0.2044 267.68 / 0.07), transparent 60%);
+    --facet-app-dots: radial-gradient(oklch(0.2569 0.0512 266.89 / 0.07) 1px, transparent 1.2px);
+  }
+}
+
+/* stylelint-enable facet/no-raw-color, facet/no-raw-px */
+
 .t-app {
-  font-family: var(--t-font);
-  font-size: var(--t-fs-14);
+  font-family: var(--t-font-sans);
+  font-size: var(--t-text-base-size);
   line-height: 1.5;
-  color: var(--t-ink);
-  background: var(--t-glow), var(--t-ground);
+  color: var(--t-app-fg);
+  background: var(--facet-app-glow), var(--t-app-bg);
   -webkit-font-smoothing: antialiased;
   min-height: 100%;
   box-sizing: border-box;
+  /* The app is the outermost size container: a container query with no nearer container reads
+     the width of the app, not of the window. */
+  container-type: inline-size;
 }
 .t-app *,
 .t-app *::before,
@@ -19,42 +41,51 @@
   box-sizing: border-box;
 }
 .t-app :focus-visible {
-  outline: 2px solid var(--t-signal);
-  outline-offset: 2px;
-  border-radius: var(--t-r-ctl);
+  outline: var(--t-focus-ring-width) solid var(--t-focus-ring);
+  outline-offset: var(--t-focus-ring-offset);
+}
+/* A focused element without a shape of its own, such as a link in running text, gets a
+   rounded ring; without specificity, so a component's own radius (a round swatch, a pill)
+   stays and the ring follows it. */
+:where(.t-app :focus-visible) {
+  border-radius: var(--t-app-radius-focus);
+}
+.t-app ::selection {
+  background: var(--t-app-selection-bg);
 }
 .t-dotted {
-  background-image: var(--t-dots);
+  background-image: var(--facet-app-dots);
+  /* stylelint-disable-next-line facet/no-raw-px -- Tile pitch of the app’s decorative dot grid. */
   background-size: 22px 22px;
 }
 .t-mono {
-  font-family: var(--t-mono);
+  font-family: var(--t-font-mono);
 }
 .t-num {
   font-variant-numeric: tabular-nums;
 }
 .t-muted {
-  color: var(--t-muted);
+  color: var(--t-fg-muted);
 }
 .t-ink2 {
-  color: var(--t-ink-2);
+  color: var(--t-fg-secondary);
 }
 .t-ok {
-  color: var(--t-ok);
+  color: var(--t-intent-ok-text);
 }
 .t-warn {
-  color: var(--t-warn);
+  color: var(--t-intent-warn-text);
 }
 .t-plan {
-  color: var(--t-plan);
+  color: var(--t-intent-plan-text);
 }
 .t-bad {
-  color: var(--t-bad);
+  color: var(--t-intent-bad-text);
 }
 .t-sr {
   position: absolute;
-  width: 1px;
-  height: 1px;
+  width: var(--t-size-sr-box);
+  height: var(--t-size-sr-box);
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
@@ -87,65 +118,67 @@
 
 /* Typography ----------------------------------------------------------- */
 .t-eyebrow {
-  font-family: var(--t-mono);
-  font-size: var(--t-fs-11);
+  font-family: var(--t-font-mono);
+  font-size: var(--t-text-meta-size);
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--t-signal);
+  color: var(--t-intent-signal-text);
 }
 .t-label {
-  font-size: var(--t-fs-12);
-  font-weight: 500;
-  color: var(--t-muted);
+  font-size: var(--t-text-meta-size);
+  font-weight: var(--t-font-weight-medium);
+  color: var(--t-fg-muted);
 }
+/* Supporting text is mostly a sentence, so it keeps the text family; an identifier, a path or a
+   number inside it opts into mono with `.t-mono`. Its digits keep one width either way. */
 .t-meta {
-  font-family: var(--t-mono);
-  font-size: var(--t-fs-12);
-  color: var(--t-muted);
+  font-size: var(--t-text-meta-size);
+  font-variant-numeric: tabular-nums;
+  color: var(--t-fg-muted);
 }
 .t-h1 {
   margin: 0;
-  font-size: var(--t-fs-40);
-  font-weight: 300;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
+  font-size: var(--t-text-display-size);
+  font-weight: var(--t-font-weight-light);
+  letter-spacing: var(--t-text-display-tracking);
+  line-height: var(--t-text-display-line);
 }
 .t-h2 {
   margin: 0;
-  font-size: var(--t-fs-20);
-  font-weight: 400;
-  letter-spacing: -0.01em;
-  line-height: 1.3;
+  font-size: var(--t-text-heading-size);
+  font-weight: var(--t-font-weight-regular);
+  letter-spacing: var(--t-text-heading-tracking);
+  line-height: var(--t-text-heading-line);
 }
 .t-h3 {
   margin: 0;
-  font-size: var(--t-fs-16);
-  font-weight: 500;
-  line-height: 1.35;
+  font-size: var(--t-text-body-size);
+  font-weight: var(--t-font-weight-medium);
+  line-height: var(--t-text-body-line);
 }
 .t-lead {
   margin: 0;
-  font-size: var(--t-fs-16);
-  line-height: 1.6;
-  color: var(--t-ink-2);
+  font-size: var(--t-text-body-size);
+  line-height: var(--t-text-body-line);
+  color: var(--t-fg-secondary);
   max-width: 72ch;
 }
 .t-hero-number {
   display: block;
-  font-size: var(--t-fs-96);
-  font-weight: 300;
-  letter-spacing: -0.045em;
-  line-height: 0.95;
+  font-size: var(--t-text-figure-size);
+  font-weight: var(--t-font-weight-light);
+  letter-spacing: var(--t-text-figure-tracking);
+  line-height: var(--t-text-figure-line);
   font-variant-numeric: tabular-nums;
 }
 .t-hero-number small {
-  font-size: 0.45em;
-  color: var(--t-muted);
+  font-size: var(--t-text-display-size);
+  color: var(--t-fg-muted);
   letter-spacing: -0.02em;
 }
 .t-hero-sentence {
-  margin: var(--t-s-2) 0 0;
-  font-size: var(--t-fs-40);
+  margin: var(--t-space-sm) 0 0;
+  font-size: var(--t-text-display-size);
   font-weight: 300;
   letter-spacing: -0.02em;
   line-height: 1.15;
@@ -153,84 +186,72 @@
 }
 @media (max-width: 767px) {
   .t-hero-number {
-    font-size: var(--t-fs-64);
+    font-size: var(--t-text-figure-size);
+  }
+  .t-hero-number small {
+    font-size: var(--t-text-title-size);
   }
   .t-hero-sentence {
-    font-size: var(--t-fs-28);
+    font-size: var(--t-text-title-size);
   }
   .t-h1 {
-    font-size: var(--t-fs-28);
+    font-size: var(--t-text-title-size);
   }
 }
 
 /* Surfaces ------------------------------------------------------------- */
 .t-surface {
-  background: var(--t-surface);
-  border-radius: var(--t-r-panel);
+  background: var(--t-surface-bg);
+  border-radius: var(--t-surface-radius);
   box-shadow:
-    var(--t-shadow-1),
-    inset 0 0 0 1px var(--t-line);
+    var(--t-surface-shadow),
+    inset 0 0 0 var(--t-size-hairline) var(--t-surface-border);
 }
 .t-raised {
-  background: var(--t-raised);
-  border-radius: var(--t-r-panel);
+  background: var(--t-surface-raised-bg);
+  border-radius: var(--t-surface-raised-radius);
   box-shadow:
-    var(--t-shadow-2),
-    inset 0 0 0 1px var(--t-line);
+    var(--t-surface-raised-shadow),
+    inset 0 0 0 var(--t-size-hairline) var(--t-surface-raised-border);
 }
 .t-float {
-  background: var(--t-float);
-  border-radius: var(--t-r-sheet);
+  background: var(--t-surface-float-bg);
+  border-radius: var(--t-surface-float-radius);
   box-shadow:
-    var(--t-shadow-3),
-    inset 0 0 0 1px var(--t-line-strong);
+    var(--t-surface-float-shadow),
+    inset 0 0 0 var(--t-size-hairline) var(--t-surface-float-border);
 }
 .t-sunken {
-  background: var(--t-sunken);
-  border-radius: var(--t-r-panel);
+  background: var(--t-surface-sunken-bg);
+  border-radius: var(--t-surface-sunken-radius);
 }
 .t-pad {
-  padding: var(--t-s-4) var(--t-s-5);
+  padding: var(--t-space-lg) var(--t-space-xl);
 }
 .t-hair {
   border: 0;
-  border-top: 1px solid var(--t-line);
+  border-block-start: var(--t-size-hairline) solid var(--t-border-default);
   margin: 0;
 }
 .t-interactive {
   cursor: pointer;
   transition:
-    transform var(--t-dur-enter) var(--t-ease-out),
-    box-shadow var(--t-dur-enter) var(--t-ease-out),
-    background-color var(--t-dur-hit);
-}
-.t-interactive:hover {
-  transform: translateY(-2px);
-  box-shadow:
-    var(--t-shadow-2),
-    inset 0 0 0 1px var(--t-line-strong);
-}
-.t-interactive:active {
-  transform: translateY(0) scale(0.99);
-}
-.t-selected {
-  box-shadow:
-    0 0 0 1px var(--t-signal),
-    0 0 0 4px var(--t-signal-wash),
-    var(--t-shadow-2);
+    transform var(--t-motion-duration-enter) var(--t-motion-ease-out),
+    box-shadow var(--t-motion-duration-enter) var(--t-motion-ease-out),
+    background-color var(--t-motion-duration-hit);
 }
 
 /* Layout helpers -------------------------------------------------------- */
 .t-stack {
   display: flex;
   flex-direction: column;
-  gap: var(--t-s-3);
+  gap: var(--t-stack-gap);
   min-width: 0;
 }
 .t-row {
   display: flex;
   align-items: center;
-  gap: var(--t-s-2);
+  gap: var(--t-row-gap);
   min-width: 0;
 }
 .t-row--wrap {
@@ -247,53 +268,44 @@
 }
 .t-grid {
   display: grid;
-  gap: var(--t-s-4);
-  grid-template-columns: repeat(auto-fill, minmax(var(--t-grid-min, 240px), 1fr));
-}
-.t-cols-2 {
-  display: grid;
-  gap: var(--t-s-6);
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-}
-.t-cols-main-side {
-  display: grid;
-  gap: var(--t-s-6);
-  grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
-  align-items: start;
-}
-@media (max-width: 1023px) {
-  .t-cols-2,
-  .t-cols-main-side {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--t-s-5);
-  }
+  gap: var(--t-grid-gap);
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(var(--t-grid-min, var(--t-size-grid-column-min-width)), 1fr)
+  );
 }
 .t-page {
+  /* A page is a size container: its columns, lists and toolbars follow its width. */
+  container-type: inline-size;
   width: 100%;
-  max-width: 1600px;
+  max-width: var(--t-layout-width-max);
   margin: 0 auto;
-  padding: var(--t-s-5) var(--t-s-6) 120px;
+  padding: var(--t-page-padding-block-start) var(--t-page-padding-inline)
+    var(--t-page-padding-block-end);
 }
-@media (max-width: 767px) {
+/* The page reads the width of the app around it, so an app frame in a narrow slot gets the
+   narrow padding too. */
+@container (max-width: 767px) {
   /* The tab bar keeps its own place in the flow (shell.css); the page only
      keeps room for the chat button above it. */
   .t-page {
-    padding: var(--t-s-4) var(--t-s-4) 88px;
+    padding: var(--t-page-narrow-padding) var(--t-page-narrow-padding)
+      var(--t-page-narrow-padding-block-end);
   }
 }
 .t-section {
   display: flex;
   flex-direction: column;
-  gap: var(--t-s-3);
+  gap: var(--t-section-gap);
   min-width: 0;
 }
 .t-section + .t-section {
-  margin-top: var(--t-s-6);
+  margin-block-start: var(--t-section-margin-block-start);
 }
 .t-section__head {
   display: flex;
   align-items: baseline;
-  gap: var(--t-s-3);
+  gap: var(--t-section-head-gap);
   flex-wrap: wrap;
 }
 
@@ -302,129 +314,94 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  min-height: 34px;
-  padding: 0 14px;
+  gap: var(--t-btn-gap);
+  min-height: var(--t-btn-min-height);
+  padding: 0 var(--t-btn-padding-inline);
   border: 0;
-  border-radius: var(--t-r-ctl);
-  background: var(--t-raised);
-  color: var(--t-ink);
-  box-shadow: inset 0 0 0 1px var(--t-line-strong);
+  border-radius: var(--t-btn-radius);
+  background: var(--t-btn-bg);
+  color: var(--t-btn-fg);
+  box-shadow:
+    inset 0 0 0 var(--t-size-hairline) var(--t-btn-border),
+    var(--t-btn-shadow);
   font: inherit;
-  font-size: var(--t-fs-13);
+  font-size: var(--t-text-base-size);
   font-weight: 500;
   white-space: nowrap;
   cursor: pointer;
   text-decoration: none;
   transition:
-    background-color var(--t-dur-hit),
-    box-shadow var(--t-dur-hit),
-    transform var(--t-dur-enter) var(--t-ease-spring);
-}
-.t-btn:hover {
-  box-shadow: inset 0 0 0 1px var(--t-signal);
-}
-.t-btn:active {
-  transform: scale(0.97);
-}
-.t-btn[disabled],
-.t-btn[aria-disabled="true"] {
-  opacity: 0.45;
-  cursor: not-allowed;
-  transform: none;
-  box-shadow: inset 0 0 0 1px var(--t-line);
+    background-color var(--t-motion-duration-hit),
+    box-shadow var(--t-motion-duration-hit),
+    transform var(--t-motion-duration-enter) var(--t-motion-ease-spring);
 }
 .t-btn--primary {
-  background: var(--t-signal);
-  color: var(--t-signal-ink);
+  background: var(--t-btn-primary-bg);
+  color: var(--t-btn-primary-fg);
   box-shadow: none;
-}
-.t-btn--primary:hover {
-  box-shadow: 0 0 0 4px var(--t-signal-wash);
 }
 .t-btn--quiet {
   background: transparent;
   box-shadow: none;
-  color: var(--t-ink-2);
-}
-.t-btn--quiet:hover {
-  background: var(--t-signal-wash);
-  color: var(--t-ink);
-  box-shadow: none;
+  color: var(--t-btn-quiet-fg);
 }
 .t-btn--danger {
-  color: var(--t-bad);
+  color: var(--t-btn-danger-fg);
 }
 .t-btn--small {
-  min-height: 28px;
-  padding: 0 10px;
-  font-size: var(--t-fs-12);
+  min-height: var(--t-btn-small-min-height);
+  padding: 0 var(--t-btn-small-padding-inline);
+  font-size: var(--t-text-meta-size);
 }
 .t-btn--icon {
-  width: 34px;
+  width: var(--t-btn-min-height);
   padding: 0;
 }
 .t-btn--small.t-btn--icon {
-  width: 28px;
-}
-.t-btn--pressed,
-.t-btn[aria-pressed="true"] {
-  background: var(--t-signal-wash);
-  color: var(--t-signal);
-  box-shadow: inset 0 0 0 1px var(--t-signal);
+  width: var(--t-btn-small-min-height);
 }
 
 /* Chips, badges ---------------------------------------------------------- */
 .t-chip {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  min-height: 26px;
-  padding: 0 10px;
+  gap: var(--t-chip-gap);
+  min-height: var(--t-chip-min-height);
+  padding: 0 var(--t-chip-padding-inline);
   border: 0;
-  border-radius: var(--t-r-pill);
-  background: var(--t-surface);
-  box-shadow: inset 0 0 0 1px var(--t-line-strong);
-  color: var(--t-ink-2);
+  border-radius: var(--t-chip-radius);
+  background: var(--t-chip-bg);
+  box-shadow: inset 0 0 0 var(--t-size-hairline) var(--t-chip-border);
+  color: var(--t-chip-fg);
   font: inherit;
-  font-size: var(--t-fs-12);
+  font-size: var(--t-text-meta-size);
   white-space: nowrap;
 }
 button.t-chip {
   cursor: pointer;
 }
-button.t-chip:hover {
-  color: var(--t-ink);
-  box-shadow: inset 0 0 0 1px var(--t-signal);
-}
-.t-chip[aria-pressed="true"],
-.t-chip[aria-checked="true"] {
-  background: var(--t-signal-wash);
-  color: var(--t-signal);
-  box-shadow: inset 0 0 0 1px var(--t-signal);
-}
 .t-chip__count {
-  font-family: var(--t-mono);
-  font-size: var(--t-fs-11);
-  color: var(--t-muted);
+  font-family: var(--t-font-mono);
+  font-size: var(--t-text-meta-size);
+  color: var(--t-chip-count-fg);
 }
 .t-badge {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  height: 22px;
-  padding: 0 8px;
-  border-radius: var(--t-r-pill);
-  font-size: var(--t-fs-11);
+  gap: var(--t-badge-gap);
+  height: var(--t-badge-height);
+  padding: 0 var(--t-badge-padding-inline);
+  border-radius: var(--t-badge-radius);
+  font-size: var(--t-text-meta-size);
   font-weight: 500;
   white-space: nowrap;
-  background: var(--t-sunken);
-  color: var(--t-ink-2);
+  background: var(--t-badge-bg);
+  color: var(--t-badge-fg);
 }
 .t-badge::before {
   content: "";
-  width: 6px;
-  height: 6px;
+  width: var(--t-badge-marker-size);
+  height: var(--t-badge-marker-size);
   border-radius: 50%;
   background: currentColor;
 }
@@ -432,174 +409,386 @@ button.t-chip:hover {
   display: none;
 }
 .t-badge--ok {
-  background: var(--t-ok-wash);
-  color: var(--t-ok);
+  background: var(--t-badge-ok-bg);
+  color: var(--t-badge-ok-fg);
 }
 .t-badge--warn {
-  background: var(--t-warn-wash);
-  color: var(--t-warn);
+  background: var(--t-badge-warn-bg);
+  color: var(--t-badge-warn-fg);
 }
 .t-badge--plan {
-  background: var(--t-plan-wash);
-  color: var(--t-plan);
+  background: var(--t-badge-plan-bg);
+  color: var(--t-badge-plan-fg);
 }
 .t-badge--bad {
-  background: var(--t-bad-wash);
-  color: var(--t-bad);
+  background: var(--t-badge-bad-bg);
+  color: var(--t-badge-bad-fg);
 }
 .t-badge--signal {
-  background: var(--t-signal-wash);
-  color: var(--t-signal);
+  background: var(--t-badge-signal-bg);
+  color: var(--t-badge-signal-fg);
 }
 .t-kbd {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 20px;
-  height: 20px;
-  padding: 0 5px;
-  border-radius: 4px;
-  font-family: var(--t-mono);
-  font-size: var(--t-fs-11);
-  color: var(--t-muted);
-  background: var(--t-sunken);
-  box-shadow: inset 0 -1px 0 var(--t-line-strong);
+  min-width: var(--t-kbd-height);
+  height: var(--t-kbd-height);
+  padding: 0 var(--t-kbd-padding-inline);
+  border-radius: var(--t-kbd-radius);
+  font-family: var(--t-font-mono);
+  font-size: var(--t-text-meta-size);
+  color: var(--t-kbd-fg);
+  background: var(--t-kbd-bg);
+  box-shadow: inset 0 calc(-1 * var(--t-size-hairline)) 0 var(--t-kbd-border);
 }
 .t-dot {
   display: inline-block;
-  width: 8px;
-  height: 8px;
+  width: var(--t-dot-size);
+  height: var(--t-dot-size);
   border-radius: 50%;
   flex: none;
-  background: var(--t-muted);
+  background: var(--t-dot-bg);
 }
 .t-dot--ok {
-  background: var(--t-ok);
+  background: var(--t-dot-ok-bg);
 }
 .t-dot--warn {
-  background: var(--t-warn);
+  background: var(--t-dot-warn-bg);
 }
 .t-dot--plan {
-  background: var(--t-plan);
+  background: var(--t-dot-plan-bg);
 }
 .t-dot--bad {
-  background: var(--t-bad);
+  background: var(--t-dot-bad-bg);
 }
 .t-dot--signal {
-  background: var(--t-signal);
+  background: var(--t-dot-signal-bg);
 }
 .t-dot--open {
   background: transparent;
-  box-shadow: inset 0 0 0 1.5px var(--t-warn);
+  box-shadow: inset 0 0 0 var(--t-dot-open-outline-width) var(--t-dot-open-border);
 }
 
 /* Meter ---------------------------------------------------------------- */
 .t-meter {
   position: relative;
-  height: 6px;
-  border-radius: var(--t-r-pill);
-  background: var(--t-sunken);
+  height: var(--t-meter-height);
+  border-radius: var(--t-meter-radius);
+  background: var(--t-meter-bg);
   overflow: hidden;
 }
 .t-meter__value {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: var(--t-ok);
+  background: var(--t-meter-value-bg);
   transform-origin: left;
   transform: scaleX(var(--t-value, 0));
-  transition: transform var(--t-dur-flight) var(--t-ease-out);
+  transition: transform var(--t-motion-duration-move) var(--t-motion-ease-out);
 }
 .t-meter--signal .t-meter__value {
-  background: var(--t-signal);
+  background: var(--t-meter-signal-value-bg);
 }
 .t-meter--warn .t-meter__value {
-  background: var(--t-warn);
+  background: var(--t-meter-warn-value-bg);
 }
 .t-meter--plan .t-meter__value {
-  background: var(--t-plan);
+  background: var(--t-meter-plan-value-bg);
 }
 .t-meter--thin {
-  height: 3px;
+  height: var(--t-meter-thin-height);
 }
 .t-meter--unmeasured {
-  background: repeating-linear-gradient(90deg, var(--t-sunken) 0 6px, transparent 6px 10px);
+  /* stylelint-disable facet/no-raw-px -- Dash pitch marks the meter as unmeasured. */
+  background: repeating-linear-gradient(
+    90deg,
+    var(--t-meter-unmeasured-bg) 0 6px,
+    transparent 6px 10px
+  );
+  /* stylelint-enable facet/no-raw-px */
 }
 
 /* Forms ---------------------------------------------------------------- */
 .t-field {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--t-field-gap);
   min-width: 0;
 }
 .t-field__label {
-  font-size: var(--t-fs-13);
+  font-size: var(--t-text-base-size);
   font-weight: 500;
-  color: var(--t-ink);
+  color: var(--t-field-label-fg);
 }
 .t-field__hint {
-  font-size: var(--t-fs-12);
-  color: var(--t-muted);
+  font-size: var(--t-text-meta-size);
+  color: var(--t-field-hint-fg);
 }
 .t-field__error {
-  font-size: var(--t-fs-12);
-  color: var(--t-bad);
+  font-size: var(--t-text-meta-size);
+  color: var(--t-field-error-fg);
 }
 .t-input,
-.t-textarea,
-.t-select {
+.t-textarea {
   width: 100%;
-  min-height: 38px;
-  padding: 8px 12px;
+  min-height: var(--t-input-min-height);
   border: 0;
-  border-radius: var(--t-r-ctl);
-  background: var(--t-sunken);
-  color: var(--t-ink);
-  box-shadow: inset 0 0 0 1px var(--t-line-strong);
   font: inherit;
-  font-size: var(--t-fs-14);
-  transition: box-shadow var(--t-dur-hit);
+  font-size: var(--t-text-base-size);
+  transition: box-shadow var(--t-motion-duration-hit);
 }
-.t-input:focus,
-.t-textarea:focus,
-.t-select:focus {
-  outline: 0;
-  box-shadow:
-    inset 0 0 0 1px var(--t-signal),
-    0 0 0 4px var(--t-signal-wash);
-}
-.t-input[aria-invalid="true"],
-.t-textarea[aria-invalid="true"] {
-  box-shadow: inset 0 0 0 1px var(--t-bad);
-}
-.t-input[readonly] {
-  color: var(--t-muted);
+.t-input {
+  padding: var(--t-input-padding-block) var(--t-input-padding-inline);
+  border-radius: var(--t-input-radius);
+  background: var(--t-input-bg);
+  color: var(--t-input-fg);
+  box-shadow: inset 0 0 0 var(--t-size-hairline) var(--t-input-border);
 }
 .t-textarea {
-  min-height: 120px;
+  padding: var(--t-textarea-padding-block) var(--t-textarea-padding-inline);
+  border-radius: var(--t-textarea-radius);
+  background: var(--t-textarea-bg);
+  color: var(--t-textarea-fg);
+  box-shadow: inset 0 0 0 var(--t-size-hairline) var(--t-textarea-border);
+}
+/* Select: a button that opens a list. It reads like a default button (raised fill and shadow, a
+   hairline edge) with a chevron, at the height of a text input. The native variant draws the
+   platform's own `<select>` in the same box. */
+.t-selectbox {
+  position: relative;
+  display: inline-flex;
+  min-width: 0;
+  max-width: 100%;
+  vertical-align: middle;
+}
+/* The value in the form: unseen, out of the Tab order and under the trigger. */
+.t-select__proxy {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.t-field > .t-selectbox {
+  display: flex;
+  width: 100%;
+}
+.t-select {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--t-select-gap);
+  min-width: 0;
+  min-height: var(--t-select-min-height);
+  padding: var(--t-select-padding-block) var(--t-select-padding-inline);
+  border: 0;
+  border-radius: var(--t-select-radius);
+  background: var(--t-select-bg);
+  color: var(--t-select-fg);
+  box-shadow:
+    inset 0 0 0 var(--t-size-hairline) var(--t-select-border),
+    var(--t-select-shadow);
+  font: inherit;
+  font-size: var(--t-text-base-size);
+  text-align: start;
+  cursor: pointer;
+  transition:
+    background-color var(--t-motion-duration-hit),
+    box-shadow var(--t-motion-duration-hit);
+}
+.t-select--native {
+  width: 100%;
+}
+.t-select--small {
+  min-height: var(--t-select-small-min-height);
+  padding-block: 0;
+  padding-inline: var(--t-select-small-padding-inline);
+  font-size: var(--t-text-meta-size);
+}
+/* The value and every label share one grid cell: the trigger is as wide as its widest option. */
+.t-select__value {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.t-select__label,
+.t-select__sizer {
+  grid-area: 1 / 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.t-select__sizer {
+  visibility: hidden;
+  block-size: 0;
+}
+.t-select__placeholder {
+  color: var(--t-select-placeholder-fg);
+}
+.t-select__chevron {
+  color: var(--t-select-icon-fg);
+  transition: transform var(--t-motion-duration-hit) var(--t-motion-ease-out);
+}
+.t-select[aria-expanded="true"] .t-select__chevron {
+  transform: rotate(180deg);
+}
+.t-select__list {
+  position: absolute;
+  z-index: var(--t-layer-dropdown);
+  inset-block-start: calc(100% + var(--t-select-list-offset));
+  inset-inline-start: 0;
+  min-width: 100%;
+  max-inline-size: 90vw;
+  max-block-size: var(--t-select-list-max-height);
+  overflow-y: auto;
+  padding: var(--t-select-list-padding);
+  overscroll-behavior: contain;
+  animation: t-pop var(--t-motion-duration-enter) var(--t-motion-ease-spring) both;
+  transform-origin: top;
+}
+.t-select__list[hidden] {
+  display: none;
+}
+.t-selectbox[data-side="top"] > .t-select__list {
+  inset-block-start: auto;
+  inset-block-end: calc(100% + var(--t-select-list-offset));
+  transform-origin: bottom;
+}
+.t-selectbox[data-align="end"] > .t-select__list {
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+}
+.t-select__group-label {
+  padding: var(--t-select-group-label-padding) var(--t-select-group-label-padding)
+    var(--t-select-list-padding);
+  font-size: var(--t-text-meta-size);
+  font-weight: 500;
+  color: var(--t-select-group-label-fg);
+}
+.t-select__group + .t-select__group,
+.t-select__option + .t-select__group {
+  margin-block-start: var(--t-select-list-padding);
+}
+.t-select__option {
+  display: flex;
+  align-items: center;
+  gap: var(--t-select-option-gap);
+  padding: var(--t-select-option-padding-block) var(--t-select-option-padding-inline);
+  border-radius: var(--t-select-option-radius);
+  color: var(--t-select-option-fg);
+  font-size: var(--t-text-base-size);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.t-select__option-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--t-select-option-row-gap);
+  min-width: 0;
+}
+.t-select__option-desc {
+  font-size: var(--t-text-meta-size);
+  color: var(--t-select-option-desc-fg);
+}
+.t-select__check {
+  visibility: hidden;
+}
+
+/* Checkbox: a designed box over a real checkbox. The input is unseen and lies over the box as its
+   24 px target; every state of the box follows the input's state. */
+.t-checkbox {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--t-checkbox-column-gap);
+  min-width: 0;
+  vertical-align: middle;
+}
+.t-checkbox__box {
+  display: inline-grid;
+  flex: none;
+  grid-template-columns: var(--t-checkbox-box-size);
+  /* The box sits on the label's first line. */
+  grid-template-rows: 1lh;
+  place-items: center;
+}
+.t-checkbox__input {
+  position: relative;
+  z-index: var(--t-layer-raised);
+  grid-area: 1 / 1;
+  place-self: unsafe center;
+  appearance: none;
+  inline-size: var(--t-checkbox-target-size);
+  block-size: var(--t-checkbox-target-size);
+  margin: 0;
+  border: 0;
+  /* Unseen, it stays the accessible element and the target; the face below draws it. */
+  opacity: 0;
+  cursor: pointer;
+}
+.t-checkbox__face {
+  display: grid;
+  grid-area: 1 / 1;
+  place-items: center;
+  inline-size: var(--t-checkbox-box-size);
+  block-size: var(--t-checkbox-box-size);
+  border-radius: var(--t-checkbox-box-radius);
+  background: var(--t-checkbox-box-bg);
+  box-shadow: inset 0 0 0 var(--t-size-hairline) var(--t-checkbox-box-border);
+  pointer-events: none;
+  transition:
+    background-color var(--t-motion-duration-hit),
+    box-shadow var(--t-motion-duration-hit);
+}
+.t-checkbox__mark {
+  inline-size: var(--t-checkbox-mark-size);
+  block-size: var(--t-checkbox-mark-size);
+  color: var(--t-checkbox-mark-fg);
+  visibility: hidden;
+}
+.t-checkbox__check,
+.t-checkbox__dash {
+  display: none;
+}
+.t-checkbox__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-checkbox-row-gap);
+  min-width: 0;
+}
+.t-checkbox__label {
+  color: var(--t-checkbox-label-fg);
+  font-size: var(--t-text-base-size);
+  cursor: pointer;
+}
+.t-checkbox__desc {
+  color: var(--t-checkbox-desc-fg);
+  font-size: var(--t-text-meta-size);
+}
+.t-textarea {
+  min-height: var(--t-textarea-min-height);
   resize: vertical;
   line-height: 1.6;
 }
 .t-textarea--code {
-  font-family: var(--t-mono);
-  font-size: var(--t-fs-13);
+  font-family: var(--t-font-mono);
+  font-size: var(--t-text-base-size);
 }
 .t-search {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 0 12px;
-  min-height: 38px;
-  border-radius: var(--t-r-ctl);
-  background: var(--t-sunken);
-  box-shadow: inset 0 0 0 1px var(--t-line-strong);
-  color: var(--t-muted);
-}
-.t-search:focus-within {
-  box-shadow:
-    inset 0 0 0 1px var(--t-signal),
-    0 0 0 4px var(--t-signal-wash);
+  gap: var(--t-search-gap);
+  padding: 0 var(--t-search-padding-inline);
+  min-height: var(--t-search-min-height);
+  border-radius: var(--t-search-radius);
+  background: var(--t-search-bg);
+  box-shadow: inset 0 0 0 var(--t-size-hairline) var(--t-search-border);
+  color: var(--t-search-fg);
 }
 .t-search input {
   flex: 1;
@@ -607,20 +796,20 @@ button.t-chip:hover {
   border: 0;
   outline: 0;
   background: none;
-  color: var(--t-ink);
+  color: var(--t-search-input-fg);
   font: inherit;
 }
 .t-search--hero {
-  min-height: 72px;
-  padding: 0 24px;
-  border-radius: var(--t-r-panel);
-  background: var(--t-raised);
+  min-height: var(--t-search-hero-min-height);
+  padding: 0 var(--t-search-hero-padding-inline);
+  border-radius: var(--t-search-hero-radius);
+  background: var(--t-search-hero-bg);
   box-shadow:
-    var(--t-shadow-2),
-    inset 0 0 0 1px var(--t-line-strong);
+    var(--t-search-hero-shadow),
+    inset 0 0 0 var(--t-size-hairline) var(--t-search-hero-border);
 }
 .t-search--hero input {
-  font-size: var(--t-fs-28);
+  font-size: var(--t-text-title-size);
   font-weight: 300;
 }
 .t-switch {
@@ -633,121 +822,101 @@ button.t-chip:hover {
 }
 .t-switch__track {
   position: relative;
-  width: 38px;
-  height: 22px;
-  border-radius: var(--t-r-pill);
-  background: var(--t-sunken);
-  box-shadow: inset 0 0 0 1px var(--t-line-strong);
-  transition: background-color var(--t-dur-hit);
+  width: var(--t-switch-track-width);
+  height: var(--t-switch-track-height);
+  border-radius: var(--t-switch-track-radius);
+  background: var(--t-switch-track-bg);
+  box-shadow: inset 0 0 0 var(--t-size-hairline) var(--t-switch-track-border);
+  transition: background-color var(--t-motion-duration-hit);
 }
 .t-switch__thumb {
   position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 16px;
-  height: 16px;
+  inset-block-start: var(--t-switch-thumb-inset);
+  inset-inline-start: var(--t-switch-thumb-inset);
+  width: var(--t-switch-thumb-size);
+  height: var(--t-switch-thumb-size);
   border-radius: 50%;
-  background: var(--t-ink-2);
-  transition: transform var(--t-dur-enter) var(--t-ease-spring);
+  background: var(--t-switch-thumb-bg);
+  transition: transform var(--t-motion-duration-enter) var(--t-motion-ease-spring);
 }
 .t-switch[aria-checked="true"] .t-switch__track {
-  background: var(--t-signal);
+  background: var(--t-switch-track-bg-selected);
   box-shadow: none;
 }
 .t-switch[aria-checked="true"] .t-switch__thumb {
-  transform: translateX(16px);
-  background: var(--t-signal-ink);
-}
-.t-switch[aria-disabled="true"] {
-  opacity: 0.5;
-  cursor: not-allowed;
+  transform: translateX(calc(var(--facet-inline-sign, 1) * var(--t-switch-thumb-travel)));
+  background: var(--t-switch-thumb-bg-selected);
 }
 /* A switch with its hint or the reason it is locked, both outside the button. */
 .t-switch-field {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 10px;
+  gap: var(--t-switch-field-row-gap) var(--t-switch-field-column-gap);
   max-width: 100%;
 }
 .t-switch-field__hint,
 .t-switch-field__reason {
-  color: var(--t-muted);
-  font-size: var(--t-fs-12);
+  color: var(--t-switch-field-fg);
+  font-size: var(--t-text-meta-size);
   line-height: 1.35;
 }
 .t-segment {
   display: inline-flex;
-  gap: 2px;
-  padding: 3px;
-  border-radius: calc(var(--t-r-ctl) + 3px);
-  background: var(--t-sunken);
+  gap: var(--t-segment-gap);
+  padding: var(--t-segment-padding);
+  border-radius: calc(var(--t-segment-radius) + var(--t-segment-radius-addition));
+  background: var(--t-segment-bg);
   max-width: 100%;
   overflow-x: auto;
 }
 .t-segment__opt {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  min-height: 28px;
-  padding: 0 12px;
+  gap: var(--t-segment-opt-gap);
+  min-height: var(--t-segment-opt-min-height);
+  padding: 0 var(--t-segment-opt-padding-inline);
   border: 0;
-  border-radius: var(--t-r-ctl);
+  border-radius: var(--t-segment-opt-radius);
   background: transparent;
-  color: var(--t-muted);
+  color: var(--t-segment-opt-fg);
   font: inherit;
-  font-size: var(--t-fs-13);
+  font-size: var(--t-text-base-size);
   white-space: nowrap;
   cursor: pointer;
   transition:
-    background-color var(--t-dur-hit),
-    color var(--t-dur-hit);
-}
-.t-segment__opt:hover {
-  color: var(--t-ink);
-}
-.t-segment__opt[aria-checked="true"],
-.t-segment__opt[aria-pressed="true"],
-.t-segment__opt[aria-selected="true"] {
-  background: var(--t-raised);
-  color: var(--t-ink);
-  box-shadow: var(--t-shadow-1);
+    background-color var(--t-motion-duration-hit),
+    color var(--t-motion-duration-hit);
 }
 
 /* Tabs ----------------------------------------------------------------- */
 .t-tabs {
   display: flex;
-  gap: 4px;
-  border-bottom: 1px solid var(--t-line);
+  gap: var(--t-tabs-gap);
+  border-block-end: var(--t-size-hairline) solid var(--t-tabs-border);
   overflow-x: auto;
   scrollbar-width: none;
 }
 .t-tab {
   position: relative;
-  padding: 10px 12px;
+  padding: var(--t-tab-padding-block) var(--t-tab-padding-inline);
   border: 0;
+  border-radius: var(--t-tab-radius-block-start) var(--t-tab-radius-block-start) 0 0;
   background: none;
-  color: var(--t-muted);
+  color: var(--t-tab-fg);
   font: inherit;
-  font-size: var(--t-fs-14);
+  font-size: var(--t-text-base-size);
   white-space: nowrap;
   cursor: pointer;
-}
-.t-tab:hover {
-  color: var(--t-ink);
-}
-.t-tab[aria-selected="true"] {
-  color: var(--t-ink);
 }
 .t-tab[aria-selected="true"]::after {
   content: "";
   position: absolute;
-  left: 8px;
-  right: 8px;
-  bottom: -1px;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--t-signal);
+  inset-inline: var(--t-tab-indicator-inset);
+  inset-block-end: calc(-1 * var(--t-size-hairline));
+  height: var(--t-size-rule);
+  border-radius: var(--t-tab-indicator-radius-selected);
+  background: var(--t-tab-indicator-bg-selected);
 }
 
 /* Lists ---------------------------------------------------------------- */
@@ -760,85 +929,117 @@ button.t-chip:hover {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 12px;
+  gap: var(--t-list-row-gap);
   width: 100%;
-  padding: 11px 12px;
+  padding: var(--t-list-row-padding-block) var(--t-list-row-padding-inline);
   border: 0;
-  border-radius: var(--t-r-ctl);
+  border-radius: var(--t-list-row-radius);
   background: none;
-  color: var(--t-ink);
+  color: var(--t-list-row-fg);
   font: inherit;
-  text-align: left;
+  text-align: start;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color var(--t-dur-hit);
-}
-.t-list-row:hover {
-  background: var(--t-signal-wash);
+  transition: background-color var(--t-motion-duration-hit);
 }
 .t-list-row + .t-list-row {
-  box-shadow: 0 -1px 0 var(--t-line);
+  box-shadow: 0 calc(-1 * var(--t-size-hairline)) 0 var(--t-list-row-border);
+}
+/* Rows that follow each other form one group: the joints are square, so the hairline between
+   two rows runs straight from edge to edge instead of bending into a notch. Only the outer
+   corners of the group stay rounded. */
+.t-list-row + .t-list-row {
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+}
+.t-list-row:has(+ .t-list-row) {
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+/* A flush card that holds rows is their one container: the rows sit inside its hairline, so a
+   hovered or selected row never paints over the edge, and their outer corners follow the
+   card's radius. */
+:is(.t-surface, .t-raised, .t-sunken):not(.t-pad):has(> .t-list-row) {
+  padding: var(--t-size-hairline);
+}
+:is(.t-surface, .t-raised, .t-sunken):not(.t-pad) > .t-list-row:first-child {
+  border-start-start-radius: calc(var(--t-list-row-panel-radius) - var(--t-size-hairline));
+  border-start-end-radius: calc(var(--t-list-row-panel-radius) - var(--t-size-hairline));
+}
+:is(.t-surface, .t-raised, .t-sunken):not(.t-pad) > .t-list-row:last-child {
+  border-end-start-radius: calc(var(--t-list-row-panel-radius) - var(--t-size-hairline));
+  border-end-end-radius: calc(var(--t-list-row-panel-radius) - var(--t-size-hairline));
+}
+/* A row without a leading mark starts its text at the row's padding, not one gap further in. */
+.t-list-row > :first-child:empty {
+  display: none;
+}
+.t-list-row:has(> :first-child:empty) {
+  grid-template-columns: minmax(0, 1fr) auto;
 }
 .t-list-row__main {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--t-list-row-main-gap);
   min-width: 0;
 }
 .t-list-row__title {
-  font-size: var(--t-fs-14);
+  font-size: var(--t-text-base-size);
   overflow-wrap: anywhere;
 }
-/* The sub line is often a description excerpt: it wraps, but at most two lines. */
+/* The sub line is often a description excerpt: it wraps, but at most two lines. It is set in
+   the text family; `subMono` sets an identifier, a path or a number in mono. */
 .t-list-row__sub {
-  font-family: var(--t-mono);
-  font-size: var(--t-fs-11);
-  color: var(--t-muted);
+  font-size: var(--t-text-meta-size);
+  color: var(--t-list-row-sub-fg);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
   overflow-wrap: anywhere;
 }
+.t-list-row__sub--mono {
+  font-family: var(--t-font-mono);
+}
 
 /* Table ---------------------------------------------------------------- */
 .t-table-wrap {
   overflow: auto;
-  border-radius: var(--t-r-panel);
-  background: var(--t-surface);
-  box-shadow: inset 0 0 0 1px var(--t-line);
+  border-radius: var(--t-table-wrap-radius);
+  background: var(--t-table-wrap-bg);
+  box-shadow: inset 0 0 0 var(--t-size-hairline) var(--t-table-wrap-border);
 }
 .t-table {
   width: 100%;
   border-collapse: separate;
   border-spacing: 0;
-  font-size: var(--t-fs-13);
+  font-size: var(--t-text-base-size);
 }
 .t-table th {
   position: sticky;
-  top: 0;
-  z-index: 1;
+  inset-block-start: 0;
+  z-index: var(--t-layer-raised);
   padding: 0;
-  background: var(--t-surface);
-  border-bottom: 1px solid var(--t-line-strong);
+  background: var(--t-table-head-bg);
+  border-block-end: var(--t-size-hairline) solid var(--t-table-head-border);
   font-weight: 500;
-  text-align: left;
-  color: var(--t-muted);
+  text-align: start;
+  color: var(--t-table-head-fg);
   white-space: nowrap;
 }
 .t-table th > button,
 .t-table th > span {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--t-table-head-gap);
   width: 100%;
-  padding: 10px 14px;
+  padding: var(--t-table-head-padding-block) var(--t-table-head-padding-inline);
   border: 0;
   background: none;
   color: inherit;
   font: inherit;
-  font-size: var(--t-fs-12);
-  text-align: left;
+  font-size: var(--t-text-meta-size);
+  text-align: start;
   cursor: pointer;
 }
 .t-table th > span {
@@ -846,37 +1047,40 @@ button.t-chip:hover {
 }
 .t-table th[aria-sort="ascending"],
 .t-table th[aria-sort="descending"] {
-  color: var(--t-ink);
+  color: var(--t-table-head-fg-sorted);
 }
 .t-table td {
-  padding: 10px 14px;
-  border-bottom: 1px solid var(--t-line);
+  padding: var(--t-table-cell-padding-block) var(--t-table-cell-padding-inline);
+  border-block-end: var(--t-size-hairline) solid var(--t-table-cell-border);
   vertical-align: middle;
 }
 .t-table tbody tr {
-  transition: background-color var(--t-dur-hit);
-}
-.t-table tbody tr:hover {
-  background: var(--t-signal-wash);
+  transition: background-color var(--t-motion-duration-hit);
 }
 .t-table tbody tr[data-clickable="true"] {
   cursor: pointer;
 }
 .t-table td.t-num,
 .t-table th.t-num {
-  text-align: right;
+  text-align: end;
+}
+/* The header's label box spans the cell, so it carries the alignment of a numeric column. */
+.t-table th.t-num > :is(button, span) {
+  justify-content: flex-end;
 }
 .t-table--dense td {
-  padding: 6px 14px;
+  padding: var(--t-table-dense-cell-padding-block) var(--t-table-dense-cell-padding-inline);
 }
 
 /* Skeleton ------------------------------------------------------------- */
 .t-skel {
   display: block;
-  border-radius: var(--t-r-ctl);
-  background: linear-gradient(90deg, var(--t-sunken) 0%, var(--t-raised) 50%, var(--t-sunken) 100%);
+  border-radius: var(--t-skel-radius);
+  background:
+    linear-gradient(90deg, transparent 0%, var(--t-skel-highlight) 50%, transparent 100%),
+    var(--t-skel-bg);
   background-size: 200% 100%;
-  animation: t-shimmer 1.4s linear infinite;
+  animation: t-shimmer var(--t-motion-duration-loop) linear infinite;
 }
 @keyframes t-shimmer {
   from {
@@ -891,7 +1095,7 @@ button.t-chip:hover {
 @keyframes t-rise {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(var(--t-motion-distance-rise));
   }
   to {
     opacity: 1;
@@ -926,7 +1130,7 @@ button.t-chip:hover {
 }
 @keyframes t-sheet-right {
   from {
-    transform: translateX(24px);
+    transform: translateX(calc(var(--facet-inline-sign, 1) * var(--t-sheet-inline-travel)));
     opacity: 0;
   }
   to {
@@ -938,7 +1142,7 @@ button.t-chip:hover {
   from {
     opacity: 0;
     transform: scale(0.98);
-    filter: blur(6px);
+    filter: blur(var(--t-shimmer-blur));
   }
   to {
     opacity: 1;
@@ -952,54 +1156,54 @@ button.t-chip:hover {
   }
 }
 .t-anim-rise {
-  animation: t-rise var(--t-dur-enter) var(--t-ease-out) both;
+  animation: t-rise var(--t-motion-duration-enter) var(--t-motion-ease-out) both;
 }
 .t-anim-pop {
-  animation: t-pop var(--t-dur-enter) var(--t-ease-spring) both;
+  animation: t-pop var(--t-motion-duration-enter) var(--t-motion-ease-spring) both;
 }
 .t-anim-focus {
-  animation: t-focus-in var(--t-dur-sheet) var(--t-ease-out) both;
+  animation: t-focus-in var(--t-motion-duration-move) var(--t-motion-ease-out) both;
 }
 .t-stagger > * {
-  animation: t-rise var(--t-dur-enter) var(--t-ease-out) both;
+  animation: t-rise var(--t-motion-duration-enter) var(--t-motion-ease-out) both;
 }
 .t-stagger > :nth-child(2) {
-  animation-delay: 24ms;
+  animation-delay: calc(var(--t-motion-stagger) * 1);
 }
 .t-stagger > :nth-child(3) {
-  animation-delay: 48ms;
+  animation-delay: calc(var(--t-motion-stagger) * 2);
 }
 .t-stagger > :nth-child(4) {
-  animation-delay: 72ms;
+  animation-delay: calc(var(--t-motion-stagger) * 3);
 }
 .t-stagger > :nth-child(5) {
-  animation-delay: 96ms;
+  animation-delay: calc(var(--t-motion-stagger) * 4);
 }
 .t-stagger > :nth-child(6) {
-  animation-delay: 120ms;
+  animation-delay: calc(var(--t-motion-stagger) * 5);
 }
 .t-stagger > :nth-child(7) {
-  animation-delay: 144ms;
+  animation-delay: calc(var(--t-motion-stagger) * 6);
 }
 .t-stagger > :nth-child(n + 8) {
-  animation-delay: 168ms;
+  animation-delay: calc(var(--t-motion-stagger) * 7);
 }
 
 /* Depth (focus vs. background) ------------------------------------------ */
 .t-depth {
   transition:
-    opacity var(--t-dur-sheet) var(--t-ease-out),
-    filter var(--t-dur-sheet) var(--t-ease-out),
-    transform var(--t-dur-sheet) var(--t-ease-out);
+    opacity var(--t-motion-duration-move) var(--t-motion-ease-out),
+    filter var(--t-motion-duration-move) var(--t-motion-ease-out),
+    transform var(--t-motion-duration-move) var(--t-motion-ease-out);
 }
 .t-depth[data-depth="1"] {
   opacity: 0.6;
-  filter: blur(calc(var(--t-depth-blur) * 0.6));
+  filter: blur(calc(var(--t-overlay-depth-blur) * 0.6));
   transform: scale(0.985);
 }
 .t-depth[data-depth="2"] {
-  opacity: var(--t-depth-dim);
-  filter: blur(var(--t-depth-blur));
+  opacity: var(--t-overlay-depth-dim);
+  filter: blur(var(--t-overlay-depth-blur));
   transform: scale(0.97);
 }
 .t-depth[data-depth="1"]:hover,
@@ -1014,126 +1218,139 @@ button.t-chip:hover {
 .t-scrim {
   position: fixed;
   inset: 0;
-  z-index: 60;
-  background: var(--t-scrim);
-  backdrop-filter: blur(6px);
-  animation: t-fade var(--t-dur-enter) var(--t-ease-out) both;
+  z-index: var(--t-layer-overlay);
+  background: var(--t-scrim-bg);
+  backdrop-filter: blur(var(--t-scrim-backdrop-blur));
+  animation: t-fade var(--t-motion-duration-enter) var(--t-motion-ease-out) both;
 }
 .t-popover {
   position: absolute;
-  z-index: 70;
-  min-width: 240px;
-  padding: 6px;
-  animation: t-pop var(--t-dur-enter) var(--t-ease-spring) both;
+  z-index: var(--t-layer-dropdown);
+  min-width: var(--t-popover-min-width);
+  padding: var(--t-popover-padding);
+  animation: t-pop var(--t-motion-duration-enter) var(--t-motion-ease-spring) both;
   transform-origin: top;
+}
+/* A menu button: the menu hangs below the button, on its start or end edge. */
+.t-menubtn {
+  position: relative;
+  display: inline-flex;
+}
+.t-menubtn > .t-popover {
+  inset-block-start: calc(100% + var(--t-menubtn-offset));
+  inset-inline-start: 0;
+}
+.t-menubtn[data-align="end"] > .t-popover {
+  inset-inline-start: auto;
+  inset-inline-end: 0;
 }
 .t-menu-item {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--t-menu-item-gap);
   width: 100%;
-  padding: 9px 10px;
+  padding: var(--t-menu-item-padding-block) var(--t-menu-item-padding-inline);
   border: 0;
-  border-radius: var(--t-r-ctl);
+  border-radius: var(--t-menu-item-radius);
   background: none;
-  color: var(--t-ink);
+  color: var(--t-menu-item-fg);
   font: inherit;
-  font-size: var(--t-fs-14);
-  text-align: left;
+  font-size: var(--t-text-base-size);
+  text-align: start;
   cursor: pointer;
 }
-.t-menu-item:hover,
-.t-menu-item[data-active="true"] {
-  background: var(--t-signal-wash);
-}
-.t-menu-item[aria-checked="true"],
-.t-menu-item[aria-current="true"] {
-  box-shadow: inset 2px 0 0 var(--t-signal);
-  background: var(--t-signal-wash);
-}
 .t-menu-label {
-  padding: 10px 10px 4px;
-  font-size: var(--t-fs-11);
+  padding: var(--t-menu-label-padding) var(--t-menu-label-padding)
+    var(--t-menu-label-padding-block-end);
+  font-size: var(--t-text-meta-size);
   font-weight: 500;
-  color: var(--t-muted);
+  color: var(--t-menu-label-fg);
 }
 .t-sheet {
   position: fixed;
-  z-index: 70;
+  z-index: var(--t-layer-modal);
   display: flex;
   flex-direction: column;
-  background: var(--t-float);
-  box-shadow: var(--t-shadow-3);
+  background: var(--t-sheet-bg);
+  box-shadow: var(--t-sheet-shadow);
 }
 .t-sheet--right {
-  top: 12px;
-  right: 12px;
-  bottom: 12px;
-  width: min(560px, calc(100vw - 24px));
-  border-radius: var(--t-r-sheet);
-  animation: t-sheet-right var(--t-dur-sheet) var(--t-ease-out) both;
+  inset-block-start: var(--t-sheet-edge-inset);
+  inset-inline-end: var(--t-sheet-edge-inset);
+  inset-block-end: var(--t-sheet-edge-inset);
+  width: min(var(--t-sheet-right-width), calc(100vw - var(--t-sheet-edge-inset)));
+  border-radius: var(--t-sheet-right-radius);
+  animation: t-sheet-right var(--t-motion-duration-move) var(--t-motion-ease-out) both;
 }
 .t-sheet--bottom {
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
+  inset-block-end: 0;
   max-height: 88vh;
-  border-radius: var(--t-r-sheet) var(--t-r-sheet) 0 0;
-  animation: t-sheet-up var(--t-dur-sheet) var(--t-ease-out) both;
+  border-start-start-radius: var(--t-sheet-bottom-radius-start-start);
+  border-start-end-radius: var(--t-sheet-bottom-radius-start-end);
+  animation: t-sheet-up var(--t-motion-duration-move) var(--t-motion-ease-out) both;
 }
 .t-sheet--full {
   inset: 0;
   border-radius: 0;
-  background: var(--t-ground);
-  animation: t-focus-in var(--t-dur-sheet) var(--t-ease-out) both;
+  background: var(--t-sheet-full-bg);
+  animation: t-focus-in var(--t-motion-duration-move) var(--t-motion-ease-out) both;
 }
 .t-sheet__grip {
-  width: 40px;
-  height: 4px;
-  margin: 8px auto 0;
-  border-radius: 2px;
-  background: var(--t-line-strong);
+  width: var(--t-sheet-grip-width);
+  height: var(--t-sheet-grip-height);
+  margin: var(--t-sheet-grip-margin-block-start) auto 0;
+  border-radius: var(--t-sheet-grip-radius);
+  background: var(--t-sheet-grip-bg);
 }
 .t-sheet__head {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 14px 18px;
-  border-bottom: 1px solid var(--t-line);
+  gap: var(--t-sheet-head-gap);
+  padding: var(--t-sheet-head-padding-block) var(--t-sheet-head-padding-inline);
+  border-block-end: var(--t-size-hairline) solid var(--t-sheet-head-border);
 }
 .t-sheet__body {
   flex: 1;
   min-height: 0;
   overflow: auto;
-  padding: 18px;
+  padding: var(--t-sheet-body-padding);
 }
 .t-sheet__foot {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--t-sheet-foot-gap);
   justify-content: flex-end;
-  padding: 14px 18px;
-  border-top: 1px solid var(--t-line);
+  padding: var(--t-sheet-foot-padding-block) var(--t-sheet-foot-padding-inline);
+  border-block-start: var(--t-size-hairline) solid var(--t-sheet-foot-border);
 }
 .t-tooltip {
   position: absolute;
-  z-index: 80;
-  padding: 6px 10px;
-  border-radius: var(--t-r-ctl);
-  background: var(--t-ink);
-  color: var(--t-ground);
-  font-size: var(--t-fs-12);
+  z-index: var(--t-layer-tooltip);
+  padding: var(--t-tooltip-padding-block) var(--t-tooltip-padding-inline);
+  border-radius: var(--t-tooltip-radius);
+  background: var(--t-tooltip-bg);
+  color: var(--t-tooltip-fg);
+  font-size: var(--t-text-meta-size);
   white-space: nowrap;
   pointer-events: none;
-  animation: t-pop var(--t-dur-enter) var(--t-ease-out) both;
+  animation: t-pop var(--t-motion-duration-enter) var(--t-motion-ease-out) both;
 }
-/* The document's tooltip (TooltipLayer): placed in window coordinates, above every overlay. */
+/* The document's tooltip (TooltipLayer): placed in window coordinates, above every overlay.
+ * Its width is its text's own, up to the maximum, wherever it stands: a fixed box near the
+ * window's edge would otherwise shrink to the room left of the edge. Lines break between
+ * words; only a single word longer than the maximum is broken. */
 .t-tooltip--layer {
   position: fixed;
-  z-index: 200;
-  max-width: min(320px, calc(100vw - 12px));
+  z-index: var(--t-layer-tooltip);
+  width: max-content;
+  max-width: min(
+    var(--t-tooltip-layer-max-width),
+    calc(100vw - var(--t-tooltip-layer-viewport-gutter))
+  );
   white-space: normal;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   line-height: 1.4;
 }
 .t-tooltip--layer[data-ready="no"] {
@@ -1142,79 +1359,83 @@ button.t-chip:hover {
 .t-tooltip--layer::after {
   content: "";
   position: absolute;
+  /* stylelint-disable-next-line facet/no-physical-direction -- The arrow offset is measured from the tooltip’s physical left edge. */
   left: var(--t-tip-arrow, 50%);
-  width: 8px;
-  height: 8px;
+  width: var(--t-tooltip-arrow-size);
+  height: var(--t-tooltip-arrow-size);
   background: inherit;
   transform: translateX(-50%) rotate(45deg);
 }
 .t-tooltip--layer[data-pos="top"]::after {
-  bottom: -4px;
+  bottom: calc(-1 * var(--t-tooltip-arrow-overhang));
 }
 .t-tooltip--layer[data-pos="bottom"]::after {
-  top: -4px;
+  top: calc(-1 * var(--t-tooltip-arrow-overhang));
 }
 .t-toast {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 12px 16px;
-  border-radius: var(--t-r-panel);
-  background: var(--t-float);
-  box-shadow: var(--t-shadow-3);
-  animation: t-rise var(--t-dur-enter) var(--t-ease-out) both;
+  gap: var(--t-toast-gap);
+  border-radius: var(--t-toast-radius);
+  background: var(--t-toast-bg);
+  color: var(--t-toast-fg);
+  box-shadow: var(--t-toast-shadow);
+  animation: t-rise var(--t-motion-duration-enter) var(--t-motion-ease-out) both;
 }
 
 /* Metric --------------------------------------------------------------- */
 .t-metric {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--t-metric-gap);
   min-width: 0;
 }
 .t-metric__value {
-  font-size: var(--t-fs-28);
+  font-size: var(--t-text-title-size);
   font-weight: 300;
   line-height: 1;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
 }
 .t-metric__value small {
-  font-size: 0.6em;
-  color: var(--t-muted);
+  font-size: var(--t-text-body-size);
+  color: var(--t-metric-value-unit-fg);
 }
 .t-metric__unit {
-  font-size: var(--t-fs-13);
+  font-size: var(--t-text-base-size);
   letter-spacing: normal;
-  color: var(--t-muted);
+  color: var(--t-metric-unit-fg);
 }
 .t-metric--large .t-metric__value {
-  font-size: var(--t-fs-40);
+  font-size: var(--t-text-display-size);
+}
+.t-metric--large .t-metric__value small {
+  font-size: var(--t-text-heading-size);
 }
 .t-metric[data-measured="false"] .t-metric__value {
-  color: var(--t-faint);
+  color: var(--t-metric-unmeasured-value-fg);
 }
 .t-metric__label {
-  font-size: var(--t-fs-12);
-  color: var(--t-muted);
+  font-size: var(--t-text-meta-size);
+  color: var(--t-metric-label-fg);
 }
 /* The count-up animates a registered integer that a counter prints: digits only, no layout. */
-@property --t-counter-value {
+@property --_t-counter-value {
   syntax: "<integer>";
   inherits: false;
   initial-value: 0;
 }
 .t-counter {
-  --t-counter-value: var(--t-counter-target, 0);
-  counter-reset: t-count var(--t-counter-value);
-  animation: t-count var(--t-dur-flight) var(--t-ease-out) both;
+  --_t-counter-value: var(--t-counter-target, 0);
+  counter-reset: t-count var(--_t-counter-value);
+  animation: t-count var(--t-motion-duration-move) var(--t-motion-ease-out) both;
 }
 .t-counter::after {
   content: counter(t-count);
 }
 @keyframes t-count {
   from {
-    --t-counter-value: 0;
+    --_t-counter-value: 0;
   }
 }
 
@@ -1224,33 +1445,35 @@ button.t-chip:hover {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 12px;
-  padding: 56px 24px;
-  border-radius: var(--t-r-panel);
+  gap: var(--t-empty-gap);
+  padding: var(--t-empty-padding-block) var(--t-empty-padding-inline);
+  border-radius: var(--t-empty-radius);
   background:
-    repeating-linear-gradient(-45deg, transparent 0 10px, var(--t-line) 10px 11px), var(--t-surface);
-  box-shadow: inset 0 0 0 1px var(--t-line);
+    /* stylelint-disable-next-line facet/no-raw-px -- Fine diagonal hatch distinguishes the empty surface. */
+    repeating-linear-gradient(-45deg, transparent 0 10px, var(--t-empty-hatch) 10px 11px),
+    var(--t-empty-bg);
+  box-shadow: inset 0 0 0 var(--t-size-hairline) var(--t-empty-border);
 }
 .t-empty--plain {
   background: none;
   box-shadow: none;
 }
 .t-empty__art {
-  color: var(--t-faint);
+  color: var(--t-empty-art-fg);
 }
 .t-empty__title {
   margin: 0;
-  font-size: var(--t-fs-20);
+  font-size: var(--t-text-heading-size);
   font-weight: 400;
 }
 .t-empty__body {
   margin: 0;
   max-width: 52ch;
-  color: var(--t-muted);
+  color: var(--t-empty-body-fg);
   line-height: 1.6;
 }
 .t-empty--error .t-empty__art {
-  color: var(--t-bad);
+  color: var(--t-empty-error-art-fg);
 }
 
 /* A disabled action with its reason beside it (Button `disabledReason`). */
@@ -1258,24 +1481,24 @@ button.t-chip:hover {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 8px;
+  gap: var(--t-btn-reason-row-gap) var(--t-btn-reason-column-gap);
   max-width: 100%;
 }
 .t-btn-reason__text {
-  color: var(--t-muted);
-  font-size: var(--t-fs-12);
+  color: var(--t-btn-reason-text-fg);
+  font-size: var(--t-text-meta-size);
   line-height: 1.35;
 }
 
 .t-empty--forbidden .t-empty__art {
-  color: var(--t-muted);
+  color: var(--t-empty-forbidden-art-fg);
 }
 
 /* Visually hidden, still read ------------------------------------------- */
 .t-sr-only {
   position: absolute;
-  width: 1px;
-  height: 1px;
+  width: var(--t-size-sr-box);
+  height: var(--t-size-sr-box);
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
@@ -1286,9 +1509,6 @@ button.t-chip:hover {
   display: flex;
   width: 100%;
 }
-.t-btn[aria-busy="true"] {
-  cursor: progress;
-}
 .t-segment--full {
   display: flex;
 }
@@ -1296,31 +1516,10 @@ button.t-chip:hover {
   flex: 1;
   justify-content: center;
 }
-.t-segment__opt[aria-disabled="true"] {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
 
 /* A list row that does nothing is not drawn as pressable. */
 .t-list-row--static {
   cursor: default;
-}
-.t-list-row--static:hover {
-  background: none;
-}
-.t-list-row[aria-current="true"],
-.t-list-row[aria-current="page"] {
-  box-shadow: inset 2px 0 0 var(--t-signal);
-  background: var(--t-signal-wash);
-}
-
-/* Table rows as a grid --------------------------------------------------- */
-.t-table tbody tr[aria-selected="true"] {
-  background: var(--t-signal-wash);
-  box-shadow: inset 2px 0 0 var(--t-signal);
-}
-.t-table tbody tr:focus-visible {
-  outline-offset: -2px;
 }
 
 /* Overlay titles are headings; their size comes from .t-h3. */
@@ -1330,8 +1529,8 @@ button.t-chip:hover {
 .t-dialog--inline {
   position: relative;
   z-index: auto;
-  left: auto;
-  top: auto;
+  inset-inline-start: auto;
+  inset-block-start: auto;
   transform: none;
   max-height: none;
 }
@@ -1340,33 +1539,33 @@ button.t-chip:hover {
 .t-loading {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 8px 0;
+  gap: var(--t-loading-gap);
+  padding: var(--t-loading-padding-block) 0;
 }
 .t-loading__row {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 12px 14px;
-  border-radius: var(--t-r-ctl);
-  box-shadow: inset 0 0 0 1px var(--t-line);
+  gap: var(--t-loading-row-gap);
+  padding: var(--t-loading-row-padding-block) var(--t-loading-row-padding-inline);
+  border-radius: var(--t-loading-row-radius);
+  box-shadow: inset 0 0 0 var(--t-size-hairline) var(--t-loading-row-border);
 }
 .t-loading[data-shape="table"] {
   gap: 0;
   padding: 0;
-  border-radius: var(--t-r-panel);
-  background: var(--t-surface);
+  border-radius: var(--t-loading-table-radius);
+  background: var(--t-loading-table-bg);
   overflow: hidden;
 }
 .t-loading[data-shape="table"] .t-loading__row {
   display: grid;
   grid-template-columns: 2fr 1fr;
-  gap: 16px;
+  gap: var(--t-loading-table-row-gap);
   align-items: center;
-  min-height: 44px;
-  padding: 0 12px;
+  min-height: var(--t-loading-min-height);
+  padding: 0 var(--t-loading-table-row-padding-inline);
   border-radius: 0;
-  box-shadow: 0 -1px 0 var(--t-line);
+  box-shadow: 0 calc(-1 * var(--t-size-hairline)) 0 var(--t-loading-table-row-border);
 }
 .t-loading[data-shape="surface"] .t-loading__row {
   padding: 0;
@@ -1378,40 +1577,49 @@ button.t-chip:hover {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 12px;
-  padding: 12px 16px;
-  border-radius: var(--t-r-panel);
-  background: var(--t-sunken);
-  color: var(--t-ink-2);
-  font-size: var(--t-fs-13);
+  gap: var(--t-offline-row-gap) var(--t-offline-column-gap);
+  padding: var(--t-offline-padding-block) var(--t-offline-padding-inline);
+  border-radius: var(--t-offline-radius);
+  background: var(--t-offline-bg);
+  color: var(--t-offline-fg);
+  font-size: var(--t-text-base-size);
 }
 .t-offline__sign {
-  color: var(--t-warn);
+  color: var(--t-offline-sign-fg);
 }
 .t-offline__title {
-  color: var(--t-ink);
+  color: var(--t-offline-title-fg);
   font-weight: 500;
 }
 .t-offline__since {
-  color: var(--t-muted);
-  font-size: var(--t-fs-12);
+  color: var(--t-offline-since-fg);
+  font-size: var(--t-text-meta-size);
 }
 
 /* Toast ------------------------------------------------------------------ */
 .t-toast {
   position: relative;
   overflow: hidden;
-  min-height: 48px;
-  padding: 6px 8px 6px 16px;
-  font-size: var(--t-fs-14);
+  min-height: var(--t-toast-min-height);
+  padding-block: var(--t-toast-padding-block);
+  padding-inline: var(--t-toast-padding-inline-start) var(--t-toast-padding-inline-end);
+  font-size: var(--t-text-base-size);
 }
 .t-toast[data-leaving="true"] {
-  animation: t-toast-out var(--t-dur-enter) var(--t-ease-out) both;
+  animation: t-toast-out var(--t-motion-duration-enter) var(--t-motion-ease-out) both;
 }
+/*
+ * Intent tones are measured against the page, not against the inverse surface, where
+ * they fall below 3:1. Inside a toast the icon's shape and the edge carry the tone.
+ */
 .t-toast[data-tone="bad"] {
   box-shadow:
-    inset 3px 0 0 var(--t-bad),
-    var(--t-shadow-3);
+    inset calc(var(--facet-inline-sign, 1) * var(--t-toast-rail)) 0 0 var(--t-toast-bad-rail),
+    var(--t-toast-bad-shadow);
+}
+.t-toast .t-ok,
+.t-toast .t-bad {
+  color: var(--t-toast-fg);
 }
 .t-toast__text {
   flex: 1;
@@ -1419,33 +1627,34 @@ button.t-chip:hover {
 }
 .t-toast__note,
 .t-toast__seconds {
-  color: var(--t-muted);
-  font-size: var(--t-fs-12);
+  color: var(--t-toast-fg);
+  font-size: var(--t-text-meta-size);
 }
 .t-toast__seconds {
   min-width: 3ch;
-  text-align: right;
+  text-align: end;
 }
 .t-toast__undo {
-  color: var(--t-signal);
+  color: var(--t-toast-undo-fg);
+  font-weight: 600;
   text-decoration: underline;
-  text-underline-offset: 3px;
+  text-underline-offset: var(--t-text-underline-offset-action);
 }
 /* The remaining time drains as a bar (scaleX only); hover or focus pause it. */
 .t-toast__track {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 3px;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
+  inset-block-end: 0;
+  height: var(--t-toast-track-height);
 }
 .t-toast__rest {
   display: block;
   height: 100%;
-  background: var(--t-signal);
+  background: var(--t-toast-rest-bg);
   opacity: 0.6;
   transform-origin: left center;
-  animation: t-countdown var(--t-toast-duration, 8s) linear both;
+  animation: t-countdown var(--t-toast-duration, var(--t-motion-duration-toast)) linear both;
 }
 .t-toast[data-paused="true"] .t-toast__rest {
   animation-play-state: paused;
@@ -1461,39 +1670,41 @@ button.t-chip:hover {
 @keyframes t-toast-out {
   to {
     opacity: 0;
-    transform: translateY(12px) scale(0.96);
+    transform: translateY(var(--t-toast-exit-travel)) scale(0.96);
   }
 }
 /* Only as large as its toasts, so it never covers anything else. */
 .t-toast-region {
   position: fixed;
-  left: 50%;
-  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
-  z-index: 75;
+  inset-inline-start: 50%;
+  inset-block-end: calc(var(--t-toast-region-block-end) + env(safe-area-inset-bottom, 0px));
+  z-index: var(--t-layer-toast);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: var(--t-toast-region-gap);
   width: max-content;
-  max-width: calc(100% - 32px);
-  transform: translateX(-50%);
+  max-width: calc(100% - var(--t-toast-region-viewport-gutter));
+  transform: translateX(calc(-50% * var(--facet-inline-sign, 1)));
 }
 .t-toast-region--inline {
   position: relative;
-  left: auto;
-  bottom: auto;
+  inset-inline-start: auto;
+  inset-block-end: auto;
   z-index: auto;
   transform: none;
 }
 .t-shell[data-layout="mobile"] .t-toast-region {
-  bottom: calc(var(--t-tab-h) + 16px + env(safe-area-inset-bottom, 0px));
+  inset-block-end: calc(
+    var(--t-size-bar-tab) + var(--t-shell-toast-clearance) + env(safe-area-inset-bottom, 0px)
+  );
 }
 @media (prefers-reduced-motion: reduce) {
   .t-toast__rest {
     animation: none;
   }
   .t-toast[data-leaving="true"] {
-    animation: t-fade var(--t-dur-enter) reverse both;
+    animation: t-fade var(--t-motion-duration-enter) reverse both;
   }
 }
 
@@ -1505,36 +1716,36 @@ button.t-chip:hover {
   position: relative;
 }
 .t-confirm[data-state="armed"] {
-  background: var(--t-bad);
-  color: var(--t-ground);
+  background: var(--t-confirm-armed-bg);
+  color: var(--t-confirm-armed-fg);
   box-shadow: none;
 }
 .t-confirm.t-btn--primary[data-state="armed"] {
-  background: var(--t-signal);
-  color: var(--t-signal-ink);
+  background: var(--t-confirm-primary-armed-bg);
+  color: var(--t-confirm-primary-armed-fg);
 }
 .t-confirm.t-btn--default[data-state="armed"],
 .t-confirm:not(.t-btn--danger):not(.t-btn--primary)[data-state="armed"] {
-  background: var(--t-ink);
-  color: var(--t-ground);
+  background: var(--t-confirm-default-armed-bg);
+  color: var(--t-confirm-default-armed-fg);
 }
 /* A pulsing ring while armed: a pseudo element that scales and fades, nothing else moves. */
 .t-confirm[data-state="armed"]::after {
   content: "";
   position: absolute;
-  inset: -3px;
+  inset: calc(-1 * var(--t-confirm-outline-inset));
   border-radius: inherit;
-  box-shadow: 0 0 0 2px currentColor;
-  color: var(--t-bad);
+  box-shadow: 0 0 0 var(--t-size-rule) currentColor;
+  color: var(--t-confirm-armed-after-fg);
   opacity: 0.5;
-  animation: t-confirm-ring 1.2s var(--t-ease-out) infinite;
+  animation: t-confirm-ring var(--t-motion-duration-ring) var(--t-motion-ease-out) infinite;
   pointer-events: none;
 }
 .t-confirm.t-btn--primary[data-state="armed"]::after {
-  color: var(--t-signal);
+  color: var(--t-confirm-primary-armed-after-fg);
 }
 .t-confirm[data-state="done"] {
-  color: var(--t-ok);
+  color: var(--t-confirm-done-fg);
 }
 @keyframes t-confirm-ring {
   from {
@@ -1553,8 +1764,8 @@ button.t-chip:hover {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  gap: 12px;
-  min-height: 104px;
+  gap: var(--t-area-bar-gap);
+  min-height: var(--t-area-bar-min-height);
   min-width: 0;
   width: 100%;
 }
@@ -1564,13 +1775,13 @@ button.t-chip:hover {
 .t-area-bar__head {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--t-area-bar-head-gap);
   min-width: 0;
-  min-height: 40px;
+  min-height: var(--t-area-bar-tab-min-height);
 }
 .t-area-bar__title {
   margin: 0;
-  font-size: var(--t-fs-28);
+  font-size: var(--t-text-title-size);
   font-weight: 400;
   letter-spacing: -0.01em;
 }
@@ -1584,26 +1795,35 @@ button.t-chip:hover {
 .t-area-bar__tabs {
   position: relative;
   display: flex;
-  gap: 4px;
+  gap: var(--t-area-bar-tabs-gap);
   overflow-x: auto;
   scrollbar-width: none;
-  margin-inline-start: -12px;
-  background: linear-gradient(var(--t-line), var(--t-line)) no-repeat left 12px bottom /
-    calc(100% - 12px) 1px;
+  margin-inline-start: calc(-1 * var(--t-area-bar-tab-inset));
+  background: linear-gradient(var(--t-area-bar-tabs-bg), var(--t-area-bar-tabs-bg)) no-repeat
+    var(--facet-inline-edge, left) var(--t-area-bar-tab-inset) bottom /
+    calc(100% - var(--t-area-bar-tab-inset)) var(--t-size-hairline);
 }
 /* The edge that hides tabs fades; a mask reads only alpha, so currentColor is an opaque stop. */
 .t-area-bar__tabs[data-edge-end="true"] {
-  mask-image: linear-gradient(to right, currentColor calc(100% - 40px), transparent);
+  mask-image: linear-gradient(
+    var(--facet-inline-angle, 90deg),
+    currentColor calc(100% - var(--t-area-bar-edge-fade)),
+    transparent
+  );
 }
 .t-area-bar__tabs[data-edge-start="true"] {
-  mask-image: linear-gradient(to right, transparent, currentColor 40px);
+  mask-image: linear-gradient(
+    var(--facet-inline-angle, 90deg),
+    transparent,
+    currentColor var(--t-area-bar-edge-fade)
+  );
 }
 .t-area-bar__tabs[data-edge-start="true"][data-edge-end="true"] {
   mask-image: linear-gradient(
-    to right,
+    var(--facet-inline-angle, 90deg),
     transparent,
-    currentColor 40px,
-    currentColor calc(100% - 40px),
+    currentColor var(--t-area-bar-edge-fade),
+    currentColor calc(100% - var(--t-area-bar-edge-fade)),
     transparent
   );
 }
@@ -1612,68 +1832,138 @@ button.t-chip:hover {
   display: inline-flex;
   align-items: center;
   flex: none;
-  min-height: 40px;
-  padding: 0 12px;
+  min-height: var(--t-area-bar-tab-min-height);
+  padding: 0 var(--t-area-bar-tab-padding-inline);
   border: 0;
+  border-radius: var(--t-area-bar-tab-radius-block-start) var(--t-area-bar-tab-radius-block-start) 0
+    0;
   background: none;
-  color: var(--t-muted);
+  color: var(--t-area-bar-tab-fg);
   font: inherit;
-  font-size: var(--t-fs-14);
+  font-size: var(--t-text-base-size);
   white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
 }
-.t-area-bar__tab:hover,
-.t-area-bar__tab[aria-selected="true"],
-.t-area-bar__tab[aria-current="page"] {
-  color: var(--t-ink);
-}
 .t-area-bar__count {
-  margin-left: 6px;
-  font-family: var(--t-mono);
-  font-size: var(--t-fs-11);
-  color: var(--t-muted);
+  margin-inline-start: var(--t-area-bar-count-margin-inline-start);
+  font-family: var(--t-font-mono);
+  font-size: var(--t-text-meta-size);
+  color: var(--t-area-bar-count-fg);
 }
 .t-area-bar__indicator {
   position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 1px;
-  height: 2px;
-  background: var(--t-signal);
-  transform-origin: 0 50%;
+  inset-inline-start: 0;
+  inset-block-end: 0;
+  width: var(--t-size-hairline);
+  height: var(--t-size-rule);
+  background: var(--t-area-bar-indicator-bg);
+  transform-origin: var(--facet-inline-edge, left) center;
   opacity: var(--t-indicator-o, 0);
-  transform: translateX(calc(var(--t-indicator-x, 0px) + 12px))
+  transform: translateX(
+      calc(var(--facet-inline-sign, 1) * (var(--t-indicator-x, 0px) + var(--t-area-bar-tab-inset)))
+    )
     scaleX(calc(var(--t-indicator-w, 0) - 24));
 }
 .t-area-bar__indicator[data-glide="true"] {
-  transition: transform var(--t-dur-enter) var(--t-ease-spring);
+  transition: transform var(--t-motion-duration-enter) var(--t-motion-ease-spring);
 }
 .t-area-bar__separator {
   flex: none;
   align-self: center;
-  width: 1px;
-  height: 20px;
-  margin: 0 8px;
-  background: var(--t-line-strong);
+  width: var(--t-size-hairline);
+  height: var(--t-area-bar-separator-height);
+  margin: 0 var(--t-area-bar-separator-margin-inline);
+  background: var(--t-area-bar-separator-bg);
 }
 /* The one tab transition, content only. Fill mode backwards, never both: a transform kept
    after the end would make the panel the containing block of every fixed descendant. */
 .t-tab-panel {
   min-width: 0;
-  animation: t-tab-in var(--t-dur-enter) var(--t-ease-spring) backwards;
+  animation: t-tab-in var(--t-motion-duration-enter) var(--t-motion-ease-spring) backwards;
 }
 .t-area-bar + .t-tab-panel {
-  margin-top: var(--t-s-6);
+  margin-block-start: var(--t-area-bar-tab-panel-margin-block-start);
 }
 @keyframes t-tab-in {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(var(--t-tab-panel-enter-travel));
   }
 }
 @media (pointer: coarse) {
   .t-area-bar__tab {
-    min-height: 44px;
+    min-height: var(--t-area-bar-tab-min-height-coarse);
   }
+}
+
+/* Error summary: the errors of a form that could not be sent --------------- */
+.t-error-summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-error-summary-gap);
+  padding: var(--t-error-summary-padding);
+  border: var(--t-size-hairline) solid var(--t-error-summary-border);
+  border-radius: var(--t-error-summary-radius);
+  background: var(--t-error-summary-bg);
+}
+.t-error-summary__title {
+  margin: 0;
+  font-size: var(--t-text-base-size);
+  font-weight: 600;
+  color: var(--t-error-summary-title-fg);
+}
+.t-error-summary__list {
+  margin: 0;
+  padding-inline-start: var(--t-error-summary-list-padding-inline-start);
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-error-summary-list-gap);
+}
+.t-error-summary__list a {
+  color: var(--t-error-summary-list-fg);
+  text-decoration: underline;
+}
+
+/* Physical transforms and shadow offsets follow the element's writing direction. */
+:where(
+  .t-switch__thumb,
+  .t-sheet--right,
+  .t-dialog,
+  .t-toast,
+  .t-toast-region,
+  .t-area-bar__tabs,
+  .t-menu-item,
+  .t-table tbody tr,
+  .t-list-row
+) {
+  --facet-inline-sign: 1;
+}
+:where(
+  .t-switch__thumb,
+  .t-sheet--right,
+  .t-dialog,
+  .t-toast,
+  .t-toast-region,
+  .t-area-bar__tabs,
+  .t-menu-item,
+  .t-table tbody tr,
+  .t-list-row
+):dir(rtl) {
+  --facet-inline-sign: -1;
+}
+.t-icon[data-inline-icon]:dir(rtl) {
+  transform: scaleX(-1);
+}
+.t-meter__value:dir(rtl),
+.t-toast__rest:dir(rtl) {
+  transform-origin: right center;
+}
+.t-area-bar__tabs {
+  --facet-inline-edge: left;
+  --facet-inline-angle: 90deg;
+}
+.t-area-bar__tabs:dir(rtl) {
+  --facet-inline-edge: right;
+  --facet-inline-angle: 270deg;
 }

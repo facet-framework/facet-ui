@@ -1,8 +1,4 @@
-import ErrorState from "./ErrorState";
-import { withErrorStateLogic } from "./ErrorState.hoc";
+import { ErrorStateControl } from "./ErrorState";
 
-export default withErrorStateLogic(ErrorState);
-
+export default ErrorStateControl;
 export * from "./ErrorState";
-export * from "./ErrorState.hoc";
-export { ErrorState };

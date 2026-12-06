@@ -244,7 +244,7 @@ export function App() {
 
   return (
     <AppShell
-      theme={{ theme: "paper", mode: "light" }}
+      theme={{ theme: "facet", mode: "light" }}
       top={
         <AppBar
           brand={
@@ -282,7 +282,7 @@ export function App() {
           <Dialog
             open={confirmClear}
             title="Clear the board?"
-            onClose={() => setConfirmClear(false)}
+            onOpenChange={setConfirmClear}
             footer={
               <>
                 <Button onClick={() => setConfirmClear(false)}>Cancel</Button>
@@ -381,7 +381,7 @@ export function App() {
                 top: n.y,
                 width: n.w,
                 minHeight: n.h,
-                zIndex: n.id === selected ? 2 : undefined,
+                zIndex: n.id === selected ? "var(--t-layer-raised)" : undefined,
                 background: n.kind === "note" ? colorOf(n.color) : undefined,
               }}
               onPointerDown={(e) => onNoteDown(e, n)}
@@ -483,7 +483,7 @@ export function App() {
               label="Note colour"
               value={sel.color}
               options={colors}
-              onChange={(c) =>
+              onValueChange={(c) =>
                 commit({
                   ...board,
                   notes: board.notes.map((n) => (n.id === sel.id ? { ...n, color: c } : n)),

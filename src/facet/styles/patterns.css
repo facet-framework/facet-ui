@@ -3,89 +3,89 @@
 .t-finding {
   display: flex;
   flex-direction: column;
-  gap: var(--t-s-2);
-  padding: var(--t-s-4) 0 var(--t-s-6);
+  gap: var(--t-finding-gap);
+  padding: var(--t-finding-padding-block-start) 0 var(--t-finding-padding-block-end);
 }
 .t-finding .t-lead {
-  margin-top: var(--t-s-2);
+  margin-block-start: var(--t-finding-lead-margin-block-start);
 }
 .t-finding__aside {
-  margin-top: var(--t-s-4);
+  margin-block-start: var(--t-finding-aside-margin-block-start);
 }
 /* The figure mark stands beside the number at the number's cap height. */
 .t-finding__figure {
   display: flex;
   align-items: center;
-  gap: var(--t-s-4);
+  gap: var(--t-finding-figure-gap);
 }
 .t-finding__figure .t-logo-mark {
   width: 0.62em;
   height: 0.62em;
-  font-size: var(--t-fs-96);
+  font-size: var(--t-text-figure-size);
 }
-@media (max-width: 767px) {
+/* A card in a grid is its own size container, so the figure follows the card's width. */
+@container (max-width: 479px) {
   .t-finding__figure .t-logo-mark {
-    font-size: var(--t-fs-64);
+    font-size: var(--t-text-figure-size);
   }
 }
 
 .t-dist {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--t-dist-gap);
 }
 .t-dist__band {
   display: flex;
-  gap: 2px;
-  height: 10px;
-  border-radius: var(--t-r-pill);
+  gap: var(--t-dist-band-gap);
+  height: var(--t-dist-band-height);
+  border-radius: var(--t-dist-band-radius);
   overflow: hidden;
 }
 .t-dist__seg {
   flex-basis: 0;
-  min-width: 3px;
+  min-width: var(--t-dist-seg-min-width);
   padding: 0;
   border: 0;
   cursor: pointer;
   transition:
-    filter var(--t-dur-hit),
-    transform var(--t-dur-enter) var(--t-ease-spring);
+    filter var(--t-motion-duration-hit),
+    transform var(--t-motion-duration-enter) var(--t-motion-ease-spring);
 }
-.t-dist__seg:hover {
-  filter: brightness(1.2);
-}
-.t-dist__seg[aria-pressed="true"] {
-  box-shadow: inset 0 0 0 2px var(--t-ink);
+/* A part that was not measured: a short hatched slot outside the proportion. */
+.t-dist__unmeasured {
+  flex: none;
+  width: calc(2 * var(--t-dist-band-height));
 }
 .t-dist__legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 18px;
-  font-size: var(--t-fs-12);
-  color: var(--t-ink-2);
+  gap: var(--t-dist-legend-row-gap) var(--t-dist-legend-column-gap);
+  font-size: var(--t-text-meta-size);
+  color: var(--t-dist-legend-fg);
 }
 
 .t-deck {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--t-deck-gap);
 }
 
 .t-toolbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px 14px;
-  padding: 10px 0 14px;
+  gap: var(--t-toolbar-row-gap) var(--t-toolbar-column-gap);
+  padding: var(--t-toolbar-padding-block-start) 0 var(--t-toolbar-padding-block-end);
 }
 .t-toolbar__search {
-  flex: 0 1 320px;
-  min-width: 200px;
+  flex: 0 1 var(--t-toolbar-search-flex);
+  min-width: var(--t-toolbar-search-min-width);
 }
 .t-toolbar__facets {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--t-toolbar-facets-gap);
   align-items: center;
   flex: 1 1 auto;
   min-width: 0;
@@ -93,10 +93,10 @@
 .t-toolbar__end {
   display: flex;
   align-items: center;
-  gap: 6px;
-  margin-left: auto;
+  gap: var(--t-toolbar-end-gap);
+  margin-inline-start: auto;
 }
-@media (max-width: 767px) {
+@container (max-width: 767px) {
   .t-toolbar__search {
     flex: 1 1 100%;
   }
@@ -108,14 +108,14 @@
     flex-basis: 100%;
   }
   .t-toolbar__end {
-    margin-left: 0;
+    margin-inline-start: 0;
   }
 }
 
 .t-collection {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--t-collection-gap);
   min-width: 0;
 }
 
@@ -123,33 +123,31 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 4px;
-  padding: 14px 0 0;
+  gap: var(--t-pager-gap);
+  padding: var(--t-pager-padding-block-start) 0 0;
+}
+.t-pager__size {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--t-pager-size-gap);
 }
 .t-pager__num {
-  min-width: 30px;
-  height: 30px;
-  padding: 0 6px;
+  min-width: var(--t-pager-num-height);
+  height: var(--t-pager-num-height);
+  padding: 0 var(--t-pager-num-padding-inline);
   border: 0;
-  border-radius: var(--t-r-ctl);
+  border-radius: var(--t-pager-num-radius);
   background: none;
-  color: var(--t-ink-2);
+  color: var(--t-pager-num-fg);
   font: inherit;
-  font-family: var(--t-mono);
-  font-size: var(--t-fs-12);
+  font-family: var(--t-font-mono);
+  font-size: var(--t-text-meta-size);
   cursor: pointer;
-}
-.t-pager__num:hover {
-  background: var(--t-signal-wash);
-}
-.t-pager__num[aria-current="page"] {
-  background: var(--t-signal);
-  color: var(--t-signal-ink);
 }
 .t-pager--compact {
   flex-direction: column;
   align-items: stretch;
-  gap: 10px;
+  gap: var(--t-pager-compact-gap);
   text-align: center;
 }
 
@@ -157,70 +155,94 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: var(--t-crumbs-gap);
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: var(--t-fs-13);
+  font-size: var(--t-text-base-size);
 }
 .t-crumbs li {
   display: inline-flex;
   align-items: center;
-  gap: 2px;
+  gap: var(--t-crumbs-item-gap);
   min-width: 0;
 }
 .t-crumbs > ol > li > a,
-.t-crumbs > ol > li > button,
-.t-crumbs__caret {
-  padding: 2px 6px;
+.t-crumbs > ol > li > button {
+  padding: var(--t-crumbs-item-padding-block) var(--t-crumbs-item-padding-inline);
   border: 0;
-  border-radius: var(--t-r-ctl);
+  border-radius: var(--t-crumbs-item-radius);
   background: none;
-  color: var(--t-muted);
+  color: var(--t-crumbs-item-fg);
   font: inherit;
   text-decoration: none;
   cursor: pointer;
 }
-.t-crumbs > ol > li > a:hover,
-.t-crumbs > ol > li > button:hover,
-.t-crumbs__caret:hover {
-  color: var(--t-ink);
-  background: var(--t-signal-wash);
-}
 .t-crumbs > ol > li > [aria-current="page"] {
-  padding: 2px 6px;
-  color: var(--t-ink);
+  padding: var(--t-crumbs-item-padding-block-selected) var(--t-crumbs-item-padding-inline-selected);
+  color: var(--t-crumbs-item-fg-selected);
 }
 .t-crumbs__text {
-  padding: 2px 6px;
-  color: var(--t-muted);
+  padding: var(--t-crumbs-text-padding-block) var(--t-crumbs-text-padding-inline);
+  color: var(--t-crumbs-text-fg);
 }
+/* WCAG 2.5.8 asks for a 24 by 24 target. The button is that large, but a negative margin of the
+ * same outset gives the layout back the glyph's own footprint, so the separators keep their
+ * rhythm. The visible chip is the glyph box inside the target and is only filled while the
+ * pointer rests on it or the keyboard focus is on it. */
 .t-crumbs__caret {
+  position: relative;
   display: inline-flex;
-  padding: 2px !important;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--t-size-target-min);
+  min-height: var(--t-size-target-min);
+  margin: calc(-1 * var(--t-crumbs-caret-outset));
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--t-crumbs-caret-fg);
+  font: inherit;
+  cursor: pointer;
+}
+.t-crumbs__caret::before {
+  content: "";
+  position: absolute;
+  inset: var(--t-crumbs-caret-outset);
+  border-radius: var(--t-crumbs-caret-chip-radius);
+}
+.t-crumbs__caret > svg {
+  position: relative;
 }
 .t-crumbs .t-popover {
-  z-index: 60;
-  min-width: 240px;
+  z-index: var(--t-layer-dropdown);
+  min-width: var(--t-crumbs-min-width);
 }
 .t-crumbs__anchor {
   position: relative;
 }
 .t-crumbs__menu {
-  max-width: min(360px, calc(100vw - 32px));
-  max-height: min(420px, 60vh);
+  max-width: min(
+    var(--t-crumbs-menu-max-width),
+    calc(100vw - var(--t-crumbs-menu-viewport-gutter))
+  );
+  max-height: min(var(--t-crumbs-menu-max-height), 60vh);
   overflow-y: auto;
 }
 .t-crumbs__find {
   position: sticky;
-  top: -6px;
-  z-index: 1;
-  margin: -6px -6px 4px;
-  padding: 6px;
-  background: var(--t-float);
+  inset-block-start: calc(-1 * var(--t-crumbs-find-inset-block-start));
+  z-index: var(--t-layer-raised);
+  margin: calc(-1 * var(--t-crumbs-find-margin)) calc(-1 * var(--t-crumbs-find-margin))
+    var(--t-crumbs-find-margin-block-end);
+  /* Room for the field's focus ring, so the ring stays inside the list's rounded edge. */
+  padding: calc(
+    var(--t-crumbs-find-padding) + var(--t-focus-ring-width) + var(--t-focus-ring-offset)
+  );
+  background: var(--t-crumbs-find-bg);
 }
 .t-crumbs__find .t-search {
-  min-height: 34px;
+  min-height: var(--t-crumbs-find-min-height);
 }
 /* On a phone the list spans the path's width under it, never past the screen. */
 @media (max-width: 767px) {
@@ -231,9 +253,9 @@
     position: static;
   }
   .t-crumbs .t-crumbs__menu {
-    top: calc(100% + 4px) !important;
-    left: 0 !important;
-    right: 0;
+    inset-block-start: calc(100% + var(--t-crumbs-mobile-menu-gap)) !important;
+    inset-inline-start: 0 !important;
+    inset-inline-end: 0;
     min-width: 0;
     max-width: none;
   }
@@ -243,20 +265,24 @@
   outline: none;
 }
 .t-crumbs__sep {
-  color: var(--t-faint);
+  /* A focus ring lies 4 px outside a crumb or caret. The separator keeps the same distance on
+     both sides of it (8 px with the gaps of the list), so a ring never touches it and a crumb's
+     padding, a caret's chip and the next crumb's ring all keep their room. */
+  margin-inline: var(--t-crumbs-sep-margin-inline-start) var(--t-crumbs-sep-margin-inline-end);
+  color: var(--t-crumbs-sep-fg);
 }
 
 .t-dialog {
   position: fixed;
-  z-index: 70;
-  left: 50%;
-  top: 12vh;
-  width: min(560px, calc(100vw - 32px));
+  z-index: var(--t-layer-modal);
+  inset-inline-start: 50%;
+  inset-block-start: 12vh;
+  width: min(var(--t-dialog-width), calc(100vw - var(--t-dialog-viewport-gutter)));
   max-height: 76vh;
   display: flex;
   flex-direction: column;
-  transform: translateX(-50%);
-  animation: t-fade var(--t-dur-enter) var(--t-ease-out) both;
+  transform: translateX(calc(-50% * var(--facet-inline-sign, 1)));
+  animation: t-fade var(--t-motion-duration-enter) var(--t-motion-ease-out) both;
 }
 
 @media (max-width: 767px) {
@@ -275,26 +301,26 @@
     width: 100%;
   }
   .t-table tr {
-    padding: 10px 14px;
-    border-bottom: 1px solid var(--t-line);
+    padding: var(--t-table-row-padding-block) var(--t-table-row-padding-inline);
+    border-block-end: var(--t-size-hairline) solid var(--t-table-row-border);
   }
   .t-table td {
     display: flex;
     justify-content: space-between;
-    gap: 12px;
-    padding: 3px 0;
+    gap: var(--t-table-cell-gap);
+    padding: var(--t-table-cell-narrow-padding-block) 0;
     border: 0;
-    text-align: right;
+    text-align: end;
   }
   .t-table td::before {
     content: attr(data-label);
-    color: var(--t-muted);
-    font-size: var(--t-fs-12);
-    text-align: left;
+    color: var(--t-table-cell-label-fg);
+    font-size: var(--t-text-meta-size);
+    text-align: start;
   }
   .t-table td:first-child {
-    font-size: var(--t-fs-14);
-    text-align: left;
+    font-size: var(--t-text-base-size);
+    text-align: start;
   }
   .t-table td:first-child::before {
     display: none;
@@ -308,7 +334,7 @@
 
 /* Page widths ------------------------------------------------------------ */
 .t-page--narrow {
-  max-width: 880px;
+  max-width: var(--t-page-narrow-max-width);
 }
 .t-page--wide {
   max-width: none;
@@ -330,28 +356,34 @@
 .t-spark__dot {
   fill: currentColor;
 }
+/* The wash under the line fades out downwards, so a short run never reads as a block. */
 .t-spark__area {
-  fill: currentColor;
-  opacity: 0.12;
   stroke: none;
 }
+.t-spark__wash-top {
+  stop-color: currentColor;
+  stop-opacity: 0.22;
+}
+.t-spark__wash-bottom {
+  stop-color: currentColor;
+  stop-opacity: 0;
+}
 .t-spark__none {
-  stroke: var(--t-line-strong);
-  stroke-width: 1;
-  stroke-dasharray: 3 3;
+  stroke: var(--t-chart-unmeasured);
+  stroke-width: var(--t-chart-grid-width);
 }
 /* The rows share their parent's columns (subgrid), so every track starts and
    ends at the same place whatever the width of a value or a meta text. */
 .t-bars {
   display: grid;
-  grid-template-columns: minmax(80px, 34%) minmax(0, 1fr) auto;
-  gap: 2px 10px;
+  grid-template-columns: minmax(var(--t-bars-column-width), 34%) minmax(0, 1fr) auto;
+  gap: var(--t-bars-row-gap) var(--t-bars-column-gap);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .t-bars--meta {
-  grid-template-columns: minmax(80px, 34%) minmax(0, 1fr) auto auto;
+  grid-template-columns: minmax(var(--t-bars-column-width), 34%) minmax(0, 1fr) auto auto;
 }
 .t-bars > li {
   display: grid;
@@ -363,60 +395,51 @@
   grid-column: 1 / -1;
   grid-template-columns: subgrid;
   align-items: center;
-  column-gap: 10px;
+  column-gap: var(--t-bars-row-column-gap);
   width: 100%;
-  min-height: 30px;
-  padding: 4px 6px;
+  min-height: var(--t-bars-row-min-height);
+  padding: var(--t-bars-row-padding-block) var(--t-bars-row-padding-inline);
   border: 0;
-  border-radius: var(--t-r-ctl);
+  border-radius: var(--t-bars-row-radius);
   background: none;
-  color: var(--t-ink-2);
+  color: var(--t-bars-row-fg);
   font: inherit;
-  font-size: var(--t-fs-13);
-  text-align: left;
+  font-size: var(--t-text-base-size);
+  text-align: start;
 }
 .t-bars__row--pick {
   cursor: pointer;
 }
-.t-bars__row--pick:hover,
-.t-bars__row--pick[aria-pressed="true"] {
-  background: var(--t-signal-wash);
-  color: var(--t-ink);
-}
-.t-bars__row--pick:focus-visible {
-  outline: 2px solid var(--t-signal);
-  outline-offset: 1px;
-}
 .t-bars__track {
   position: relative;
-  height: 8px;
+  height: var(--t-bars-track-height);
   overflow: hidden;
-  border-radius: var(--t-r-pill);
-  background: var(--t-sunken);
+  border-radius: var(--t-bars-track-radius);
+  background: var(--t-bars-track-bg);
 }
 .t-bars__fill {
   position: absolute;
-  inset: 0 auto 0 0;
+  inset-block: 0;
+  inset-inline-start: 0;
   width: calc(var(--t-value) * 100%);
-  min-width: 2px;
+  min-width: var(--t-bars-fill-min-width);
   border-radius: inherit;
-  transition: width var(--t-dur-sheet) var(--t-ease-out);
+  transition: width var(--t-motion-duration-move) var(--t-motion-ease-out);
 }
 .t-bars__unmeasured {
   position: absolute;
-  inset: 3px 4px auto 4px;
-  border-top: 1px dashed var(--t-line-strong);
+  inset: 0;
 }
 .t-bars__value {
-  color: var(--t-ink);
-  text-align: right;
+  color: var(--t-bars-value-fg);
+  text-align: end;
 }
 .t-bars__value.t-muted {
-  color: var(--t-muted);
+  color: var(--t-bars-value-muted-fg);
 }
 @media (max-width: 767px) {
   .t-bars--meta {
-    grid-template-columns: minmax(80px, 34%) minmax(0, 1fr) auto;
+    grid-template-columns: minmax(var(--t-bars-column-width), 34%) minmax(0, 1fr) auto;
   }
   .t-bars__meta {
     display: none;
@@ -425,56 +448,71 @@
 
 /* Text and legends shared by the SVG charts. */
 .t-chart-text {
-  fill: var(--t-muted);
-  font-family: var(--t-mono);
-  font-size: 10px;
+  fill: var(--t-chart-axis-label);
+}
+/* Tick labels and axis titles: the caption role, mono, tabular figures, the axis-label colour. */
+.t-chart-tick {
+  color: var(--t-chart-axis-label);
+  font-family: var(--t-font-mono);
+  font-size: var(--t-text-meta-size);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--t-text-meta-line);
+}
+/* The tooltip of a chart: the inverse surface, the caption role, tabular figures. */
+.t-chart-tip {
+  background: var(--t-chart-tooltip-bg);
+  color: var(--t-chart-tooltip-fg);
+  font-size: var(--t-text-meta-size);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--t-text-meta-line);
 }
 .t-chart-legend {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 10px;
-  color: var(--t-muted);
-  font-size: var(--t-fs-12);
+  gap: var(--t-chart-legend-row-gap) var(--t-chart-legend-column-gap);
+  color: var(--t-chart-legend-fg);
+  font-size: var(--t-text-meta-size);
 }
 .t-chart-legend__swatch {
   display: inline-block;
-  width: 12px;
-  height: 12px;
-  border-radius: 3px;
+  width: var(--t-chart-legend-swatch-size);
+  height: var(--t-chart-legend-swatch-size);
+  border-radius: var(--t-chart-legend-swatch-radius);
 }
-.t-chart-legend__swatch--unmeasured {
-  box-shadow: inset 0 0 0 1px var(--t-line-strong);
-  background: repeating-linear-gradient(135deg, transparent 0 2px, var(--t-line-strong) 2px 3px);
+/* The SVG form of the not-measured hatch (ChartHatch): the colour of `t-chart-hatch`. */
+.t-chart-hatch-line {
+  stroke: var(--t-chart-unmeasured);
+  stroke-width: 1;
 }
 
 /* Band chart: span, target band, median and samples on one scale. */
 .t-band {
   display: block;
-  max-height: 96px;
+  max-height: var(--t-band-max-height);
 }
 .t-band__target {
-  fill: var(--t-ok-wash);
-  stroke: var(--t-ok);
+  fill: var(--t-band-target-fill);
+  stroke: var(--t-band-target-stroke);
   stroke-opacity: 0.5;
 }
 .t-band__span line {
-  stroke: var(--t-ink-2);
+  stroke: var(--t-band-span-line-stroke);
   stroke-width: 1.5;
 }
 .t-band__none {
-  stroke: var(--t-line-strong);
-  stroke-dasharray: 4 4;
+  stroke: var(--t-chart-unmeasured);
+  stroke-width: var(--t-chart-grid-width);
 }
 .t-band__dot {
-  fill: var(--t-signal);
+  fill: var(--t-band-dot-fill);
   opacity: 0.7;
 }
 .t-band__dot--out {
-  fill: var(--t-warn);
+  fill: var(--t-band-dot-out-fill);
 }
 .t-band__median {
-  stroke: var(--t-ink);
+  stroke: var(--t-band-median-stroke);
   stroke-width: 2.5;
 }
 
@@ -482,7 +520,7 @@
 .t-cal {
   display: flex;
   flex-direction: column;
-  gap: var(--t-s-3);
+  gap: var(--t-cal-gap);
   max-width: 100%;
   overflow-x: auto;
 }
@@ -490,32 +528,31 @@
   flex: none;
 }
 .t-cal__day {
-  fill: var(--t-sunken);
+  fill: var(--t-cal-day-fill);
 }
 .t-cal__day--unmeasured {
-  fill: none;
-  stroke: var(--t-line-strong);
-  stroke-dasharray: 2 2;
+  stroke: var(--t-chart-unmeasured);
+  stroke-width: var(--t-chart-grid-width);
 }
 .t-cal__days {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--t-cal-days-gap);
 }
 
 /* Date histogram: one column per month or year, no gaps in the axis. */
 .t-hist {
   display: grid;
-  gap: 6px;
+  gap: var(--t-hist-gap);
   min-width: 0;
 }
 .t-hist__plot {
   display: grid;
   align-items: end;
-  gap: 2px;
+  gap: var(--t-hist-plot-gap);
   margin: 0;
   padding: 0;
-  border-bottom: 1px solid var(--t-line);
+  border-block-end: var(--t-chart-grid-width) solid var(--t-chart-axis-line);
   list-style: none;
 }
 .t-hist__column {
@@ -526,14 +563,15 @@
 }
 .t-hist__block {
   width: 100%;
-  border-radius: 2px 2px 0 0;
+  border-start-start-radius: var(--t-hist-block-radius-start-start);
+  border-start-end-radius: var(--t-hist-block-radius-start-end);
 }
 .t-hist__axis {
   display: grid;
-  gap: 2px;
-  color: var(--t-faint);
-  font-family: var(--t-mono);
-  font-size: var(--t-fs-11);
+  gap: var(--t-hist-axis-gap);
+  color: var(--t-chart-axis-label);
+  font-family: var(--t-font-mono);
+  font-size: var(--t-text-meta-size);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -542,9 +580,9 @@
 }
 .t-hist__caption {
   margin: 0;
-  color: var(--t-muted);
-  font-family: var(--t-mono);
-  font-size: var(--t-fs-12);
+  color: var(--t-hist-caption-fg);
+  font-family: var(--t-font-mono);
+  font-size: var(--t-text-meta-size);
 }
 
 /* Ring meter: a share as a ring, the number in its middle. */
@@ -560,26 +598,26 @@
 }
 .t-ring__track {
   fill: none;
-  stroke: var(--t-line);
+  stroke: var(--t-ring-track-stroke);
 }
 .t-ring--unmeasured .t-ring__track {
-  stroke: var(--t-line-strong);
+  stroke: var(--t-chart-unmeasured);
   stroke-dasharray: 2 3;
 }
 .t-ring__value {
   fill: none;
   stroke-linecap: butt;
-  transition: stroke-dasharray var(--t-dur-sheet) var(--t-ease-out);
+  transition: stroke-dasharray var(--t-motion-duration-move) var(--t-motion-ease-out);
 }
 .t-ring__display {
   position: relative;
-  color: var(--t-ink);
-  font-family: var(--t-mono);
-  font-size: var(--t-fs-20);
+  color: var(--t-ring-display-fg);
+  font-family: var(--t-font-mono);
+  font-size: var(--t-text-heading-size);
   font-variant-numeric: tabular-nums;
 }
 .t-ring--unmeasured .t-ring__display {
-  color: var(--t-muted);
+  color: var(--t-ring-unmeasured-display-fg);
 }
 
 /* Sunburst: two rings, labels only where an arc can carry them. */
@@ -594,40 +632,46 @@
   display: block;
 }
 .t-sun path {
-  transition: opacity var(--t-dur-enter) var(--t-ease-out);
+  transition: opacity var(--t-motion-duration-enter) var(--t-motion-ease-out);
 }
 .t-sun__empty {
   fill: none;
-  stroke: var(--t-sunken);
+  stroke: var(--t-sun-empty-stroke);
 }
 .t-sun__label {
-  fill: var(--t-ink);
-  font-size: 11px;
+  fill: var(--t-sun-label-fill);
+  font-size: var(--t-text-meta-size);
   pointer-events: none;
 }
 .t-sun__label--inner {
-  font-size: 12px;
+  font-size: var(--t-text-meta-size);
   font-weight: 600;
 }
+/* One part per row: swatch, name and value in columns, so values read as a column. */
 .t-sun__legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 14px;
-  margin: var(--t-s-3) 0 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--t-sun-legend-row-gap) var(--t-sun-legend-column-gap);
+  align-items: center;
+  margin: var(--t-sun-legend-margin-block-start) 0 0;
   padding: 0;
-  color: var(--t-ink-2);
-  font-size: var(--t-fs-12);
+  color: var(--t-sun-legend-fg);
+  font-size: var(--t-text-meta-size);
   list-style: none;
 }
 .t-sun__legend > li {
-  display: inline-flex;
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
   align-items: center;
-  gap: 6px;
+}
+.t-sun__legend > li > .t-num {
+  text-align: end;
 }
 .t-sun__swatch {
-  width: 10px;
-  height: 10px;
-  border-radius: 3px;
+  width: var(--t-sun-swatch-size);
+  height: var(--t-sun-swatch-size);
+  border-radius: var(--t-sun-swatch-radius);
 }
 .t-sun__center {
   position: absolute;
@@ -647,8 +691,8 @@
   margin: 0;
   padding: 0;
   overflow: hidden;
-  border-radius: var(--t-r-panel);
-  background: var(--t-sunken);
+  border-radius: var(--t-treemap-radius);
+  background: var(--t-treemap-bg);
   list-style: none;
 }
 .t-treemap__slot {
@@ -658,53 +702,40 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  gap: 2px;
+  gap: var(--t-treemap-cell-gap);
   width: 100%;
   height: 100%;
   margin: 0;
-  padding: 8px 10px;
+  padding: var(--t-treemap-cell-padding-block) var(--t-treemap-cell-padding-inline);
   overflow: hidden;
   border: 0;
   background: none;
-  box-shadow: inset 0 0 0 1px var(--t-ground);
-  color: var(--t-ink);
+  box-shadow: inset 0 0 0 var(--t-size-hairline) var(--t-treemap-cell-border);
+  color: var(--t-treemap-cell-fg);
   font: inherit;
-  text-align: left;
+  text-align: start;
 }
 button.t-treemap__cell {
   cursor: pointer;
-  transition: filter var(--t-dur-hit) var(--t-ease-out);
-}
-button.t-treemap__cell:hover {
-  filter: brightness(1.12);
-}
-.t-treemap__cell:focus-visible {
-  outline: 2px solid var(--t-signal);
-  outline-offset: -3px;
-}
-.t-treemap__cell[aria-pressed="true"],
-.t-treemap__cell[data-selected] {
-  box-shadow:
-    inset 0 0 0 2px var(--t-ink),
-    inset 0 0 0 3px var(--t-ground);
+  transition: filter var(--t-motion-duration-hit) var(--t-motion-ease-out);
 }
 .t-treemap__slot:has([aria-pressed="true"], [data-selected]) {
-  z-index: 1;
+  z-index: var(--t-layer-raised);
 }
 .t-treemap__label {
   max-width: 100%;
-  font-size: var(--t-fs-12);
+  font-size: var(--t-text-meta-size);
   overflow-wrap: anywhere;
 }
 .t-treemap__value {
-  font-size: var(--t-fs-20);
+  font-size: var(--t-text-heading-size);
   font-variant-numeric: tabular-nums;
   font-weight: 300;
 }
 .t-treemap__sub {
   max-width: 100%;
-  color: var(--t-ink-2);
-  font-size: var(--t-fs-11);
+  color: var(--t-treemap-sub-fg);
+  font-size: var(--t-text-meta-size);
   overflow-wrap: anywhere;
 }
 
@@ -713,9 +744,9 @@ button.t-treemap__cell:hover {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: var(--t-pyramid-gap);
   margin: 0;
-  padding: var(--t-s-4) 0;
+  padding: var(--t-pyramid-padding-block) 0;
   list-style: none;
 }
 .t-pyramid__slot {
@@ -728,42 +759,38 @@ button.t-treemap__cell:hover {
   grid-template-columns: minmax(0, 1fr) auto;
   grid-template-rows: auto auto;
   align-items: baseline;
-  column-gap: var(--t-s-3);
+  column-gap: var(--t-pyramid-layer-column-gap);
   width: var(--t-pyramid-w);
-  min-width: min(100%, 260px);
+  min-width: min(100%, var(--t-pyramid-layer-min-width));
   max-width: 100%;
-  padding: 14px 20px;
+  padding: var(--t-pyramid-layer-padding-block) var(--t-pyramid-layer-padding-inline);
   border: 0;
-  border-radius: var(--t-r-ctl);
-  background: color-mix(in srgb, var(--t-signal) 18%, var(--t-raised));
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--t-signal) 30%, transparent);
+  border-radius: var(--t-pyramid-layer-radius);
+  /* Layers are a signal wash over the card; contrast.pairs.json declares each state's stack. */
+  background:
+    linear-gradient(var(--t-pyramid-layer-wash), var(--t-pyramid-layer-wash)),
+    var(--t-pyramid-layer-bg);
+  box-shadow: inset 0 0 0 var(--t-size-hairline) var(--t-pyramid-layer-border);
   color: inherit;
   font: inherit;
-  text-align: left;
+  text-align: start;
   transition:
-    background var(--t-dur-hit) var(--t-ease-out),
-    width var(--t-dur-sheet) var(--t-ease-out);
+    background var(--t-motion-duration-hit) var(--t-motion-ease-out),
+    width var(--t-motion-duration-move) var(--t-motion-ease-out);
 }
 .t-pyramid__layer--pick {
   cursor: pointer;
 }
-.t-pyramid__layer--pick:hover {
-  background: color-mix(in srgb, var(--t-signal) 30%, var(--t-raised));
-}
-.t-pyramid__layer[aria-pressed="true"],
-.t-pyramid__layer[data-selected] {
-  background: color-mix(in srgb, var(--t-signal) 46%, var(--t-raised));
-}
-.t-pyramid__layer:focus-visible {
-  outline: 2px solid var(--t-signal);
-  outline-offset: 2px;
-}
 .t-pyramid__name {
   font-weight: 500;
 }
+/* Muted text falls below 4.5:1 on a hovered or selected layer; secondary text does not. */
+.t-pyramid__layer .t-meta {
+  color: var(--t-pyramid-layer-meta-fg);
+}
 .t-pyramid__value {
   grid-row: span 2;
-  font-size: var(--t-fs-28);
+  font-size: var(--t-text-title-size);
   font-variant-numeric: tabular-nums;
   font-weight: 300;
 }
@@ -772,15 +799,20 @@ button.t-treemap__cell:hover {
 .t-share {
   display: inline-flex;
   flex: none;
-  gap: 1px;
-  height: 6px;
+  gap: var(--t-share-gap);
+  height: var(--t-share-height);
   overflow: hidden;
-  border-radius: var(--t-r-pill);
-  background: var(--t-sunken);
+  border-radius: var(--t-share-radius);
+  background: var(--t-share-bg);
   vertical-align: middle;
 }
 .t-share--empty {
-  box-shadow: inset 0 0 0 1px var(--t-line);
+  box-shadow: inset 0 0 0 var(--t-size-hairline) var(--t-share-empty-border);
+}
+/* A part that was not measured: a short hatched slot outside the proportion. */
+.t-share__unmeasured {
+  flex: none;
+  width: calc(2 * var(--t-share-height));
 }
 .t-linechart {
   margin: 0;
@@ -788,24 +820,36 @@ button.t-treemap__cell:hover {
 .t-linechart__legend {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--t-s-2) var(--t-s-4);
-  margin-bottom: var(--t-s-3);
-  color: var(--t-ink-2);
-  font-size: var(--t-fs-12);
+  gap: var(--t-linechart-legend-row-gap) var(--t-linechart-legend-column-gap);
+  margin-block-end: var(--t-linechart-legend-margin-block-end);
+  color: var(--t-linechart-legend-fg);
+  font-size: var(--t-text-meta-size);
 }
+.t-linechart__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--t-linechart-item-gap);
+}
+/* A short stroke of the series line, with its cap and, under forced colours, its dashes. */
 .t-linechart__key {
   display: inline-block;
-  width: 12px;
-  height: 3px;
-  border-radius: 2px;
+  flex: none;
+  width: var(--t-linechart-key-width);
+  height: var(--t-linechart-key-height);
+  overflow: visible;
+}
+.t-linechart__key-line {
+  stroke-width: var(--t-chart-mark-width);
+  stroke-linecap: round;
 }
 .t-linechart__plot {
   position: relative;
-  padding-left: 48px;
+  /* stylelint-disable-next-line facet/no-physical-direction -- The y-axis and SVG share a physical x-axis. */
+  padding-left: var(--t-linechart-plot-padding-inline-start);
 }
 .t-linechart__area {
   position: relative;
-  padding-bottom: 24px;
+  padding-bottom: var(--t-linechart-area-padding-block-end);
 }
 .t-linechart__plot svg {
   display: block;
@@ -814,64 +858,69 @@ button.t-treemap__cell:hover {
   cursor: crosshair;
 }
 .t-linechart__grid {
-  stroke: var(--t-line);
-  stroke-width: 1;
+  stroke: var(--t-chart-grid);
+  stroke-width: var(--t-chart-grid-width);
   vector-effect: non-scaling-stroke;
 }
 .t-linechart__line {
   fill: none;
-  stroke-width: 2;
+  stroke-width: var(--t-chart-mark-width);
   stroke-linecap: round;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
 }
+/* There are four data colours: a fifth to eighth line repeats a colour and is dashed. */
+:is(.t-linechart__line, .t-linechart__key-line):is(
+  [data-series="5"],
+  [data-series="6"],
+  [data-series="7"],
+  [data-series="8"]
+) {
+  stroke-dasharray: 6 4;
+}
 .t-linechart__cross {
-  stroke: var(--t-line-strong);
-  stroke-width: 1;
+  stroke: var(--t-chart-crosshair);
+  stroke-width: var(--t-chart-grid-width);
   vector-effect: non-scaling-stroke;
 }
+/* Each tick label is centred on its grid line: the chart sets its top to the line's y. */
 .t-linechart__axis {
   position: absolute;
   top: 0;
-  bottom: 24px;
+  /* stylelint-disable-next-line facet/no-physical-direction -- The y-axis and SVG share a physical x-axis. */
   left: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  width: 40px;
-  color: var(--t-muted);
-  font-family: var(--t-mono);
-  font-size: var(--t-fs-11);
-  text-align: right;
+  width: var(--t-linechart-axis-width);
 }
 .t-linechart__axis span {
+  position: absolute;
+  /* stylelint-disable-next-line facet/no-physical-direction -- The y-axis and SVG share a physical x-axis. */
+  right: var(--t-linechart-axis-label-offset);
+  white-space: nowrap;
   transform: translateY(-50%);
-}
-.t-linechart__axis span:first-child {
-  transform: none;
-}
-.t-linechart__axis span:last-child {
-  transform: translateY(-100%);
 }
 .t-linechart__x {
   position: absolute;
-  right: 0;
+  inset-inline: 0;
   bottom: 0;
-  left: 0;
-  height: 18px;
-  color: var(--t-muted);
-  font-family: var(--t-mono);
-  font-size: var(--t-fs-11);
+  height: var(--t-linechart-x-height);
 }
 .t-linechart__x span {
   position: absolute;
   white-space: nowrap;
 }
+.t-linechart__note {
+  color: var(--t-linechart-note-fg);
+}
+.t-linechart__gap {
+  position: absolute;
+  border-radius: var(--t-linechart-gap-radius);
+  pointer-events: none;
+}
 .t-linechart__tip {
   top: 0;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--t-linechart-tip-gap);
   transform: translateX(-50%);
   animation: none;
 }
@@ -883,31 +932,31 @@ button.t-treemap__cell:hover {
   flex: none;
   place-items: center;
   border-radius: 50%;
-  background: color-mix(in srgb, var(--t-avatar) 22%, var(--t-raised));
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--t-avatar) 50%, transparent);
-  color: var(--t-ink);
-  font-weight: 500;
+  /* The data colour at a quarter of its strength, so the initials keep text contrast on it. */
+  background: color-mix(in srgb, var(--t-avatar) 24%, transparent);
+  color: var(--t-avatar-fg);
+  font-weight: var(--t-font-weight-medium);
   letter-spacing: 0.02em;
   line-height: 1;
 }
 .t-avatar--busy::after {
   position: absolute;
-  inset: -3px;
-  border: 2px solid var(--t-avatar);
+  inset: calc(-1 * var(--t-avatar-busy-outline-inset));
+  border: var(--t-size-rule) solid var(--t-avatar);
   border-radius: 50%;
   content: "";
-  animation: t-pulse 1.6s ease-in-out infinite;
+  animation: t-pulse var(--t-motion-duration-pulse) ease-in-out infinite;
 }
 .t-avatar__status {
   position: absolute;
-  right: -1px;
-  bottom: -1px;
+  inset-inline-end: calc(-1 * var(--t-size-hairline));
+  inset-block-end: calc(-1 * var(--t-size-hairline));
   width: 30%;
-  min-width: 8px;
+  min-width: var(--t-avatar-status-size);
   height: 30%;
-  min-height: 8px;
+  min-height: var(--t-avatar-status-size);
   border-radius: 50%;
-  box-shadow: 0 0 0 2px var(--t-surface);
+  box-shadow: 0 0 0 var(--t-size-rule) var(--t-avatar-status-border);
 }
 .t-timeline {
   position: relative;
@@ -918,72 +967,72 @@ button.t-treemap__cell:hover {
 .t-timeline__item {
   position: relative;
   display: grid;
-  grid-template-columns: 20px minmax(0, 1fr);
-  gap: var(--t-s-3);
-  padding-bottom: var(--t-s-4);
+  grid-template-columns: var(--t-timeline-mark-size) minmax(0, 1fr);
+  gap: var(--t-timeline-item-gap);
+  padding-block-end: var(--t-timeline-item-padding-block-end);
 }
 .t-timeline__item:not(:last-child)::before {
   position: absolute;
-  top: 20px;
-  bottom: 0;
-  left: 9.5px;
-  width: 1px;
-  background: var(--t-line-strong);
+  inset-block-start: var(--t-timeline-mark-size);
+  inset-block-end: 0;
+  inset-inline-start: var(--t-timeline-item-inline-start);
+  width: var(--t-size-hairline);
+  background: var(--t-timeline-item-line-bg);
   content: "";
 }
 .t-timeline__mark {
   display: grid;
-  width: 20px;
-  height: 20px;
+  width: var(--t-timeline-mark-size);
+  height: var(--t-timeline-mark-size);
   place-items: center;
   border-radius: 50%;
-  background: var(--t-sunken);
-  box-shadow: inset 0 0 0 1px var(--t-line-strong);
-  color: var(--t-muted);
+  background: var(--t-timeline-mark-bg);
+  box-shadow: inset 0 0 0 var(--t-size-hairline) var(--t-timeline-mark-border);
+  color: var(--t-timeline-mark-fg);
 }
 .t-timeline__item--ok .t-timeline__mark {
-  background: var(--t-ok-wash);
-  color: var(--t-ok);
+  background: var(--t-timeline-item-ok-mark-bg);
+  color: var(--t-timeline-item-ok-mark-fg);
 }
 .t-timeline__item--warn .t-timeline__mark {
-  background: var(--t-warn-wash);
-  color: var(--t-warn);
+  background: var(--t-timeline-item-warn-mark-bg);
+  color: var(--t-timeline-item-warn-mark-fg);
 }
 .t-timeline__item--plan .t-timeline__mark {
-  background: var(--t-plan-wash);
-  color: var(--t-plan);
+  background: var(--t-timeline-item-plan-mark-bg);
+  color: var(--t-timeline-item-plan-mark-fg);
 }
 .t-timeline__item--bad .t-timeline__mark {
-  background: var(--t-bad-wash);
-  color: var(--t-bad);
+  background: var(--t-timeline-item-bad-mark-bg);
+  color: var(--t-timeline-item-bad-mark-fg);
 }
 .t-timeline__item--signal .t-timeline__mark {
-  background: var(--t-signal-wash);
-  color: var(--t-signal);
+  background: var(--t-timeline-item-signal-mark-bg);
+  color: var(--t-timeline-item-signal-mark-fg);
 }
 .t-timeline__item--live .t-timeline__mark {
-  animation: t-pulse 1.6s ease-in-out infinite;
+  animation: t-pulse var(--t-motion-duration-pulse) ease-in-out infinite;
 }
 .t-timeline__main {
   min-width: 0;
-  padding-top: 1px;
+  padding-block-start: var(--t-size-hairline);
 }
 .t-timeline__title {
-  color: var(--t-ink);
-  font-size: var(--t-fs-14);
+  color: var(--t-timeline-title-fg);
+  font-size: var(--t-text-base-size);
 }
 .t-timeline__body {
-  margin-top: 4px;
-  color: var(--t-ink-2);
-  font-size: var(--t-fs-13);
+  margin-block-start: var(--t-timeline-body-margin-block-start);
+  color: var(--t-timeline-body-fg);
+  font-size: var(--t-text-base-size);
 }
 .t-spinner {
   display: inline-block;
   flex: none;
-  border: 2px solid var(--t-line-strong);
-  border-top-color: var(--t-signal);
+  border: var(--t-size-rule) solid var(--t-spinner-track);
+  border-block-start-color: var(--t-spinner-arc);
   border-radius: 50%;
-  animation: t-spin 0.8s linear infinite;
+  animation: t-spin var(--t-motion-duration-spin) linear infinite;
 }
 @keyframes t-spin {
   to {
@@ -1002,61 +1051,128 @@ button.t-treemap__cell:hover {
 .t-tools {
   display: inline-flex;
   align-items: center;
-  gap: 2px;
+  gap: var(--t-tools-gap);
 }
 .t-tools--vertical {
   flex-direction: column;
 }
 .t-tools--floating {
-  padding: 4px;
-  border-radius: var(--t-r-panel);
+  padding: var(--t-tools-floating-padding);
+  border-radius: var(--t-tools-floating-radius);
 }
 .t-tools__sep {
   align-self: stretch;
-  width: 1px;
-  margin: 4px 4px;
-  background: var(--t-line-strong);
+  width: var(--t-size-hairline);
+  margin: var(--t-tools-sep-margin) var(--t-tools-sep-margin);
+  background: var(--t-tools-sep-bg);
 }
 .t-tools--vertical .t-tools__sep {
   width: auto;
-  height: 1px;
-  margin: 4px;
+  height: var(--t-size-hairline);
+  margin: var(--t-tools-vertical-sep-margin);
 }
 .t-swatches {
   display: inline-flex;
-  gap: 6px;
-  padding: 2px;
+  gap: var(--t-swatches-gap);
+  padding: var(--t-swatches-padding);
 }
 .t-swatch {
-  width: 20px;
-  height: 20px;
+  width: var(--t-swatch-size);
+  height: var(--t-swatch-size);
   padding: 0;
   border: 0;
   border-radius: 50%;
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.18);
+  box-shadow: inset 0 0 0 var(--t-size-hairline) var(--t-swatch-border);
   cursor: pointer;
-}
-.t-swatch[aria-checked="true"] {
-  box-shadow:
-    0 0 0 2px var(--t-float),
-    0 0 0 4px var(--t-ink);
-}
-.t-swatch:focus-visible {
-  outline: 2px solid var(--t-signal);
-  outline-offset: 3px;
 }
 
 /* Layout fixes ------------------------------------------------------------ */
 /* Sections spaced by a parent's gap or grid take no extra margin. */
-:is(.t-stack, .t-row, .t-grid, .t-cols-2, .t-cols-main-side) > .t-section + .t-section {
-  margin-top: 0;
+:is(
+    .t-stack,
+    .t-row,
+    .t-grid,
+    .t-cols,
+    .t-cols-2,
+    .t-cols-main-side,
+    .t-overview__main,
+    .t-overview__aside,
+    .t-split__list,
+    .t-split__detail
+  )
+  > .t-section
+  + .t-section {
+  margin-block-start: 0;
 }
 /* A meter in a row takes the free width instead of collapsing to nothing. */
 .t-row > .t-meter {
   flex: 1 1 auto;
-  min-width: 24px;
+  min-width: var(--t-size-target-min);
 }
 /* A grid that stretches its columns over the full width instead of keeping empty tracks. */
 .t-grid--fit {
-  grid-template-columns: repeat(auto-fit, minmax(min(var(--t-grid-min, 240px), 100%), 1fr));
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(var(--t-grid-min, var(--t-size-grid-column-min-width)), 100%), 1fr)
+  );
+}
+
+/* Not measured: a hatched mark with a dashed edge, never an empty or a zero-sized one. The
+   hatch comes last so it wins over the plain background of the element it marks. */
+.t-chart-hatch {
+  /* stylelint-disable facet/no-raw-px -- Hatch pitch distinguishes this unmeasured chart mark. */
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0 3px,
+    var(--t-chart-unmeasured) 3px 4px
+  );
+  /* stylelint-enable facet/no-raw-px */
+  box-shadow: inset 0 0 0 var(--t-chart-grid-width) var(--t-chart-unmeasured);
+}
+.t-bars__fill[data-zero="true"] {
+  min-width: 0;
+}
+/*
+ * Text never sits on a hatch: an unmeasured layer or cell keeps a plain ground with a dashed
+ * edge, writes its name and "not measured" on it, and the hatch fills the place of the value.
+ */
+.t-pyramid__layer--unmeasured {
+  background: var(--t-pyramid-layer-unmeasured-bg);
+  box-shadow: none;
+  outline: var(--t-chart-grid-width) dashed var(--t-chart-unmeasured);
+  outline-offset: calc(-1 * var(--t-chart-grid-width));
+}
+.t-pyramid__value--unmeasured {
+  display: flex;
+  align-self: stretch;
+  align-items: center;
+}
+.t-pyramid__hatch {
+  width: calc(4 * var(--t-pyramid-hatch-width));
+  height: 60%;
+  border-radius: var(--t-pyramid-hatch-radius);
+}
+.t-treemap__cell--unmeasured {
+  flex-flow: row nowrap;
+  align-items: center;
+  gap: var(--t-treemap-cell-unmeasured-gap);
+  padding: var(--t-treemap-cell-unmeasured-padding-block)
+    var(--t-treemap-cell-unmeasured-padding-inline);
+  background: var(--t-treemap-cell-unmeasured-bg);
+  box-shadow: inset 0 var(--t-size-hairline) 0 var(--t-treemap-cell-unmeasured-border);
+}
+.t-treemap__cell--unmeasured > .t-treemap__label {
+  flex: none;
+}
+.t-treemap__cell--unmeasured > .t-treemap__value {
+  flex: none;
+  color: var(--t-treemap-cell-unmeasured-value-fg);
+  font-size: var(--t-text-meta-size);
+  font-weight: 400;
+}
+.t-treemap__hatch {
+  flex: 1 1 0;
+  align-self: stretch;
+  min-width: var(--t-treemap-hatch-min-width);
+  border-radius: var(--t-treemap-hatch-radius);
 }
