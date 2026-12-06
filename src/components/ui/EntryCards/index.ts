@@ -1,8 +1,4 @@
-import EntryCards from "./EntryCards";
-import { withEntryCardsLogic } from "./EntryCards.hoc";
+import { EntryCardsControl } from "./EntryCards";
 
-export default withEntryCardsLogic(EntryCards);
-
+export default EntryCardsControl;
 export * from "./EntryCards";
-export * from "./EntryCards.hoc";
-export { EntryCards };

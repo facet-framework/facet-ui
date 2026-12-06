@@ -4,17 +4,16 @@ body {
 .gwt {
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: 2px var(--t-s-3);
+  gap: var(--t-space-2xs) var(--t-space-md);
   margin: 0;
-  font-size: var(--t-fs-13);
+  font-size: var(--t-text-base-size);
 }
 .gwt dt {
-  color: var(--t-muted);
-  font-family: var(--t-mono);
-  font-size: var(--t-fs-11);
-  letter-spacing: 0.08em;
+  color: var(--t-fg-muted);
+  font-family: var(--t-font-mono);
+  font-size: var(--t-text-meta-size);
   text-transform: uppercase;
-  padding-top: 2px;
+  padding-top: var(--t-space-2xs);
 }
 .gwt dd {
   margin: 0;

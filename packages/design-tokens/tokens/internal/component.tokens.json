@@ -1,0 +1,1776 @@
+{
+  "app": {
+    "radius-focus": {
+      "$type": "dimension",
+      "$value": "{radius.control}",
+      "$description": "Radius of the focus ring around a focused element without a shape of its own, such as a link in running text."
+    }
+  },
+  "appbar": {
+    "actions-gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Gap between the children of the app bar (actions)."
+    },
+    "brand-gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Gap between the children of the app bar (brand)."
+    },
+    "brand-home-padding-block": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "Padding on the block axis of the app bar (brand home)."
+    },
+    "brand-home-padding-inline": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Padding on the inline axis of the app bar (brand home)."
+    },
+    "brand-home-radius": {
+      "$type": "dimension",
+      "$value": "{radius.control}",
+      "$description": "Corner radius of the app bar (brand home)."
+    },
+    "command-gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Gap between the children of the app bar (command)."
+    },
+    "command-padding-inline-end": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Padding at the inline end of the app bar (command)."
+    },
+    "command-padding-inline-start": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Padding at the inline start of the app bar (command)."
+    },
+    "command-radius": {
+      "$type": "dimension",
+      "$value": "{radius.control}",
+      "$description": "Corner radius of the app bar (command)."
+    },
+    "compact-gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Gap between the children of the app bar (compact)."
+    },
+    "compact-leadless-padding-inline": {
+      "$type": "dimension",
+      "$value": "{space.lg}",
+      "$description": "Padding on the inline axis of the compact app bar when it has no leading slot."
+    },
+    "compact-padding-inline": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Padding on the inline axis of the app bar (compact)."
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.lg}",
+      "$description": "Gap between the children of the app bar."
+    },
+    "keys-gap": {
+      "$type": "dimension",
+      "$value": "{space.2xs}",
+      "$description": "Gap between the children of the app bar (keys)."
+    },
+    "narrow-padding-inline": {
+      "$type": "dimension",
+      "$value": "{space.lg}",
+      "$description": "Padding on the inline axis of the app bar (narrow)."
+    },
+    "padding-block": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Padding on the block axis of the app bar."
+    },
+    "padding-inline": {
+      "$type": "dimension",
+      "$value": "{space.lg}",
+      "$description": "Padding on the inline axis of the app bar."
+    },
+    "row-gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Gap between the rows of the app bar."
+    },
+    "stats-gap": {
+      "$type": "dimension",
+      "$value": "{space.lg}",
+      "$description": "Gap between the children of the app bar (stats)."
+    },
+    "stats-item-gap": {
+      "$type": "dimension",
+      "$value": "{size.hairline}",
+      "$description": "Gap between the children of the app bar (stats item)."
+    },
+    "stats-margin-inline-start": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Margin at the inline start of the app bar (stats)."
+    },
+    "stats-padding-inline-start": {
+      "$type": "dimension",
+      "$value": "{space.lg}",
+      "$description": "Padding at the inline start of the app bar (stats)."
+    },
+    "title-gap": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Gap between the children of the app bar (title)."
+    }
+  },
+  "area-bar": {
+    "count-margin-inline-start": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Margin at the inline start of the area bar (count)."
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Gap between the children of the area bar."
+    },
+    "head-gap": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Gap between the children of the area bar (head)."
+    },
+    "separator-margin-inline": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Margin on the inline axis of the area bar (separator)."
+    },
+    "tab-padding-inline": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Padding on the inline axis of the area bar (tab)."
+    },
+    "tab-panel-margin-block-start": {
+      "$type": "dimension",
+      "$value": "{space.2xl}",
+      "$description": "Margin at the block start of the area bar (tab-panel)."
+    },
+    "tab-radius-block-start": {
+      "$type": "dimension",
+      "$value": "{radius.control}",
+      "$description": "Radius of the block-start corners of the area bar (tab)."
+    },
+    "tabs-gap": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "Gap between the children of the area bar (tabs)."
+    }
+  },
+  "badge": {
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Gap between the children of the badge."
+    },
+    "padding-inline": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Padding on the inline axis of the badge."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.pill}",
+      "$description": "Corner radius of the badge."
+    }
+  },
+  "bars": {
+    "column-gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Gap between the columns of the bar chart."
+    },
+    "row-column-gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Gap between the columns of the bar chart (row)."
+    },
+    "row-gap": {
+      "$type": "dimension",
+      "$value": "{space.2xs}",
+      "$description": "Gap between the rows of the bar chart."
+    },
+    "row-padding-block": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "Padding on the block axis of the bar chart (row)."
+    },
+    "row-padding-inline": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Padding on the inline axis of the bar chart (row)."
+    },
+    "row-radius": {
+      "$type": "dimension",
+      "$value": "{radius.control}",
+      "$description": "Corner radius of the bar chart (row)."
+    },
+    "track-radius": {
+      "$type": "dimension",
+      "$value": "{radius.pill}",
+      "$description": "Corner radius of the bar chart (track)."
+    }
+  },
+  "btn": {
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Gap between the children of the button."
+    },
+    "padding-inline": {
+      "$type": "dimension",
+      "$value": "{space.lg}",
+      "$description": "Padding on the inline axis of the button."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.control}",
+      "$description": "Corner radius of the button."
+    },
+    "small-padding-inline": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Padding on the inline axis of the button (small)."
+    }
+  },
+  "btn-reason": {
+    "column-gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Gap between the columns of the disabled reason."
+    },
+    "row-gap": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "Gap between the rows of the disabled reason."
+    }
+  },
+  "cal": {
+    "days-gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Gap between the children of the calendar heatmap (days)."
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Gap between the children of the calendar heatmap."
+    }
+  },
+  "chart-legend": {
+    "column-gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Gap between the columns of the chart legend."
+    },
+    "row-gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Gap between the rows of the chart legend."
+    },
+    "swatch-radius": {
+      "$type": "dimension",
+      "$value": "{radius.control}",
+      "$description": "Corner radius of the chart legend (swatch)."
+    }
+  },
+  "checkbox": {
+    "box-radius": {
+      "$type": "dimension",
+      "$value": "{radius.control}",
+      "$description": "Corner radius of the checkbox's box."
+    },
+    "column-gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Gap between the box and the label."
+    },
+    "row-gap": {
+      "$type": "dimension",
+      "$value": "{space.2xs}",
+      "$description": "Gap between the label and the description."
+    }
+  },
+  "chip": {
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Gap between the children of the chip."
+    },
+    "padding-inline": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Padding on the inline axis of the chip."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.pill}",
+      "$description": "Corner radius of the chip."
+    }
+  },
+  "collection": {
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Gap between the children of the collection."
+    }
+  },
+  "cols": {
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.xl}",
+      "$description": "Gap between the children of the columns."
+    },
+    "main-side-gap": {
+      "$type": "dimension",
+      "$value": "{space.2xl}",
+      "$description": "Gap between the children of the columns (main-side)."
+    },
+    "side-main-gap": {
+      "$type": "dimension",
+      "$value": "{space.2xl}",
+      "$description": "Gap between the children of the columns (side-main)."
+    },
+    "wide-gap": {
+      "$type": "dimension",
+      "$value": "{space.2xl}",
+      "$description": "Gap between the children of the columns (wide)."
+    }
+  },
+  "crumbs": {
+    "caret-chip-radius": {
+      "$type": "dimension",
+      "$value": "{radius.control}",
+      "$description": "Corner radius of the breadcrumbs (caret chip)."
+    },
+    "find-inset-block-start": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Offset at the block start of the breadcrumbs (find)."
+    },
+    "find-margin": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Margin of the breadcrumbs (find)."
+    },
+    "find-margin-block-end": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "Margin at the block end of the breadcrumbs (find)."
+    },
+    "find-padding": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Padding of the breadcrumbs (find)."
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "Gap between the children of the breadcrumbs."
+    },
+    "item-gap": {
+      "$type": "dimension",
+      "$value": "{space.2xs}",
+      "$description": "Gap between the children of the breadcrumbs (item)."
+    },
+    "item-padding-block": {
+      "$type": "dimension",
+      "$value": "{space.2xs}",
+      "$description": "Padding on the block axis of the breadcrumbs (item)."
+    },
+    "item-padding-block-selected": {
+      "$type": "dimension",
+      "$value": "{space.2xs}",
+      "$description": "Padding on the block axis of the breadcrumbs (item), when selected."
+    },
+    "item-padding-inline": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Padding on the inline axis of the breadcrumbs (item)."
+    },
+    "item-padding-inline-selected": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Padding on the inline axis of the breadcrumbs (item), when selected."
+    },
+    "item-radius": {
+      "$type": "dimension",
+      "$value": "{radius.control}",
+      "$description": "Corner radius of the breadcrumbs (item)."
+    },
+    "sep-margin-inline-end": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "Margin at the inline end of the breadcrumbs (sep)."
+    },
+    "sep-margin-inline-start": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Margin at the inline start of the breadcrumbs (sep)."
+    },
+    "text-padding-block": {
+      "$type": "dimension",
+      "$value": "{space.2xs}",
+      "$description": "Padding on the block axis of the breadcrumbs (text)."
+    },
+    "text-padding-inline": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Padding on the inline axis of the breadcrumbs (text)."
+    }
+  },
+  "deck": {
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Gap between the children of the deck."
+    }
+  },
+  "dist": {
+    "band-gap": {
+      "$type": "dimension",
+      "$value": "{space.2xs}",
+      "$description": "Gap between the children of the distribution (band)."
+    },
+    "band-radius": {
+      "$type": "dimension",
+      "$value": "{radius.pill}",
+      "$description": "Corner radius of the distribution (band)."
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Gap between the children of the distribution."
+    },
+    "legend-column-gap": {
+      "$type": "dimension",
+      "$value": "{space.lg}",
+      "$description": "Gap between the columns of the distribution (legend)."
+    },
+    "legend-row-gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Gap between the rows of the distribution (legend)."
+    }
+  },
+  "empty": {
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Gap between the children of the empty state."
+    },
+    "inline-error-padding": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Padding of the empty state (inline error)."
+    },
+    "inline-gap": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "Gap between the children of the empty state (inline)."
+    },
+    "inline-padding-block": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Padding on the block axis of the empty state (inline)."
+    },
+    "padding-block": {
+      "$type": "dimension",
+      "$value": "{space.3xl}",
+      "$description": "Padding on the block axis of the empty state."
+    },
+    "padding-inline": {
+      "$type": "dimension",
+      "$value": "{space.xl}",
+      "$description": "Padding on the inline axis of the empty state."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.panel}",
+      "$description": "Corner radius of the empty state."
+    }
+  },
+  "entry-card": {
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "Gap between the children of the entry card."
+    }
+  },
+  "entry-cards": {
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Gap between the children of the entry card grid."
+    }
+  },
+  "error-summary": {
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Gap between the children of the error summary."
+    },
+    "list-gap": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "Gap between the children of the error summary (list)."
+    },
+    "list-padding-inline-start": {
+      "$type": "dimension",
+      "$value": "{space.xl}",
+      "$description": "Padding at the inline start of the error summary (list)."
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Padding of the error summary."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.panel}",
+      "$description": "Corner radius of the error summary."
+    }
+  },
+  "field": {
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Gap between the children of the field."
+    }
+  },
+  "finding": {
+    "aside-margin-block-start": {
+      "$type": "dimension",
+      "$value": "{space.lg}",
+      "$description": "Margin at the block start of the finding (aside)."
+    },
+    "figure-gap": {
+      "$type": "dimension",
+      "$value": "{space.lg}",
+      "$description": "Gap between the children of the finding (figure)."
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Gap between the children of the finding."
+    },
+    "lead-margin-block-start": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Margin at the block start of the finding (lead)."
+    },
+    "padding-block-end": {
+      "$type": "dimension",
+      "$value": "{space.2xl}",
+      "$description": "Padding at the block end of the finding."
+    },
+    "padding-block-start": {
+      "$type": "dimension",
+      "$value": "{space.lg}",
+      "$description": "Padding at the block start of the finding."
+    }
+  },
+  "grid": {
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.lg}",
+      "$description": "Gap between the children of the grid."
+    }
+  },
+  "hist": {
+    "axis-gap": {
+      "$type": "dimension",
+      "$value": "{space.2xs}",
+      "$description": "Gap between the children of the date histogram (axis)."
+    },
+    "block-radius-start-end": {
+      "$type": "dimension",
+      "$value": "{radius.pill}",
+      "$description": "Radius of the start-end corners of the date histogram (block)."
+    },
+    "block-radius-start-start": {
+      "$type": "dimension",
+      "$value": "{radius.pill}",
+      "$description": "Radius of the start-start corners of the date histogram (block)."
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Gap between the children of the date histogram."
+    },
+    "plot-gap": {
+      "$type": "dimension",
+      "$value": "{space.2xs}",
+      "$description": "Gap between the children of the date histogram (plot)."
+    }
+  },
+  "history": {
+    "foot-margin-block-start": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Margin at the block start of the history menu (foot)."
+    },
+    "foot-padding": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Padding of the history menu (foot)."
+    },
+    "foot-padding-block-end": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "Padding at the block end of the history menu (foot)."
+    },
+    "head-gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Gap between the children of the history menu (head)."
+    },
+    "head-padding": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Padding of the history menu (head)."
+    },
+    "head-padding-block-end": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "Padding at the block end of the history menu (head)."
+    }
+  },
+  "historynav": {
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.2xs}",
+      "$description": "Gap between the children of the history navigation."
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.2xs}",
+      "$description": "Padding of the history navigation."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.control}",
+      "$description": "Corner radius of the history navigation."
+    }
+  },
+  "input": {
+    "padding-block": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Padding on the block axis of the text input."
+    },
+    "padding-inline": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Padding on the inline axis of the text input."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.control}",
+      "$description": "Corner radius of the text input."
+    }
+  },
+  "kbd": {
+    "padding-inline": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "Padding on the inline axis of the key."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.control}",
+      "$description": "Corner radius of the key."
+    }
+  },
+  "key-value": {
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Gap between the children of the key-value row."
+    },
+    "padding-block": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Padding on the block axis of the key-value row."
+    }
+  },
+  "linechart": {
+    "area-padding-block-end": {
+      "$type": "dimension",
+      "$value": "{space.xl}",
+      "$description": "Padding at the block end of the line chart (area)."
+    },
+    "axis-label-offset": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Distance of a value-axis label from the plot."
+    },
+    "gap-radius": {
+      "$type": "dimension",
+      "$value": "{radius.pill}",
+      "$description": "Corner radius of the line chart (gap)."
+    },
+    "item-gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Gap between the children of the line chart (item)."
+    },
+    "legend-column-gap": {
+      "$type": "dimension",
+      "$value": "{space.lg}",
+      "$description": "Gap between the columns of the line chart (legend)."
+    },
+    "legend-margin-block-end": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Margin at the block end of the line chart (legend)."
+    },
+    "legend-row-gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Gap between the rows of the line chart (legend)."
+    },
+    "plot-padding-inline-start": {
+      "$type": "dimension",
+      "$value": "{space.3xl}",
+      "$description": "Padding at the inline start of the line chart (plot)."
+    },
+    "tip-gap": {
+      "$type": "dimension",
+      "$value": "{space.2xs}",
+      "$description": "Gap between the children of the line chart (tip)."
+    }
+  },
+  "list-row": {
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Gap between the children of the list row."
+    },
+    "main-gap": {
+      "$type": "dimension",
+      "$value": "{space.2xs}",
+      "$description": "Gap between the children of the list row (main)."
+    },
+    "padding-block": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Padding on the block axis of the list row."
+    },
+    "padding-inline": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Padding on the inline axis of the list row."
+    },
+    "panel-radius": {
+      "$type": "dimension",
+      "$value": "{radius.panel}",
+      "$description": "Radius of the outer corners of the first and last list row inside a panel, so the row follows the panel's corners."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.control}",
+      "$description": "Corner radius of the list row."
+    },
+    "row-gap": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "Gap between the rows of the list row."
+    }
+  },
+  "loading": {
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Gap between the children of the loading state."
+    },
+    "padding-block": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Padding on the block axis of the loading state."
+    },
+    "row-gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Gap between the children of the loading state (row)."
+    },
+    "row-padding-block": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Padding on the block axis of the loading state (row)."
+    },
+    "row-padding-inline": {
+      "$type": "dimension",
+      "$value": "{space.lg}",
+      "$description": "Padding on the inline axis of the loading state (row)."
+    },
+    "row-radius": {
+      "$type": "dimension",
+      "$value": "{radius.control}",
+      "$description": "Corner radius of the loading state (row)."
+    },
+    "table-radius": {
+      "$type": "dimension",
+      "$value": "{radius.panel}",
+      "$description": "Corner radius of the loading state (table)."
+    },
+    "table-row-gap": {
+      "$type": "dimension",
+      "$value": "{space.lg}",
+      "$description": "Gap between the children of the loading state (table row)."
+    },
+    "table-row-padding-inline": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Padding on the inline axis of the loading state (table row)."
+    }
+  },
+  "menu-item": {
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Gap between the children of the menu item."
+    },
+    "padding-block": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Padding on the block axis of the menu item."
+    },
+    "padding-inline": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Padding on the inline axis of the menu item."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.control}",
+      "$description": "Corner radius of the menu item."
+    }
+  },
+  "menu-label": {
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Padding of the menu label."
+    },
+    "padding-block-end": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "Padding at the block end of the menu label."
+    }
+  },
+  "menubtn": {
+    "offset": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "Distance between a menu button and its menu."
+    }
+  },
+  "meter": {
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.pill}",
+      "$description": "Corner radius of the meter."
+    }
+  },
+  "metric": {
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "Gap between the children of the metric."
+    }
+  },
+  "more": {
+    "actions-gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Gap between the children of the more sheet (actions)."
+    },
+    "actions-margin-block-end": {
+      "$type": "dimension",
+      "$value": "{space.lg}",
+      "$description": "Margin at the block end of the more sheet (actions)."
+    },
+    "choice-gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Gap between the children of the more sheet (choice)."
+    },
+    "choice-margin-block-end": {
+      "$type": "dimension",
+      "$value": "{space.lg}",
+      "$description": "Margin at the block end of the more sheet (choice)."
+    },
+    "grid-gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Gap between the children of the more sheet (grid)."
+    },
+    "tile-gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Gap between the children of the more sheet (tile)."
+    },
+    "tile-padding-block": {
+      "$type": "dimension",
+      "$value": "{space.lg}",
+      "$description": "Padding on the block axis of the more sheet (tile)."
+    },
+    "tile-padding-inline": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Padding on the inline axis of the more sheet (tile)."
+    }
+  },
+  "nav": {
+    "badge-padding-inline": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "Padding on the inline axis of the navigation bar (badge)."
+    },
+    "badge-radius": {
+      "$type": "dimension",
+      "$value": "{radius.pill}",
+      "$description": "Corner radius of the navigation bar (badge)."
+    },
+    "divider-margin-inline": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Margin on the inline axis of the navigation bar (divider)."
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.2xs}",
+      "$description": "Gap between the children of the navigation bar."
+    },
+    "item-gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Gap between the children of the navigation bar (item)."
+    },
+    "item-indicator-radius-selected": {
+      "$type": "dimension",
+      "$value": "{radius.pill}",
+      "$description": "Corner radius of the navigation bar (item indicator), when selected."
+    },
+    "item-padding-inline": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Padding on the inline axis of the navigation bar (item)."
+    },
+    "item-radius": {
+      "$type": "dimension",
+      "$value": "{radius.control}",
+      "$description": "Corner radius of the navigation bar (item)."
+    },
+    "padding-inline": {
+      "$type": "dimension",
+      "$value": "{space.lg}",
+      "$description": "Padding on the inline axis of the navigation bar."
+    }
+  },
+  "offline": {
+    "column-gap": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Gap between the columns of the offline notice."
+    },
+    "padding-block": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Padding on the block axis of the offline notice."
+    },
+    "padding-inline": {
+      "$type": "dimension",
+      "$value": "{space.lg}",
+      "$description": "Padding on the inline axis of the offline notice."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.panel}",
+      "$description": "Corner radius of the offline notice."
+    },
+    "row-gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Gap between the rows of the offline notice."
+    }
+  },
+  "overview": {
+    "actions-gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Gap between the children of the overview layout (actions)."
+    },
+    "actions-margin-block-start": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Margin at the block start of the overview layout (actions)."
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.2xl}",
+      "$description": "Gap between the children of the overview layout."
+    },
+    "head-column-gap": {
+      "$type": "dimension",
+      "$value": "{space.xl}",
+      "$description": "Gap between the columns of the overview layout (head)."
+    },
+    "head-row-gap": {
+      "$type": "dimension",
+      "$value": "{space.2xs}",
+      "$description": "Gap between the rows of the overview layout (head)."
+    }
+  },
+  "page": {
+    "narrow-padding": {
+      "$type": "dimension",
+      "$value": "{space.lg}",
+      "$description": "Padding of the page."
+    },
+    "padding-block-start": {
+      "$type": "dimension",
+      "$value": "{space.xl}",
+      "$description": "Padding at the block start of the page."
+    },
+    "padding-inline": {
+      "$type": "dimension",
+      "$value": "{space.2xl}",
+      "$description": "Padding on the inline axis of the page."
+    }
+  },
+  "pager": {
+    "compact-gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Gap between the children of the pagination (compact)."
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "Gap between the children of the pagination."
+    },
+    "num-padding-inline": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Padding on the inline axis of the pagination (num)."
+    },
+    "num-radius": {
+      "$type": "dimension",
+      "$value": "{radius.control}",
+      "$description": "Corner radius of the pagination (num)."
+    },
+    "padding-block-start": {
+      "$type": "dimension",
+      "$value": "{space.lg}",
+      "$description": "Padding at the block start of the pagination."
+    },
+    "size-gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Gap between the page-size label and its select."
+    }
+  },
+  "popover": {
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Padding of the popover."
+    }
+  },
+  "pyramid": {
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Gap between the children of the pyramid."
+    },
+    "hatch-radius": {
+      "$type": "dimension",
+      "$value": "{radius.pill}",
+      "$description": "Corner radius of the pyramid (hatch)."
+    },
+    "hatch-width": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Width of the pyramid (hatch)."
+    },
+    "layer-column-gap": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Gap between the columns of the pyramid (layer)."
+    },
+    "layer-padding-block": {
+      "$type": "dimension",
+      "$value": "{space.lg}",
+      "$description": "Padding on the block axis of the pyramid (layer)."
+    },
+    "layer-padding-inline": {
+      "$type": "dimension",
+      "$value": "{space.lg}",
+      "$description": "Padding on the inline axis of the pyramid (layer)."
+    },
+    "layer-radius": {
+      "$type": "dimension",
+      "$value": "{radius.control}",
+      "$description": "Corner radius of the pyramid (layer)."
+    },
+    "padding-block": {
+      "$type": "dimension",
+      "$value": "{space.lg}",
+      "$description": "Padding on the block axis of the pyramid."
+    }
+  },
+  "row": {
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Gap between the children of the row."
+    }
+  },
+  "search": {
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Gap between the children of the search field."
+    },
+    "hero-padding-inline": {
+      "$type": "dimension",
+      "$value": "{space.xl}",
+      "$description": "Padding on the inline axis of the search field (hero)."
+    },
+    "hero-radius": {
+      "$type": "dimension",
+      "$value": "{radius.panel}",
+      "$description": "Corner radius of the search field (hero)."
+    },
+    "padding-inline": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Padding on the inline axis of the search field."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.control}",
+      "$description": "Corner radius of the search field."
+    }
+  },
+  "section": {
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Gap between the children of the section."
+    },
+    "head-gap": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Gap between the children of the section (head)."
+    },
+    "margin-block-start": {
+      "$type": "dimension",
+      "$value": "{space.2xl}",
+      "$description": "Margin at the block start of the section."
+    }
+  },
+  "segment": {
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.2xs}",
+      "$description": "Gap between the children of the segmented control."
+    },
+    "opt-gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Gap between the children of the segmented control (opt)."
+    },
+    "opt-padding-inline": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Padding on the inline axis of the segmented control (opt)."
+    },
+    "opt-radius": {
+      "$type": "dimension",
+      "$value": "{radius.control}",
+      "$description": "Corner radius of the segmented control (opt)."
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.2xs}",
+      "$description": "Padding of the segmented control."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.control}",
+      "$description": "Corner radius of the segmented control."
+    }
+  },
+  "select": {
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Gap between the select's value and its chevron."
+    },
+    "group-label-padding": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Padding around an option group's label."
+    },
+    "list-offset": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "Distance between the select and its open list."
+    },
+    "list-padding": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "Padding inside the select's open list."
+    },
+    "option-gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Gap between an option's text and its check."
+    },
+    "option-padding-block": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Padding on the block axis of an option."
+    },
+    "option-padding-inline": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Padding on the inline axis of an option."
+    },
+    "option-radius": {
+      "$type": "dimension",
+      "$value": "{radius.control}",
+      "$description": "Corner radius of an option."
+    },
+    "option-row-gap": {
+      "$type": "dimension",
+      "$value": "{space.2xs}",
+      "$description": "Gap between an option's label and its description."
+    },
+    "padding-block": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Padding on the block axis of the select."
+    },
+    "padding-inline": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Padding on the inline axis of the select."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.control}",
+      "$description": "Corner radius of the select."
+    },
+    "small-padding-inline": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Padding on the inline axis of the small select."
+    }
+  },
+  "settings": {
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.2xl}",
+      "$description": "Gap between the children of the settings layout."
+    }
+  },
+  "share": {
+    "gap": {
+      "$type": "dimension",
+      "$value": "{size.hairline}",
+      "$description": "Gap between the children of the share bar."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.pill}",
+      "$description": "Corner radius of the share bar."
+    }
+  },
+  "sheet": {
+    "body-padding": {
+      "$type": "dimension",
+      "$value": "{space.lg}",
+      "$description": "Padding of the sheet (body)."
+    },
+    "bottom-radius-start-end": {
+      "$type": "dimension",
+      "$value": "{radius.sheet}",
+      "$description": "Radius of the start-end corners of the sheet (bottom)."
+    },
+    "bottom-radius-start-start": {
+      "$type": "dimension",
+      "$value": "{radius.sheet}",
+      "$description": "Radius of the start-start corners of the sheet (bottom)."
+    },
+    "foot-gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Gap between the children of the sheet (foot)."
+    },
+    "foot-padding-block": {
+      "$type": "dimension",
+      "$value": "{space.lg}",
+      "$description": "Padding on the block axis of the sheet (foot)."
+    },
+    "foot-padding-inline": {
+      "$type": "dimension",
+      "$value": "{space.lg}",
+      "$description": "Padding on the inline axis of the sheet (foot)."
+    },
+    "grip-margin-block-start": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Margin at the block start of the sheet (grip)."
+    },
+    "grip-radius": {
+      "$type": "dimension",
+      "$value": "{radius.pill}",
+      "$description": "Corner radius of the sheet (grip)."
+    },
+    "head-gap": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Gap between the children of the sheet (head)."
+    },
+    "head-padding-block": {
+      "$type": "dimension",
+      "$value": "{space.lg}",
+      "$description": "Padding on the block axis of the sheet (head)."
+    },
+    "head-padding-inline": {
+      "$type": "dimension",
+      "$value": "{space.lg}",
+      "$description": "Padding on the inline axis of the sheet (head)."
+    },
+    "right-radius": {
+      "$type": "dimension",
+      "$value": "{radius.sheet}",
+      "$description": "Corner radius of the sheet (right)."
+    }
+  },
+  "shell": {},
+  "skel": {
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.control}",
+      "$description": "Corner radius of the skeleton."
+    }
+  },
+  "split": {
+    "back-gap": {
+      "$type": "dimension",
+      "$value": "{space.lg}",
+      "$description": "Gap between the back link and the detail content in the master-detail layout; the link's margin subtracts the detail gap from it."
+    },
+    "detail-gap": {
+      "$type": "dimension",
+      "$value": "{space.2xl}",
+      "$description": "Gap between the children of the detail pane in the master-detail layout."
+    },
+    "panes-gap": {
+      "$type": "dimension",
+      "$value": "{space.xl}",
+      "$description": "Gap between the children of the master-detail layout (panes)."
+    },
+    "panes-wide-gap": {
+      "$type": "dimension",
+      "$value": "{space.2xl}",
+      "$description": "Gap between the children of the master-detail layout (panes wide)."
+    }
+  },
+  "stack": {
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Gap between the children of the stack."
+    }
+  },
+  "sun": {
+    "legend-column-gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Gap between the columns of the sunburst (legend)."
+    },
+    "legend-margin-block-start": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Margin at the block start of the sunburst (legend)."
+    },
+    "legend-row-gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Gap between the rows of the sunburst (legend)."
+    },
+    "swatch-radius": {
+      "$type": "dimension",
+      "$value": "{radius.control}",
+      "$description": "Corner radius of the sunburst (swatch)."
+    }
+  },
+  "surface": {
+    "float-radius": {
+      "$type": "dimension",
+      "$value": "{radius.sheet}",
+      "$description": "Corner radius of the surface (float)."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.panel}",
+      "$description": "Corner radius of the surface."
+    },
+    "raised-radius": {
+      "$type": "dimension",
+      "$value": "{radius.panel}",
+      "$description": "Corner radius of the surface (raised)."
+    },
+    "sunken-radius": {
+      "$type": "dimension",
+      "$value": "{radius.panel}",
+      "$description": "Corner radius of the surface (sunken)."
+    }
+  },
+  "swatches": {
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Gap between the children of the colour swatch group."
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.2xs}",
+      "$description": "Padding of the colour swatch group."
+    }
+  },
+  "switch": {
+    "track-radius": {
+      "$type": "dimension",
+      "$value": "{radius.pill}",
+      "$description": "Corner radius of the switch (track)."
+    }
+  },
+  "switch-field": {
+    "column-gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Gap between the columns of the switch field."
+    },
+    "row-gap": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "Gap between the rows of the switch field."
+    }
+  },
+  "tab": {
+    "indicator-radius-selected": {
+      "$type": "dimension",
+      "$value": "{radius.pill}",
+      "$description": "Corner radius of the tab (indicator), when selected."
+    },
+    "padding-block": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Padding on the block axis of the tab."
+    },
+    "padding-inline": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Padding on the inline axis of the tab."
+    },
+    "radius-block-start": {
+      "$type": "dimension",
+      "$value": "{radius.control}",
+      "$description": "Radius of the block-start corners of the tab."
+    }
+  },
+  "tabbar": {
+    "item-gap": {
+      "$type": "dimension",
+      "$value": "{space.2xs}",
+      "$description": "Gap between the children of the mobile tab bar (item)."
+    },
+    "item-indicator-inset-inline-selected": {
+      "$type": "dimension",
+      "$value": "{space.xl}",
+      "$description": "Offset on the inline axis of the mobile tab bar (item indicator), when selected."
+    },
+    "item-indicator-radius-selected": {
+      "$type": "dimension",
+      "$value": "{radius.pill}",
+      "$description": "Corner radius of the mobile tab bar (item indicator), when selected."
+    }
+  },
+  "table": {
+    "cell-gap": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Gap between the children of the table (cell)."
+    },
+    "cell-narrow-padding-block": {
+      "$type": "dimension",
+      "$value": "{space.2xs}",
+      "$description": "Padding on the block axis of the table (cell narrow)."
+    },
+    "cell-padding-block": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Padding on the block axis of the table (cell)."
+    },
+    "cell-padding-inline": {
+      "$type": "dimension",
+      "$value": "{space.lg}",
+      "$description": "Padding on the inline axis of the table (cell)."
+    },
+    "dense-cell-padding-block": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Padding on the block axis of the table (dense cell)."
+    },
+    "dense-cell-padding-inline": {
+      "$type": "dimension",
+      "$value": "{space.lg}",
+      "$description": "Padding on the inline axis of the table (dense cell)."
+    },
+    "head-gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Gap between the children of the table (head)."
+    },
+    "head-padding-block": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Padding on the block axis of the table (head)."
+    },
+    "head-padding-inline": {
+      "$type": "dimension",
+      "$value": "{space.lg}",
+      "$description": "Padding on the inline axis of the table (head)."
+    },
+    "row-padding-block": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Padding on the block axis of the table (row)."
+    },
+    "row-padding-inline": {
+      "$type": "dimension",
+      "$value": "{space.lg}",
+      "$description": "Padding on the inline axis of the table (row)."
+    }
+  },
+  "table-wrap": {
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.panel}",
+      "$description": "Corner radius of the table frame."
+    }
+  },
+  "tabs": {
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "Gap between the children of the tab list."
+    }
+  },
+  "textarea": {
+    "padding-block": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Padding on the block axis of the text area."
+    },
+    "padding-inline": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Padding on the inline axis of the text area."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.control}",
+      "$description": "Corner radius of the text area."
+    }
+  },
+  "timeline": {
+    "body-margin-block-start": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "Margin at the block start of the timeline (body)."
+    },
+    "item-gap": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Gap between the children of the timeline (item)."
+    },
+    "item-padding-block-end": {
+      "$type": "dimension",
+      "$value": "{space.lg}",
+      "$description": "Padding at the block end of the timeline (item)."
+    }
+  },
+  "toast": {
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Gap between the children of the toast."
+    },
+    "padding-block": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Padding on the block axis of the toast."
+    },
+    "padding-inline-end": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Padding at the inline end of the toast."
+    },
+    "padding-inline-start": {
+      "$type": "dimension",
+      "$value": "{space.lg}",
+      "$description": "Padding at the inline start of the toast."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.panel}",
+      "$description": "Corner radius of the toast."
+    }
+  },
+  "toast-region": {
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Gap between the children of the toast region."
+    }
+  },
+  "toolbar": {
+    "column-gap": {
+      "$type": "dimension",
+      "$value": "{space.lg}",
+      "$description": "Gap between the columns of the toolbar."
+    },
+    "end-gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Gap between the children of the toolbar (end)."
+    },
+    "facets-gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Gap between the children of the toolbar (facets)."
+    },
+    "padding-block-end": {
+      "$type": "dimension",
+      "$value": "{space.lg}",
+      "$description": "Padding at the block end of the toolbar."
+    },
+    "padding-block-start": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Padding at the block start of the toolbar."
+    },
+    "row-gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Gap between the rows of the toolbar."
+    }
+  },
+  "tools": {
+    "floating-padding": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "Padding of the tool group (floating)."
+    },
+    "floating-radius": {
+      "$type": "dimension",
+      "$value": "{radius.panel}",
+      "$description": "Corner radius of the tool group (floating)."
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.2xs}",
+      "$description": "Gap between the children of the tool group."
+    },
+    "sep-margin": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "Margin of the tool group (sep)."
+    },
+    "vertical-sep-margin": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "Margin of the tool group (vertical sep)."
+    }
+  },
+  "tooltip": {
+    "padding-block": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Padding on the block axis of the tooltip."
+    },
+    "padding-inline": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Padding on the inline axis of the tooltip."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.control}",
+      "$description": "Corner radius of the tooltip."
+    }
+  },
+  "treemap": {
+    "cell-gap": {
+      "$type": "dimension",
+      "$value": "{space.2xs}",
+      "$description": "Gap between the children of the treemap (cell)."
+    },
+    "cell-padding-block": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Padding on the block axis of the treemap (cell)."
+    },
+    "cell-padding-inline": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Padding on the inline axis of the treemap (cell)."
+    },
+    "cell-unmeasured-gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Gap between the children of the treemap (cell unmeasured)."
+    },
+    "cell-unmeasured-padding-block": {
+      "$type": "dimension",
+      "$value": "{space.2xs}",
+      "$description": "Padding on the block axis of the treemap (cell unmeasured)."
+    },
+    "cell-unmeasured-padding-inline": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Padding on the inline axis of the treemap (cell unmeasured)."
+    },
+    "hatch-min-width": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Minimum width of the treemap (hatch)."
+    },
+    "hatch-radius": {
+      "$type": "dimension",
+      "$value": "{radius.pill}",
+      "$description": "Corner radius of the treemap (hatch)."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.panel}",
+      "$description": "Corner radius of the treemap."
+    }
+  }
+}

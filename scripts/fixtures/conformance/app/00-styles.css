@@ -1,0 +1,32 @@
+/* Ignore #fff and var(--t-ref-comment). */
+.sample {
+  color: var(--t-fg-default);
+  background: #123;
+  width: var(--t-size-rule);
+  height: 20px;
+  padding: var(--t-space-sm);
+  margin: 1rem 0;
+  border-radius: var(--t-radius-panel);
+  border-end-end-radius: 8px;
+  box-shadow: var(--t-shadow-raised);
+  text-shadow: 1px 2px blue;
+  transition: opacity var(--t-motion-duration-enter) ease;
+  animation-delay: 0s, 200ms;
+  z-index: var(--t-layer-modal);
+  z-index: 0;
+  border: 1px solid var(--t-border-default);
+  width: 100%;
+  height: auto;
+  width: var(--t-size-unknown);
+  background-image: url("data:image/svg+xml,#abc");
+  color: var(--t-ink);
+  color: var(--t-ref-color-slate-16);
+  color: var(--t-series-1);
+  color: var(--text-label);
+  font-size: var(--t-fs-13);
+  color: var(--t-glow);
+  color: var(--t-muted);
+  font-size: var(--text-body);
+  stroke: var(--t-border-default);
+  stroke-width: var(--t-size-hairline);
+}

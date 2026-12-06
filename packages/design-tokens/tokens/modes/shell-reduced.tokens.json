@@ -1,0 +1,38 @@
+{
+  "motion": {
+    "duration": {
+      "hit": {
+        "$type": "duration",
+        "$value": "{ref.duration.0ms}",
+        "$description": "Duration of hit motion."
+      },
+      "enter": {
+        "$type": "duration",
+        "$value": "{ref.duration.0ms}",
+        "$description": "Duration of enter motion."
+      },
+      "move": {
+        "$type": "duration",
+        "$value": "{ref.duration.0ms}",
+        "$description": "Duration of sheet motion."
+      }
+    },
+    "stagger": {
+      "$type": "duration",
+      "$value": "{ref.duration.0ms}",
+      "$description": "Delay between neighbouring items in a staggered entrance."
+    },
+    "scale-press": {
+      "$type": "number",
+      "$value": "{ref.scale.1}",
+      "$description": "Scale of a control while it is pressed."
+    }
+  },
+  "overlay": {
+    "depth-blur": {
+      "$type": "dimension",
+      "$value": "{ref.overlay.0px}",
+      "$description": "Blur applied to receding layers."
+    }
+  }
+}

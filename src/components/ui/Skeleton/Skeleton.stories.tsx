@@ -2,7 +2,8 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import SkeletonWithLogic from ".";
 
 const meta: Meta<typeof SkeletonWithLogic> = {
-  title: "Atoms/Skeleton",
+  title: "Deprecated/Skeleton",
+  tags: ["deprecated"],
   component: SkeletonWithLogic,
   parameters: {
     docs: {

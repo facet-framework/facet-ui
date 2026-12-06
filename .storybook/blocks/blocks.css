@@ -1,0 +1,668 @@
+/*
+ * The doc blocks of the FACET Storybook. They read only the public roles, like an application;
+ * stylelint holds `.storybook/` to the public contract.
+ */
+
+/* A live specimen: the example on the surface, its caption below. */
+.facet-specimen {
+  margin: 0 0 var(--t-space-2xl);
+}
+
+.facet-specimen__stage {
+  box-sizing: border-box;
+  padding: var(--t-space-xl);
+  border-radius: var(--t-radius-panel);
+  background: var(--t-bg-surface);
+  box-shadow: inset 0 0 0 var(--t-size-hairline) var(--t-border-default);
+  overflow-x: auto;
+}
+
+.facet-specimen__stage--flush {
+  padding: 0;
+}
+
+.facet-specimen__caption {
+  display: block;
+  margin-block-start: var(--t-space-sm);
+  color: var(--t-fg-muted);
+}
+
+/* Token names in running text and tables. */
+.facet-token {
+  font-family: var(--t-font-mono);
+  font-size: var(--t-text-meta-size);
+  line-height: var(--t-text-meta-line);
+  color: var(--t-fg-default);
+  white-space: nowrap;
+}
+
+.facet-value {
+  font-family: var(--t-font-mono);
+  font-size: var(--t-text-meta-size);
+  line-height: var(--t-text-meta-line);
+  color: var(--t-fg-secondary);
+  overflow-wrap: anywhere;
+}
+
+/* Colour roles: each role once per mode, painted by the role itself in that mode's scope. */
+.facet-colours {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 264px), 1fr));
+  gap: var(--t-space-lg);
+  margin-block-end: var(--t-space-2xl);
+}
+
+.facet-colour {
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-space-sm);
+  margin: 0;
+}
+
+.facet-colour__modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-radius: var(--t-radius-panel);
+  overflow: hidden;
+  box-shadow: inset 0 0 0 var(--t-size-hairline) var(--t-border-default);
+}
+
+/* Each half is a scope of its own mode: the role paints what the CSS paints there. */
+.facet-colour__mode {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--t-space-sm);
+  min-block-size: 96px;
+  padding: var(--t-space-md);
+  background: var(--t-bg-ground);
+  color: var(--t-fg-default);
+  /* A specimen keeps its colours under forced colours, the text beside it takes the system's. */
+  forced-color-adjust: none;
+}
+
+.facet-colour__fill {
+  flex: 1;
+  min-block-size: 40px;
+  border-radius: var(--t-radius-control);
+}
+
+.facet-colour__ink {
+  font-size: var(--t-text-heading-size);
+  line-height: var(--t-text-heading-line);
+  font-weight: var(--t-font-weight-medium);
+}
+
+.facet-colour__mode-name {
+  font-size: var(--t-text-meta-size);
+  line-height: var(--t-text-meta-line);
+  color: var(--t-fg-muted);
+}
+
+.facet-colour__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-space-2xs);
+}
+
+.facet-colour__about {
+  color: var(--t-fg-secondary);
+}
+
+/* A scale drawn as rows: name, value, and the value itself as a shape. */
+.facet-scale {
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-space-md);
+  margin: 0 0 var(--t-space-2xl);
+  padding: 0;
+  list-style: none;
+}
+
+.facet-scale__row {
+  display: grid;
+  grid-template-columns: minmax(0, 14rem) 5rem minmax(0, 1fr);
+  align-items: center;
+  gap: var(--t-space-lg);
+}
+
+.facet-scale__shape {
+  min-inline-size: 0;
+}
+
+@container (max-width: 480px) {
+  .facet-scale__row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .facet-scale__shape {
+    grid-column: 1 / -1;
+  }
+}
+
+.facet-space-bar {
+  display: block;
+  block-size: var(--t-space-lg);
+  border-radius: var(--t-radius-pill);
+  background: var(--t-intent-signal);
+  forced-color-adjust: none;
+}
+
+/* The type scale: each role in its own class, its numbers beside it. */
+.facet-type {
+  display: flex;
+  flex-direction: column;
+  margin: 0 0 var(--t-space-2xl);
+  padding: 0;
+  list-style: none;
+}
+
+.facet-type__row {
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--t-space-lg);
+  padding-block: var(--t-space-md);
+  border-block-end: var(--t-size-hairline) solid var(--t-border-default);
+}
+
+.facet-type__sample {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  color: var(--t-fg-default);
+}
+
+@container (max-width: 480px) {
+  .facet-type__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--t-space-xs);
+  }
+}
+
+/* Tiles: radius, line width, elevation and layers, one shape per role. */
+.facet-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 176px), 1fr));
+  gap: var(--t-space-xl);
+  margin-block-end: var(--t-space-2xl);
+}
+
+.facet-tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-space-sm);
+  margin: 0;
+}
+
+.facet-tile__shape {
+  box-sizing: border-box;
+  block-size: 96px;
+  background: var(--t-bg-raised);
+  box-shadow: inset 0 0 0 var(--t-size-hairline) var(--t-border-default);
+}
+
+.facet-tile__shape--outline {
+  background: transparent;
+  box-shadow: none;
+  border-style: solid;
+  border-color: var(--t-border-strong);
+}
+
+.facet-tile__shape--lifted {
+  border: var(--t-size-hairline) solid var(--t-border-default);
+  border-radius: var(--t-radius-panel);
+  box-shadow: none;
+}
+
+.facet-tile__shape--focus {
+  border-radius: var(--t-radius-control);
+  outline: var(--t-focus-ring-width) solid var(--t-focus-ring);
+  outline-offset: var(--t-focus-ring-offset);
+}
+
+.facet-tile__stage {
+  padding: var(--t-space-xl);
+  border-radius: var(--t-radius-panel);
+  background: var(--t-bg-ground);
+}
+
+/* Layers: cards stacked in the order of their z-index roles. */
+.facet-layers {
+  position: relative;
+  isolation: isolate;
+  block-size: 264px;
+  margin-block-end: var(--t-space-2xl);
+}
+
+.facet-layer {
+  position: absolute;
+  inline-size: min(60%, 320px);
+  padding: var(--t-space-md) var(--t-space-lg);
+  border: var(--t-size-hairline) solid var(--t-border-default);
+  border-radius: var(--t-radius-panel);
+  background: var(--t-bg-float);
+  box-shadow: var(--t-shadow-float);
+}
+
+/* Motion: a dot that travels its track in one duration and one curve. */
+.facet-motion-track {
+  position: relative;
+  block-size: var(--t-space-xl);
+  border-radius: var(--t-radius-pill);
+  background: var(--t-bg-sunken);
+}
+
+.facet-motion-dot {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: var(--t-space-xl);
+  block-size: var(--t-space-xl);
+  border-radius: var(--t-radius-pill);
+  background: var(--t-intent-signal);
+  transition-property: inset-inline-start;
+  forced-color-adjust: none;
+}
+
+.facet-motion-dot[data-moved="true"] {
+  inset-inline-start: calc(100% - var(--t-space-xl));
+}
+
+/* Width bars for breakpoints and layout widths, drawn to one scale. */
+.facet-width {
+  display: block;
+  block-size: var(--t-space-sm);
+  border-radius: var(--t-radius-pill);
+  background: var(--t-intent-signal-wash);
+  box-shadow: inset 0 0 0 var(--t-size-hairline) var(--t-intent-signal);
+}
+
+/* Do and don't: the rule, why, and a live pair. */
+.facet-dodont {
+  margin-block: 0 var(--t-space-2xl);
+}
+
+.facet-dodont__rule {
+  margin-block: 0 var(--t-space-xs);
+  color: var(--t-fg-default);
+}
+
+.facet-dodont__why {
+  max-inline-size: 72ch;
+  margin-block: 0 var(--t-space-lg);
+  color: var(--t-fg-secondary);
+}
+
+.facet-dodont__pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: var(--t-space-lg);
+}
+
+.facet-dodont__side {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.facet-dodont__stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-block-size: 144px;
+  padding: var(--t-space-xl);
+  border-radius: var(--t-radius-panel) var(--t-radius-panel) 0 0;
+  background: var(--t-bg-surface);
+  box-shadow: inset 0 0 0 var(--t-size-hairline) var(--t-border-default);
+}
+
+.facet-dodont__stage > * {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.facet-dodont__caption {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--t-space-sm);
+  padding: var(--t-space-md) var(--t-space-lg);
+  border-block-start: var(--t-size-rule) solid var(--t-intent-ok);
+  border-radius: 0 0 var(--t-radius-panel) var(--t-radius-panel);
+  background: var(--t-bg-sunken);
+  color: var(--t-fg-secondary);
+}
+
+.facet-dodont__side--dont .facet-dodont__caption {
+  border-block-start-color: var(--t-intent-bad);
+}
+
+.facet-dodont__verdict {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--t-space-xs);
+  flex: none;
+  font-weight: var(--t-font-weight-medium);
+  color: var(--t-intent-ok-text);
+}
+
+.facet-dodont__side--dont .facet-dodont__verdict {
+  color: var(--t-intent-bad-text);
+}
+
+/* Index lists: FACET list rows on a flush surface. */
+.facet-index {
+  margin-block: 0 var(--t-space-2xl);
+}
+
+.facet-index__group {
+  margin-block: var(--t-space-2xl) var(--t-space-md);
+}
+
+/* Two lists side by side, one column at phone width. */
+.facet-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: var(--t-space-xl);
+  margin-block-end: var(--t-space-2xl);
+}
+
+.facet-columns > * {
+  min-inline-size: 0;
+}
+
+/* The head of a page: title, status and import line. */
+.facet-page-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-space-md);
+  margin-block-end: var(--t-space-2xl);
+}
+
+.facet-page-head__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--t-space-md);
+}
+
+.facet-page-head__title .facet-docs__h1 {
+  margin: 0;
+}
+
+.facet-page-head__lead {
+  max-inline-size: 64ch;
+  margin: 0;
+  color: var(--t-fg-secondary);
+}
+
+/* Tables written in Markdown, in the look of a dense data table. */
+.facet-docs__table-wrap {
+  margin-block: 0 var(--t-space-xl);
+  overflow-x: auto;
+  border-radius: var(--t-radius-panel);
+  box-shadow: inset 0 0 0 var(--t-size-hairline) var(--t-border-default);
+}
+
+.facet-docs__table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: var(--t-text-base-size);
+  line-height: var(--t-text-base-line);
+}
+
+.facet-docs__table th,
+.facet-docs__table td {
+  padding: var(--t-space-sm) var(--t-space-md);
+  border-block-end: var(--t-size-hairline) solid var(--t-border-default);
+  text-align: start;
+  vertical-align: top;
+  color: var(--t-fg-secondary);
+}
+
+.facet-docs__table th {
+  font-size: var(--t-text-meta-size);
+  line-height: var(--t-text-meta-line);
+  font-weight: var(--t-font-weight-medium);
+  color: var(--t-fg-muted);
+  background: var(--t-bg-sunken);
+}
+
+.facet-docs__table tr:last-child td {
+  border-block-end: 0;
+}
+
+.facet-docs code:not(pre code) {
+  padding: 0 var(--t-space-xs);
+  border-radius: var(--t-radius-control);
+  background: var(--t-bg-sunken);
+  font-family: var(--t-font-mono);
+  font-size: 0.875em;
+  color: var(--t-fg-default);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.facet-docs pre:not(.facet-code__pre) {
+  margin-block: 0 var(--t-space-xl);
+  padding: var(--t-space-lg);
+  overflow-x: auto;
+  border-radius: var(--t-radius-panel);
+  background: var(--t-bg-sunken);
+  font-family: var(--t-font-mono);
+  font-size: var(--t-text-meta-size);
+  line-height: var(--t-text-meta-line);
+}
+
+.facet-docs strong {
+  font-weight: var(--t-font-weight-medium);
+  color: var(--t-fg-default);
+}
+
+.facet-colour__fill--ink {
+  display: flex;
+  align-items: center;
+  padding-inline: var(--t-space-sm);
+}
+
+.facet-space-pair {
+  display: flex;
+}
+
+.facet-space-pair .facet-space-bar {
+  inline-size: var(--t-space-3xl);
+}
+
+/* A small fill in a scope of its own mode, for a table cell. */
+.facet-swatch {
+  display: inline-flex;
+  flex: none;
+  padding: var(--t-space-2xs);
+  border-radius: var(--t-radius-control);
+  background: var(--t-bg-ground);
+  box-shadow: inset 0 0 0 var(--t-size-hairline) var(--t-border-default);
+  forced-color-adjust: none;
+  vertical-align: middle;
+}
+
+.facet-swatch > span {
+  inline-size: var(--t-space-lg);
+  block-size: var(--t-space-lg);
+  border-radius: var(--t-radius-control);
+}
+
+.facet-table-block {
+  margin-block-end: var(--t-space-2xl);
+}
+
+.facet-motion-bar {
+  margin-block-end: var(--t-space-lg);
+}
+
+/* The accessibility contract: term and description rows, keys as key caps. */
+.facet-contract {
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-space-sm);
+  margin: 0 0 var(--t-space-xl);
+  color: var(--t-fg-secondary);
+}
+
+.facet-keys {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--t-space-xs);
+}
+
+/* The heads of a pattern's rule columns: the icon and the word, the don't side in its tone. */
+.facet-rule-head {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--t-space-sm);
+  color: var(--t-intent-ok-text);
+}
+
+.facet-rule-head--dont {
+  color: var(--t-intent-bad-text);
+}
+
+/* A Storybook table that is wider than a phone scrolls on its own instead of widening the page. */
+.facet-wide {
+  max-inline-size: 100%;
+  overflow-x: auto;
+}
+
+/* A token name and a short code name never break, also inside running text. */
+.facet-docs code.facet-token,
+.facet-docs code.facet-docs__name {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
+/* The component gallery: one card per component with its primary story live in a preview. */
+.facet-gallery__filter {
+  max-inline-size: 320px;
+  margin-block: var(--t-space-xl) 0;
+}
+
+.facet-gallery__count {
+  color: var(--t-fg-muted);
+  font-weight: var(--t-font-weight-regular);
+}
+
+.facet-gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: var(--t-space-lg);
+  margin: 0 0 var(--t-space-2xl);
+  padding: 0;
+  list-style: none;
+}
+
+.facet-gallery__item {
+  display: flex;
+  min-inline-size: 0;
+}
+
+.facet-gallery__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  inline-size: 100%;
+  overflow: hidden;
+  transition: background-color var(--t-motion-duration-hit) var(--t-motion-ease-out);
+}
+
+.facet-gallery__card:hover {
+  background: var(--t-bg-hover);
+}
+
+/* The preview: a clipped frame of fixed height on the sunken ground. */
+.facet-gallery__preview {
+  position: relative;
+  block-size: 168px;
+  overflow: hidden;
+  background: var(--t-bg-sunken);
+  box-shadow: inset 0 calc(-1 * var(--t-size-hairline)) 0 var(--t-border-default);
+}
+
+/* The stage holds the story, centred, and is its palette root and containing block: an overlay,
+   a fixed bar or a sheet renders inside the tile, never over the page. A page or a large chart
+   is laid out on a stage wider than the tile by 1 / scale and scaled down into it. */
+.facet-gallery__stage {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: safe center;
+  justify-content: safe center;
+  inline-size: calc(100% / var(--facet-gallery-scale));
+  block-size: calc(100% / var(--facet-gallery-scale));
+  padding: var(--t-space-lg);
+  overflow: hidden;
+  contain: layout paint;
+  transform: scale(var(--facet-gallery-scale));
+  transform-origin: top left;
+  color: var(--t-fg-default);
+  font-family: var(--t-font-sans);
+}
+
+.facet-gallery__stage:dir(rtl) {
+  /* stylelint-disable-next-line facet/no-physical-direction -- The scale shrinks the stage towards its inline start, which is the physical right in RTL. */
+  transform-origin: top right;
+}
+
+.facet-gallery__stage[data-fill] {
+  align-items: stretch;
+}
+
+.facet-gallery__stage[data-bleed] {
+  padding: 0;
+}
+
+.facet-gallery__stage > * {
+  max-inline-size: 100%;
+}
+
+.facet-gallery__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-space-xs);
+  padding: var(--t-space-md) var(--t-space-lg) var(--t-space-lg);
+}
+
+.facet-gallery__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--t-space-sm);
+}
+
+/* The name is the link; its box covers the whole card, so the card is one target. */
+.facet-gallery__link {
+  color: var(--t-fg-default);
+  text-decoration: none;
+}
+
+.facet-gallery__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: var(--t-radius-panel);
+}
+
+.facet-docs .facet-gallery__link:focus-visible {
+  outline: none;
+}
+
+.facet-gallery__link:focus-visible::after {
+  outline: var(--t-focus-ring-width) solid var(--t-focus-ring);
+  outline-offset: calc(-1 * var(--t-focus-ring-width));
+}
+
+.facet-gallery__purpose {
+  margin: 0;
+}

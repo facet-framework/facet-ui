@@ -1,0 +1,32 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Grid, Metric } from "../../../src/facet";
+import { TokenTable } from "../../blocks/TokenTables";
+import { publicTokens, tokenBudget, tokenGroups } from "../../blocks/tokens";
+
+<Meta title="Tokens/Reference" />
+
+# Token reference
+
+The public contract of `@facet-tools/design-tokens`: every role an application may read, with its
+value in each mode and what it means. Every other `--t-` name is internal and may change in any
+release; `facet/known-token` reports one in a stylesheet.
+
+<Grid min={160} gap={3} className="facet-table-block">
+  <Metric label="Public roles" value={publicTokens.length} />
+  <Metric label="Budget" value={tokenBudget} detail="The build fails above it." />
+  <Metric label="Groups" value={tokenGroups.length} />
+</Grid>
+
+{tokenGroups.map(({ group, title }) => (
+
+  <section key={group} aria-labelledby={`group-${group}`}>
+    <h2 id={`group-${group}`} className="sb-unstyled facet-docs__h2 t-text t-text-title">{title}</h2>
+    <TokenTable groups={[group]} label={title} />
+  </section>
+))}
+
+## Reading a value
+
+Colours are written as `oklch(L C H)`, with `/ alpha` when translucent. Sizes are in rem or px,
+line heights have no unit. In script, `tokens` from `@facet-tools/ui/tokens` gives the `var()` of
+each role and `resolvedTokens` its value in each mode.

@@ -1,6 +1,6 @@
 {
   "name": "@facet-tools/ui",
-  "version": "0.1.0-rc.3",
+  "version": "0.1.0-rc.4",
   "description": "React components, design tokens, layout and localization for applications.",
   "license": "Apache-2.0",
   "repository": {
@@ -52,7 +52,8 @@
         "types": "./dist/tokens.d.cts",
         "default": "./dist/tokens.cjs"
       }
-    }
+    },
+    "./deprecations.json": "./dist/deprecations.json"
   },
   "files": [
     "dist",
@@ -66,7 +67,8 @@
   },
   "packageManager": "pnpm@10.33.0",
   "scripts": {
-    "build": "tsup && pnpm run licenses:generate",
+    "build": "pnpm --filter @facet-tools/design-tokens build && pnpm build:ui",
+    "predev": "pnpm --filter @facet-tools/design-tokens build",
     "dev": "tsup --watch",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
@@ -75,13 +77,27 @@
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "lint": "eslint .",
-    "verify": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm build && pnpm test:coverage --runInBand",
-    "storybook:facet": "storybook dev -p 6007 -c .storybook-facet",
-    "build-storybook:facet": "storybook build -c .storybook-facet -o storybook-facet-static",
+    "lint": "eslint . && stylelint \"**/*.css\"",
+    "verify": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test:packed && pnpm test:coverage --runInBand && pnpm test:scripts && pnpm test:lint-rules && pnpm --filter @facet-tools/design-tokens test && pnpm test:browser",
     "licenses:generate": "node scripts/licenses.mjs",
     "examples:build": "pnpm --filter \"./examples/*\" build",
-    "examples:dev": "pnpm --filter \"./examples/*\" --parallel dev"
+    "examples:dev": "pnpm --filter \"./examples/*\" --parallel dev",
+    "test:scripts": "node --test scripts/*.test.mjs",
+    "test:browser": "pnpm --filter @facet-tools/design-tokens build && node --test test/browser/*.test.mjs",
+    "build:ui": "tsup && node scripts/build-deprecations.mjs && pnpm run licenses:generate",
+    "pretypecheck": "pnpm storybook:brand",
+    "prestorybook": "pnpm storybook:brand",
+    "prebuild-storybook": "pnpm storybook:brand",
+    "storybook:brand": "pnpm --filter @facet-tools/design-tokens build && node scripts/storybook-brand.mjs",
+    "test:visual": "node scripts/test-visual.mjs",
+    "test:visual:update": "node scripts/test-visual.mjs --update",
+    "tokens:deprecated": "node packages/design-tokens/scripts/token-cli.mjs check",
+    "prelint": "pnpm --filter @facet-tools/design-tokens build && node scripts/build-deprecations.mjs",
+    "pretest:lint-rules": "pnpm prelint",
+    "test:lint-rules": "pnpm --filter @facet-tools/stylelint-config --filter @facet-tools/eslint-plugin test",
+    "test:packed": "node scripts/test-packed.mjs",
+    "preconformance": "pnpm prelint",
+    "conformance": "node scripts/conformance.mjs"
   },
   "peerDependencies": {
     "react": ">=18",
@@ -89,9 +105,14 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
-    "@storybook/addon-a11y": "^9.1.20",
-    "@storybook/addon-docs": "^9.1.20",
-    "@storybook/react-vite": "^9.1.20",
+    "@facet-tools/eslint-plugin": "workspace:*",
+    "@facet-tools/stylelint-config": "workspace:*",
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@fontsource/ibm-plex-sans": "^5.3.0",
+    "@mdx-js/react": "^3.1.1",
+    "@storybook/addon-a11y": "^10.6.9",
+    "@storybook/addon-docs": "^10.6.9",
+    "@storybook/react-vite": "^10.6.9",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.2",
     "@testing-library/user-event": "^14.6.1",
@@ -99,19 +120,29 @@
     "@types/node": "^22.20.1",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
+    "axe-core": "^4.12.1",
+    "color-name": "^2.1.1",
+    "esbuild": "^0.28.2",
     "eslint": "^9.39.5",
     "eslint-plugin-jest": "^29.16.0",
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^7.1.1",
-    "eslint-plugin-storybook": "^9.1.20",
+    "eslint-plugin-storybook": "^10.6.9",
     "globals": "^17.8.0",
     "jest": "^30.4.2",
     "jest-environment-jsdom": "^30.4.1",
+    "pixelmatch": "8.0.0",
+    "playwright-core": "~1.63.0",
+    "pngjs": "7.0.0",
+    "postcss": "^8.5.25",
     "prettier": "^3.4.2",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
-    "storybook": "^9.1.20",
+    "remark-gfm": "^4.0.1",
+    "storybook": "^10.6.9",
+    "storybook-addon-tag-badges": "^3.1.0",
+    "stylelint": "^16.26.1",
     "ts-jest": "^29.2.5",
     "tsup": "^8.3.5",
     "typescript": "^5.9.3",
@@ -120,5 +151,8 @@
   },
   "publishConfig": {
     "access": "public"
+  },
+  "dependencies": {
+    "@facet-tools/design-tokens": "workspace:*"
   }
 }

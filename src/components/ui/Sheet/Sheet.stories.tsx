@@ -5,7 +5,8 @@ import Button from "../Button";
 import Text from "../Text";
 
 const meta: Meta<typeof SheetWithLogic> = {
-  title: "FACET UI/Sheet",
+  title: "Deprecated/Sheet",
+  tags: ["deprecated"],
   component: SheetWithLogic,
   parameters: {
     docs: {
@@ -30,7 +31,7 @@ export const Opened: Story = {
         <Text variant="micro" tone="dim">
           Register
         </Text>
-        <Text as="p" variant="title" style={{ marginTop: 8 }}>
+        <Text as="p" variant="title" style={{ marginBlockStart: 8 }}>
           All items
         </Text>
       </div>

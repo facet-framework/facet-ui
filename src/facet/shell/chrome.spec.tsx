@@ -120,10 +120,13 @@ describe("HistoryNav", () => {
     expect(items).toHaveLength(3);
     expect(items[0]).toHaveFocus();
     expect(items[0]).toHaveAttribute("aria-current", "true");
-    expect(within(menu).getByText("History · 3")).toBeInTheDocument();
-    expect(within(menu).getByText("this browser")).toBeInTheDocument();
-    expect(within(menu).queryByRole("searchbox")).toBeNull();
-    await userEvent.click(within(menu).getByRole("button", { name: "Clear history" }));
+    // The heading and the footer stand beside the menu role, never inside it.
+    const popover = menu.parentElement as HTMLElement;
+    expect(within(menu).queryByText("History · 3")).toBeNull();
+    expect(within(popover).getByText("History · 3")).toBeInTheDocument();
+    expect(within(popover).getByText("this browser")).toBeInTheDocument();
+    expect(within(popover).queryByRole("searchbox")).toBeNull();
+    await userEvent.click(within(popover).getByRole("button", { name: "Clear history" }));
     expect(screen.queryByRole("menu")).toBeNull();
   });
 
@@ -135,8 +138,10 @@ describe("HistoryNav", () => {
     });
     const menu = screen.getByRole("menu", { name: "History" });
     expect(within(menu).getAllByRole("menuitem")).toHaveLength(14);
-    expect(within(menu).getByText("11 older")).toBeInTheDocument();
-    await userEvent.type(within(menu).getByRole("searchbox", { name: "Filter places" }), "2");
+    const popover = menu.parentElement as HTMLElement;
+    expect(within(popover).getByText("11 older")).toBeInTheDocument();
+    expect(within(menu).queryByRole("searchbox")).toBeNull();
+    await userEvent.type(within(popover).getByRole("searchbox", { name: "Filter places" }), "2");
     const labels = within(menu)
       .getAllByRole("menuitem")
       .map((i) => i.textContent);

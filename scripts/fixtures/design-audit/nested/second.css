@@ -1,0 +1,4 @@
+.second {
+  --t-brand: #aabbcc;
+  color: var(--t-brand);
+}

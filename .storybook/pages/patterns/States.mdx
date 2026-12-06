@@ -1,0 +1,42 @@
+import { Canvas, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "../../../src/facet/patterns/States.stories";
+import { PatternGuide } from "../../blocks/PatternGuide";
+
+<Meta of={Stories} />
+
+# Empty and error states
+
+A list or a page has nothing to show, and the reader must know whether it is still coming, was never there, failed or cannot be reached.
+
+<Canvas of={Stories.Ready} />
+
+<PatternGuide
+  solution={[
+    "`LoadingState` shows placeholders in the final geometry, so the page does not jump when the content arrives.",
+    "`EmptyState` says what is missing and offers the next step.",
+    "`ErrorState` says what failed and what the reader can do about it, with a retry where one helps.",
+    "`OfflineState` says there is no connection and since when.",
+    "Pick exactly one at a time. `Collection` picks among them from its `state`.",
+    "Offline keeps the last known rows on screen and says since when; it is a calm status, not an error.",
+  ]}
+  whenNot={[
+    "For a single value that is not measured; the figure shows `not measured` (see `Metric`).",
+    "For a missing right; use `ErrorState` with `variant=forbidden`, which has no retry.",
+    "For a short wait on one control; use the `loading` prop of `Button` or `Spinner`.",
+  ]}
+  dos={[
+    "Say what is missing, not that something is wrong.",
+    "Name the cause and its place in an error, in code style: `HTTP 503`.",
+    "Offer the one step that fixes it.",
+  ]}
+  donts={[
+    "Do not show an empty panel for a failure.",
+    "Do not show an empty state while content is still loading.",
+    "Do not blame the reader.",
+  ]}
+  keyboard={[
+    "The retry, reconnect and action buttons are the only stops; Tab reaches them in order.",
+    "A failure is announced at once; a loading state announces what it loads.",
+  ]}
+  components={["LoadingState", "EmptyState", "ErrorState", "OfflineState"]}
+/>

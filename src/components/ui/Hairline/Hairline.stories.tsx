@@ -3,7 +3,8 @@ import HairlineWithLogic from ".";
 import Text from "../Text";
 
 const meta: Meta<typeof HairlineWithLogic> = {
-  title: "Primitives/Hairline",
+  title: "Deprecated/Hairline",
+  tags: ["deprecated"],
   component: HairlineWithLogic,
   parameters: {
     docs: {

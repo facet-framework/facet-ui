@@ -1,0 +1,56 @@
+{
+  "scale": {
+    "seq-1": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.427384, 0.165646, 265.422971],
+        "hex": "#2244a8",
+        "alpha": 0.08
+      },
+      "$description": "Level 1 of the sequential signal scale."
+    },
+    "seq-2": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.427384, 0.165646, 265.422971],
+        "hex": "#2244a8",
+        "alpha": 0.2
+      },
+      "$description": "Level 2 of the sequential signal scale."
+    },
+    "seq-3": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.427384, 0.165646, 265.422971],
+        "hex": "#2244a8",
+        "alpha": 0.38
+      },
+      "$description": "Level 3 of the sequential signal scale."
+    },
+    "seq-4": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.427384, 0.165646, 265.422971],
+        "hex": "#2244a8",
+        "alpha": 0.58
+      },
+      "$description": "Level 4 of the sequential signal scale."
+    }
+  },
+  "text": {
+    "label-caps-tracking": {
+      "$type": "number",
+      "$value": 0.14,
+      "$description": "Letter spacing for uppercase label text."
+    },
+    "micro-caps-tracking": {
+      "$type": "number",
+      "$value": 0.2,
+      "$description": "Letter spacing for uppercase micro text."
+    }
+  }
+}

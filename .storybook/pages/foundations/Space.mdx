@@ -1,0 +1,74 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Badge, Stack } from "../../../src/facet";
+import { DoDont } from "../../blocks/DoDont";
+import { SpaceScale } from "../../blocks/foundations";
+import { IndexList } from "../../blocks/IndexList";
+
+<Meta title="Foundations/Space" />
+
+# Space
+
+Eight steps cover all spacing, from 2 to 48 px. A step says how far apart two things are, as
+padding, gap or margin. Each step is drawn below as the gap between two blocks.
+
+<SpaceScale />
+
+## When to use which
+
+- `2xs` is the track inside a segment and the distance between two marks.
+- `xs` and `sm` space inline details, an icon and its label, and the padding of compact controls.
+- `md` is the padding of controls and list rows and the gap between controls.
+- `lg` and `xl` pad cards and panels and separate groups and cards.
+- `2xl` and `3xl` separate the regions and sections of a page.
+- A value between two steps snaps to the nearer one; on a tie the multiple of 8 wins. A larger
+  distance is a layout width, not a space step.
+- `Stack`, `Row` and `Grid` take a step by its index: `gap={3}` is `md`.
+
+## Do and don’t
+
+<DoDont
+  rule="Space from the scale"
+  why="Eight steps keep every distance in proportion; a value between them is a step nobody chose."
+  do={{
+    caption: "A gap of the md step.",
+    render: () => (
+      <Stack gap={3}>
+        <Badge>first</Badge>
+        <Badge>second</Badge>
+      </Stack>
+    ),
+  }}
+  dont={{
+    caption: "A gap of 10 px, off the scale.",
+    render: () => (
+      <Stack style={{ gap: "10px" }}>
+        <Badge>first</Badge>
+        <Badge>second</Badge>
+      </Stack>
+    ),
+  }}
+/>
+
+## Rules
+
+- Space a row or a column with the parent's `gap`, so no child carries a margin.
+- Do not add or subtract two steps in `calc()`: the result lies off the scale.
+- Do not space with empty elements.
+
+## Related
+
+<IndexList
+  label="Related"
+  items={[
+    {
+      title: "Stack",
+      sub: "Children in a column with one gap.",
+      path: "?path=/docs/components-layout-stack--docs",
+    },
+    {
+      title: "Layout and breakpoints",
+      sub: "Widths beyond the space scale.",
+      path: "?path=/docs/foundations-layout-and-breakpoints--docs",
+    },
+  ]}
+/>

@@ -5,7 +5,8 @@ import Button from "../Button";
 import Text from "../Text";
 
 const meta: Meta<typeof BlindWithLogic> = {
-  title: "FACET UI/Blind",
+  title: "Deprecated/Blind",
+  tags: ["deprecated"],
   component: BlindWithLogic,
   parameters: {
     docs: {
@@ -29,7 +30,7 @@ export const Opened: Story = {
         <Text variant="meta" mono tone="dim">
           tasks/create/quick-add
         </Text>
-        <Text as="p" variant="title" style={{ marginTop: 8 }}>
+        <Text as="p" variant="title" style={{ marginBlockStart: 8 }}>
           Quick add
         </Text>
       </div>

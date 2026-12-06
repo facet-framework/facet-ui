@@ -1,8 +1,4 @@
-import StatValue from "./StatValue";
-import { withStatValueLogic } from "./StatValue.hoc";
+import { StatValueControl } from "./StatValue";
 
-export default withStatValueLogic(StatValue);
-
+export default StatValueControl;
 export * from "./StatValue";
-export * from "./StatValue.hoc";
-export { StatValue };

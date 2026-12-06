@@ -2,7 +2,8 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import CounterWithLogic from ".";
 
 const meta: Meta<typeof CounterWithLogic> = {
-  title: "Atoms/Counter",
+  title: "Deprecated/Counter",
+  tags: ["deprecated"],
   component: CounterWithLogic,
   parameters: {
     docs: {
@@ -22,7 +23,7 @@ export const Percentage: Story = {};
 
 /** Large key figure on the stage. */
 export const Metric: Story = {
-  args: { value: 16, unit: "", style: { fontSize: "var(--text-hero)", fontWeight: 300 } },
+  args: { value: 16, unit: "", style: { fontSize: "var(--t-text-display-size)", fontWeight: 300 } },
 };
 
 /** Without the count-in — for values that change constantly while filtering. */

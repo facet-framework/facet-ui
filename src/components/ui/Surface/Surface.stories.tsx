@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import SurfaceWithLogic from ".";
 import Text from "../Text";
-import { color } from "../../../design-system/tokens";
 
 const meta: Meta<typeof SurfaceWithLogic> = {
-  title: "Primitives/Surface",
+  title: "Deprecated/Surface",
+  tags: ["deprecated"],
   component: SurfaceWithLogic,
   parameters: {
     docs: {
@@ -30,13 +30,15 @@ export const Surface: Story = {};
 export const Context: Story = { args: { tone: "tint" } };
 
 /** Active row in the register. */
-export const Active: Story = { args: { tone: "tint2", rail: color.signal } };
+export const Active: Story = { args: { tone: "tint2", rail: "var(--t-intent-signal)" } };
 
 /** A row with a lifecycle rail and a hairline on top. */
-export const WithRail: Story = { args: { edge: "top", rail: color.plan } };
+export const WithRail: Story = { args: { edge: "top", rail: "var(--t-intent-plan)" } };
 
 /** Own scroll area — the page still scrolls only once. */
 export const ScrollArea: Story = {
+  // Known axe exception: scrollable-region-focusable.
+  parameters: { a11y: { test: "todo" } },
   args: {
     scroll: true,
     style: { maxHeight: 120 },

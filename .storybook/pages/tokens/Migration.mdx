@@ -1,0 +1,38 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Grid, Metric } from "../../../src/facet";
+import { CodeBlock } from "../../blocks/CodeBlock";
+import { MigrationTable, migrationCount, migrationValueChanges } from "../../blocks/TokenTables";
+import { retiredThemes } from "../../blocks/tokens";
+
+<Meta title="Tokens/Migration" />
+
+# Migration
+
+Every name that left the public contract, with the role that replaces it and how the value
+changes on the way. The list is `migration.json` of the token build; the codemod and the lint read
+the same file.
+
+<Grid min={160} gap={3} className="facet-table-block">
+  <Metric label="Retired names" value={migrationCount} />
+  <Metric label="With a value change" value={migrationValueChanges} />
+  <Metric
+    label="Retired palettes"
+    value={retiredThemes.length}
+    detail={retiredThemes.map(([from, to]) => `${from} → ${to}`).join(", ")}
+  />
+</Grid>
+
+## Move an application
+
+List what changes before anything is written, then rewrite the names.
+
+<CodeBlock
+  code={`npx @facet-tools/design-tokens migrate src --dry-run\nnpx @facet-tools/design-tokens migrate src`}
+/>
+
+A name with candidates takes its target by the CSS property it stands in: `color` takes the `-text`
+tone, `background` the fill. A name without a successor is reported with the reason.
+
+## Every retired name
+
+<MigrationTable />

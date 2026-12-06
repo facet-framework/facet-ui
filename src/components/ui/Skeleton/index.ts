@@ -1,8 +1,4 @@
-import Skeleton from "./Skeleton";
-import { withSkeletonLogic } from "./Skeleton.hoc";
+import { SkeletonControl } from "./Skeleton";
 
-export default withSkeletonLogic(Skeleton);
-
+export default SkeletonControl;
 export * from "./Skeleton";
-export * from "./Skeleton.hoc";
-export { Skeleton };

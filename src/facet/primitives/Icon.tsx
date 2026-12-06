@@ -1,3 +1,5 @@
+import { forwardRef, type Ref } from "react";
+import { type DomProps } from "../../component-dom";
 /**
  * The FACET icon set — 24×24 strokes drawn for this library.
  *
@@ -180,7 +182,7 @@ export type IconName = keyof typeof P;
 
 export const iconNames = Object.keys(P) as IconName[];
 
-export type IconProps = {
+export type IconProps = DomProps & {
   name: IconName;
   size?: number;
   /** When set, the icon is announced; otherwise it is decoration. */
@@ -188,11 +190,20 @@ export type IconProps = {
   className?: string;
 };
 
-export function Icon({ name, size = 16, label, className }: IconProps) {
+export const Icon = forwardRef(IconRender);
+
+function IconRender(
+  { name, size = 16, label, className, ...rest }: IconProps,
+  forwardedRef: Ref<SVGSVGElement>,
+) {
   const paths = P[name] ?? [];
   return (
     <svg
+      ref={forwardedRef}
       className={className ? `t-icon ${className}` : "t-icon"}
+      data-inline-icon={
+        name === "back" || name === "forward" || name === "chevronRight" || undefined
+      }
       width={size}
       height={size}
       viewBox="0 0 24 24"
@@ -206,6 +217,7 @@ export function Icon({ name, size = 16, label, className }: IconProps) {
       aria-hidden={label ? undefined : true}
       focusable="false"
       style={{ flex: "none" }}
+      {...rest}
     >
       {paths.map((d) => (
         <path key={d} d={d} />

@@ -1,0 +1,50 @@
+schema_version: "0.1"
+id: design-system/conformance/report-app-adoption
+lifecycle: active
+intent:
+  summary: Measure role-token coverage and list design-system deviations for an application.
+  decision_records: [docs/adr/0001-facet-design-system.md]
+contract:
+  scenarios:
+    - id: measure-adoption
+      statement: |
+        Given an application with role tokens, raw values, primitive tokens, and deprecated UI APIs
+        When a developer scans its source directory
+        Then the report gives coverage and deviation counts per file and across the application
+    - id: exempt-local-tokens
+      statement: |
+        Given an application that declares a custom property with the same name as a deprecated token
+        When the developer scans the application
+        Then uses of the app-owned name do not produce deprecated-token findings
+    - id: gate-deviations
+      statement: |
+        Given the developer supplies a deviation limit
+        When the application has more findings than the limit
+        Then the command writes the requested reports and exits with code 1
+verification:
+  unit_tests:
+    - id: scripts/conformance.test.mjs::counts role use and deviations per file and for the app
+      proves: [measure-adoption, exempt-local-tokens]
+  integration_tests:
+    - id: scripts/conformance.test.mjs::writes both report formats and gates only when the deviation limit is exceeded
+      proves: [gate-deviations]
+knowledge:
+  prerequisite_knowledge:
+    question: What does the developer need to run a report?
+    answer: Install the dependencies in the UI workspace and identify the source directory of the application.
+  not_for:
+    question: What source is outside the scan?
+    answer: The scanner covers CSS and JavaScript or TypeScript sources. It skips third-party, generated, and test files and cannot infer values computed at runtime.
+  discoverability:
+    question: How does the developer open a report?
+    answer: Run pnpm conformance with the source path to print Markdown. Pass --json or --md with output paths to save the reports.
+  common_pitfalls:
+    question: What can skew a comparison between reports?
+    answer: Use the same source scope and design-system revision for both reports, and check the parse diagnostics.
+  success_signal:
+    question: What does a successful run produce?
+    answer: The command prints or writes coverage and deviation counts. JSON also lists findings with source locations.
+lineage:
+  owner:
+    team: facet-ui
+  created_at: "2026-11-29"

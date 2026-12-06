@@ -2266,6 +2266,7 @@ const catalogues = new Map([
   ["src/facet/i18n/de.ts", "de"],
   ["src/facet/i18n/catalog/core.ts", "deCore"],
   ["src/facet/i18n/catalog/elements.ts", "deElements"],
+  ["src/facet/i18n/terms.ts", "deTerms"],
 ]);
 
 export function outsideValues(file, source) {
@@ -2274,13 +2275,22 @@ export function outsideValues(file, source) {
   const parsed = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true);
   const spans = [];
   function visit(node) {
+    // `as const` and `satisfies` wrap the literal; look through them to the object itself.
+    let initializer = ts.isVariableDeclaration(node) ? node.initializer : undefined;
+    while (
+      initializer &&
+      (ts.isAsExpression(initializer) ||
+        ts.isSatisfiesExpression(initializer) ||
+        ts.isParenthesizedExpression(initializer))
+    )
+      initializer = initializer.expression;
     if (
       ts.isVariableDeclaration(node) &&
       node.name.getText(parsed) === variable &&
-      node.initializer &&
-      ts.isObjectLiteralExpression(node.initializer)
+      initializer &&
+      ts.isObjectLiteralExpression(initializer)
     ) {
-      for (const property of node.initializer.properties) {
+      for (const property of initializer.properties) {
         if (ts.isPropertyAssignment(property) && ts.isStringLiteral(property.initializer)) {
           spans.push([property.initializer.getStart(parsed), property.initializer.end]);
         }
@@ -2354,7 +2364,7 @@ export function licenseIdentifier(hit, source) {
     return false;
   const line = source.split("\n")[hit.line - 1];
   return hit.file === "THIRD_PARTY.md"
-    ? /^\| [^|]+ \| [^|]+ \| (?:M[I]T(?:-0)?|\(M[I]T OR [^)]+\)) \| (?:Development|Bundled runtime) \|$/.test(
+    ? /^\| [^|]+ \| [^|]+ \| (?:M[I]T(?:-0)?|\(M[I]T OR [^)]+\)) \| (?:Development|Bundled in @facet-tools\/ui|Runtime dependency of @facet-tools\/[a-z-]+(?:, @facet-tools\/[a-z-]+)*)(?:; Runtime dependency of @facet-tools\/[a-z-]+(?:, @facet-tools\/[a-z-]+)*)? \|$/.test(
         line,
       )
     : /^Bundled third-party software: .+ \(M[I]T\)(?:, .+ \(M[I]T\))*\.$/.test(line);

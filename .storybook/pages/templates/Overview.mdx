@@ -1,0 +1,45 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ComponentIndex, IndexList } from "../../blocks/IndexList";
+
+<Meta title="Templates/Overview" />
+
+# Templates
+
+Whole pages built from the shell and the layout components. A template follows the width of the
+slot it stands in, so the same page works in a window, a pane and on a phone.
+
+<ComponentIndex group="Templates" />
+
+## Screens
+
+Each template in the app frame at a content width of 400, 768 and 1216 px.
+
+<IndexList
+  label="Screens"
+  items={[
+    {
+      title: "App frame",
+      sub: "Bars, area navigation and a padded page.",
+      path: "?path=/story/templates-screens--app-frame-desktop",
+      icon: "dock",
+    },
+    {
+      title: "Master and detail",
+      sub: "A list beside the open record.",
+      path: "?path=/story/templates-screens--master-detail-desktop",
+      icon: "list",
+    },
+    {
+      title: "Overview",
+      sub: "Heading, key figures, main content and an aside.",
+      path: "?path=/story/templates-screens--overview-desktop",
+      icon: "board",
+    },
+    {
+      title: "Settings",
+      sub: "Sections beside the open section.",
+      path: "?path=/story/templates-screens--settings-desktop",
+      icon: "settings",
+    },
+  ]}
+/>

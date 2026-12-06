@@ -1,0 +1,52 @@
+schema_version: "0.1"
+id: interaction/actions/button
+lifecycle: active
+intent:
+  summary: Activate an application action from a labelled button.
+contract:
+  scenarios:
+    - id: activate
+      statement: |
+        Given an enabled button with a click handler
+        When the user activates it
+        Then the handler receives the action once
+    - id: disable
+      statement: |
+        Given a disabled button
+        When the user attempts to activate it
+        Then its click handler stays idle
+    - id: loading
+      statement: |
+        Given a button whose action is running
+        When the user presses it again
+        Then its click handler stays idle and the button keeps its label beside the spinner
+verification:
+  unit_tests:
+    - id: src/facet/primitives/primitives.spec.tsx::renders a button, a link button and an icon button with its name
+      proves: [activate]
+    - id: src/facet/primitives/primitives.spec.tsx::neither submits nor resets its form and fires no handler while disabled with a reason
+      proves: [disable]
+    - id: src/facet/primitives/standard.spec.tsx::swallows presses while busy, also as a submit button
+      proves: [loading]
+    - id: src/facet/primitives/standard.spec.tsx::shows the spinner before the label while loading and keeps the label
+      proves: [loading]
+knowledge:
+  prerequisite_knowledge:
+    question: How does the application supply the action?
+    answer: Provide the label as children and pass an onClick handler.
+  not_for:
+    question: How does form submission differ?
+    answer: The default type is button. Select submit when the button submits a form.
+  discoverability:
+    question: Where can a consumer find the control?
+    answer: The package entry @facet-tools/ui exports Button.
+  common_pitfalls:
+    question: What happens to a disabled action?
+    answer: A disabled button suppresses its click handler.
+  success_signal:
+    question: How can a consumer observe activation?
+    answer: The enabled button calls its handler once per click.
+lineage:
+  owner:
+    team: facet-ui
+  created_at: "2026-11-29"

@@ -1,8 +1,4 @@
-import EmptyState from "./EmptyState";
-import { withEmptyStateLogic } from "./EmptyState.hoc";
+import { EmptyStateControl } from "./EmptyState";
 
-export default withEmptyStateLogic(EmptyState);
-
+export default EmptyStateControl;
 export * from "./EmptyState";
-export * from "./EmptyState.hoc";
-export { EmptyState };

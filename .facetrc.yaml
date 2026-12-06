@@ -1,0 +1,3 @@
+schema_version: "0.1"
+records: docs/facets
+sources: [src, packages/design-tokens, packages/stylelint-config, packages/eslint-plugin, scripts]

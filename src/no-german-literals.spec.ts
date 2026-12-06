@@ -71,7 +71,7 @@ describe("German source guard", () => {
       import assert from 'node:assert/strict';
       import { scan } from './scripts/check-language.mjs';
       const sample = String.fromCodePoint(90, 117, 115, 97, 103, 101);
-      for (const [file, name] of [['src/facet/i18n/de.ts', 'de'], ['src/facet/i18n/catalog/core.ts', 'deCore'], ['src/facet/i18n/catalog/elements.ts', 'deElements']]) {
+      for (const [file, name] of [['src/facet/i18n/de.ts', 'de'], ['src/facet/i18n/catalog/core.ts', 'deCore'], ['src/facet/i18n/catalog/elements.ts', 'deElements'], ['src/facet/i18n/terms.ts', 'deTerms']]) {
         assert.deepEqual(scan(file, 'export const ' + name + ' = { key: "' + sample + '" };'), []);
         assert.equal(scan(file, 'export const ' + name + ' = { "' + sample + '": "ok" };').length, 1);
         assert.equal(scan(file, '// ' + sample).length, 1);

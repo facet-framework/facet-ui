@@ -1,0 +1,568 @@
+{
+  "$themes": {
+    "$description": "Removed palettes and the palette that replaces each. A stored or written value of data-t-theme takes the replacement; contrast more and the density modes are removed without a replacement.",
+    "graphite": "facet",
+    "paper": "facet"
+  },
+  "--dim": "--t-fg-muted",
+  "--due": "--t-intent-bad",
+  "--due-soft": "--t-intent-bad-wash",
+  "--faint": "--t-fg-faint",
+  "--font-mono": "--t-font-mono",
+  "--font-sans": "--t-font-sans",
+  "--heat-1": {
+    "report": "Removed: a sequential step is a mix of the signal colour, color-mix(in oklch, var(--t-intent-signal) <share>, transparent)."
+  },
+  "--heat-2": {
+    "report": "Removed: a sequential step is a mix of the signal colour, color-mix(in oklch, var(--t-intent-signal) <share>, transparent)."
+  },
+  "--heat-3": {
+    "report": "Removed: a sequential step is a mix of the signal colour, color-mix(in oklch, var(--t-intent-signal) <share>, transparent)."
+  },
+  "--heat-4": {
+    "report": "Removed: a sequential step is a mix of the signal colour, color-mix(in oklch, var(--t-intent-signal) <share>, transparent)."
+  },
+  "--ink": "--t-fg-default",
+  "--line": "--t-border-default",
+  "--line-2": "--t-border-strong",
+  "--motion-ease": "--t-motion-ease-out",
+  "--motion-fade": {
+    "alias": "--t-motion-duration-hit",
+    "valueChange": "Classic: 0.26s → 0.2s, the duration of every hit"
+  },
+  "--motion-hit": "--t-motion-duration-hit",
+  "--motion-open": "--t-motion-duration-enter",
+  "--motion-reveal": "--t-motion-duration-move",
+  "--ok": "--t-intent-ok",
+  "--ok-soft": "--t-intent-ok-wash",
+  "--paper": "--t-bg-ground",
+  "--plan": "--t-intent-plan",
+  "--scrim": "--t-overlay-scrim",
+  "--sig-mid": {
+    "alias": "--t-intent-signal",
+    "valueChange": "Classic: the signal colour at 52 % → the full signal colour"
+  },
+  "--sig-soft": "--t-intent-signal-wash",
+  "--signal": "--t-intent-signal",
+  "--soft": "--t-fg-secondary",
+  "--space-1": "--t-space-xs",
+  "--space-2": "--t-space-sm",
+  "--space-3": "--t-space-md",
+  "--space-4": "--t-space-lg",
+  "--space-5": "--t-space-xl",
+  "--space-6": "--t-space-2xl",
+  "--space-7": "--t-space-3xl",
+  "--surface": "--t-bg-surface",
+  "--t-bad": {
+    "alias": "--t-intent-bad",
+    "candidates": {
+      "color": "--t-intent-bad-text",
+      "fill": "--t-intent-bad",
+      "stroke": "--t-intent-bad",
+      "background": "--t-intent-bad",
+      "background-color": "--t-intent-bad",
+      "border-color": "--t-intent-bad"
+    },
+    "valueChange": "color only: fill tone → text tone, one step lighter in dark and one darker in light"
+  },
+  "--t-bad-wash": "--t-intent-bad-wash",
+  "--t-bars-h": {
+    "alias": "--t-layout-chrome-height",
+    "valueChange": "calc(64px + 52px + 2px) → 64px until the shell measures its bars"
+  },
+  "--t-bg-ground-alt": {
+    "alias": "--t-bg-sunken",
+    "valueChange": "dark: oklch(0.1914 0.015 266.79) → oklch(0.1818 0.0133 264.17); light: oklch(0.9488 0.0099 267.36) → oklch(0.9393 0.0116 264.51)"
+  },
+  "--t-border-selected": "--t-intent-signal",
+  "--t-breakpoint-large": {
+    "report": "Removed: the 1280 px breakpoint has one consumer. Use a container query or mediaQueries.atLeastWide."
+  },
+  "--t-breakpoint-medium": {
+    "report": "Custom properties cannot be read in @media; use breakpoints.medium or mediaQueries from @facet-tools/design-tokens."
+  },
+  "--t-breakpoint-wide": {
+    "report": "Custom properties cannot be read in @media; use breakpoints.wide or mediaQueries from @facet-tools/design-tokens."
+  },
+  "--t-depth-blur": {
+    "report": "Internal: receding layers behind a sheet are a behaviour of the overlay component."
+  },
+  "--t-depth-dim": {
+    "report": "Internal: receding layers behind a sheet are a behaviour of the overlay component."
+  },
+  "--t-dots": {
+    "report": "App dot-grid geometry is defined in FACET UI CSS.",
+    "uiStyle": "--facet-app-dots"
+  },
+  "--t-dur-enter": "--t-motion-duration-enter",
+  "--t-dur-flight": {
+    "alias": "--t-motion-duration-move",
+    "valueChange": "520ms → 360ms"
+  },
+  "--t-dur-hit": "--t-motion-duration-hit",
+  "--t-dur-sheet": "--t-motion-duration-move",
+  "--t-ease-out": "--t-motion-ease-out",
+  "--t-ease-spring": "--t-motion-ease-spring",
+  "--t-faint": "--t-fg-faint",
+  "--t-fg-link": "--t-intent-signal-text",
+  "--t-float": "--t-bg-float",
+  "--t-focus-offset-fine": "--t-focus-ring-offset",
+  "--t-focus-offset-inset": {
+    "report": "Internal: components draw an inset focus ring themselves; use --t-focus-ring-offset outside a component."
+  },
+  "--t-focus-offset-wide": "--t-focus-ring-offset",
+  "--t-font": "--t-font-sans",
+  "--t-fs-11": {
+    "alias": "--t-text-meta-size",
+    "valueChange": "11px → 12px"
+  },
+  "--t-fs-12": "--t-text-meta-size",
+  "--t-fs-13": {
+    "alias": "--t-text-base-size",
+    "valueChange": "13px → 14px"
+  },
+  "--t-fs-14": "--t-text-base-size",
+  "--t-fs-15": {
+    "alias": "--t-text-body-size",
+    "valueChange": "15px → 16px"
+  },
+  "--t-fs-16": "--t-text-body-size",
+  "--t-fs-20": "--t-text-heading-size",
+  "--t-fs-28": "--t-text-title-size",
+  "--t-fs-40": "--t-text-display-size",
+  "--t-fs-64": "--t-text-figure-size",
+  "--t-fs-96": {
+    "alias": "--t-text-figure-size",
+    "valueChange": "96px → 64px"
+  },
+  "--t-glow": {
+    "report": "App glow geometry is defined in FACET UI CSS.",
+    "uiStyle": "--facet-app-glow"
+  },
+  "--t-ground": "--t-bg-ground",
+  "--t-ground-2": {
+    "alias": "--t-bg-sunken",
+    "valueChange": "dark: oklch(0.1914 0.015 266.79) → oklch(0.1818 0.0133 264.17); light: oklch(0.9488 0.0099 267.36) → oklch(0.9393 0.0116 264.51)"
+  },
+  "--t-head-h": "--t-layout-chrome-height",
+  "--t-identity-1": {
+    "alias": "--t-series-1",
+    "valueChange": "dark: oklch(0.7425 0.137 251.53) → oklch(0.6498 0.1901 254.96); light: oklch(0.504 0.1854 257.86) → oklch(0.4544 0.1713 258.41)"
+  },
+  "--t-identity-1-wash": {
+    "report": "Removed: no component draws an identity wash. Mix a data colour into a surface with color-mix()."
+  },
+  "--t-identity-2": {
+    "alias": "--t-series-2",
+    "valueChange": "dark: oklch(0.7997 0.1268 61.68) → oklch(0.7999 0.1132 158.15); light: oklch(0.5511 0.1359 55.36) → oklch(0.6083 0.1511 154.75)"
+  },
+  "--t-identity-2-wash": {
+    "report": "Removed: no component draws an identity wash. Mix a data colour into a surface with color-mix()."
+  },
+  "--t-identity-3": {
+    "alias": "--t-series-3",
+    "valueChange": "dark: oklch(0.6966 0.1806 296.02) → oklch(0.7972 0.1164 296.56); light: oklch(0.4509 0.1754 295.01) → oklch(0.5998 0.1894 294.95)"
+  },
+  "--t-identity-3-wash": {
+    "report": "Removed: no component draws an identity wash. Mix a data colour into a surface with color-mix()."
+  },
+  "--t-identity-4": {
+    "alias": "--t-series-4",
+    "valueChange": "dark: oklch(0.7999 0.1132 158.15) → oklch(0.6005 0.1901 355); light: oklch(0.5086 0.128 154.11) → oklch(0.4 0.152 354.81)"
+  },
+  "--t-identity-4-wash": {
+    "report": "Removed: no component draws an identity wash. Mix a data colour into a surface with color-mix()."
+  },
+  "--t-identity-5": {
+    "report": "Identities use the four data colours --t-series-1 to --t-series-4; choose one by the identity's index modulo 4."
+  },
+  "--t-identity-5-wash": {
+    "report": "Removed: no component draws an identity wash. Mix a data colour into a surface with color-mix()."
+  },
+  "--t-identity-6": {
+    "report": "Identities use the four data colours --t-series-1 to --t-series-4; choose one by the identity's index modulo 4."
+  },
+  "--t-identity-6-wash": {
+    "report": "Removed: no component draws an identity wash. Mix a data colour into a surface with color-mix()."
+  },
+  "--t-identity-7": {
+    "report": "Identities use the four data colours --t-series-1 to --t-series-4; choose one by the identity's index modulo 4."
+  },
+  "--t-identity-7-wash": {
+    "report": "Removed: no component draws an identity wash. Mix a data colour into a surface with color-mix()."
+  },
+  "--t-identity-8": {
+    "report": "Identities use the four data colours --t-series-1 to --t-series-4; choose one by the identity's index modulo 4."
+  },
+  "--t-identity-8-wash": {
+    "report": "Removed: no component draws an identity wash. Mix a data colour into a surface with color-mix()."
+  },
+  "--t-identity-on": {
+    "alias": "--t-fg-on-fill",
+    "valueChange": "light: oklch(0.9698 0.0057 264.53) → oklch(1 0 266)"
+  },
+  "--t-ink": "--t-fg-default",
+  "--t-ink-2": "--t-fg-secondary",
+  "--t-intent-bad-on": "--t-fg-on-fill",
+  "--t-intent-neutral": {
+    "alias": "--t-fg-muted",
+    "candidates": {
+      "background": "--t-bg-sunken",
+      "background-color": "--t-bg-sunken"
+    },
+    "valueChange": "dark: oklch(0.6987 0.0279 266.52) → oklch(0.721 0.0263 265.53)"
+  },
+  "--t-intent-neutral-on": "--t-fg-on-fill",
+  "--t-intent-neutral-text": {
+    "alias": "--t-fg-secondary",
+    "valueChange": "dark: oklch(0.86 0.0191 265.97) → oklch(0.8195 0.0224 265.74)"
+  },
+  "--t-intent-neutral-wash": {
+    "alias": "--t-bg-sunken",
+    "valueChange": "dark: oklch(0.6987 0.0279 266.52 / 0.16) → oklch(0.1818 0.0133 264.17); light: oklch(0.4995 0.0304 266.35 / 0.12) → oklch(0.9393 0.0116 264.51)"
+  },
+  "--t-intent-ok-on": "--t-fg-on-fill",
+  "--t-intent-plan-on": "--t-fg-on-fill",
+  "--t-intent-signal-on": "--t-fg-on-fill",
+  "--t-intent-warn-on": "--t-fg-on-fill",
+  "--t-interactive-lift": {
+    "report": "Removed: an interactive card does not lift on hover, and nothing replaces it."
+  },
+  "--t-layout-container-large": {
+    "report": "Removed with the 1280 px breakpoint: use containerQueries.atLeastWide."
+  },
+  "--t-layout-container-medium": {
+    "report": "Container widths are constants: use containers or containerQueries from @facet-tools/design-tokens."
+  },
+  "--t-layout-container-small": {
+    "report": "Container widths are constants: use containers or containerQueries from @facet-tools/design-tokens."
+  },
+  "--t-layout-container-wide": {
+    "report": "Container widths are constants: use containers or containerQueries from @facet-tools/design-tokens."
+  },
+  "--t-layout-width-form": {
+    "alias": "--t-layout-width-text",
+    "valueChange": "640px → 768px"
+  },
+  "--t-layout-width-full": "--t-layout-width-max",
+  "--t-layout-width-table": {
+    "alias": "--t-layout-width-max",
+    "valueChange": "1280px → 1600px"
+  },
+  "--t-line": "--t-border-default",
+  "--t-line-strong": "--t-border-strong",
+  "--t-linechart-axis-baseline-offset": {
+    "report": "Removed: the line chart does not read it, and nothing replaces it."
+  },
+  "--t-mono": "--t-font-mono",
+  "--t-motion-duration-exit": "--t-motion-duration-hit",
+  "--t-motion-duration-flight": {
+    "alias": "--t-motion-duration-move",
+    "valueChange": "520ms → 360ms"
+  },
+  "--t-motion-duration-sheet": "--t-motion-duration-move",
+  "--t-muted": "--t-fg-muted",
+  "--t-nav-h": {
+    "report": "Internal: shell geometry. Use --t-layout-chrome-height for the height of the fixed bars."
+  },
+  "--t-ok": {
+    "alias": "--t-intent-ok",
+    "candidates": {
+      "color": "--t-intent-ok-text",
+      "fill": "--t-intent-ok",
+      "stroke": "--t-intent-ok",
+      "background": "--t-intent-ok",
+      "background-color": "--t-intent-ok",
+      "border-color": "--t-intent-ok"
+    },
+    "valueChange": "color only: fill tone → text tone, one step lighter in dark and one darker in light"
+  },
+  "--t-ok-wash": "--t-intent-ok-wash",
+  "--t-plan": {
+    "alias": "--t-intent-plan",
+    "candidates": {
+      "color": "--t-intent-plan-text",
+      "fill": "--t-intent-plan",
+      "stroke": "--t-intent-plan",
+      "background": "--t-intent-plan",
+      "background-color": "--t-intent-plan",
+      "border-color": "--t-intent-plan"
+    },
+    "valueChange": "color only: fill tone → text tone, one step lighter in dark and one darker in light"
+  },
+  "--t-plan-wash": "--t-intent-plan-wash",
+  "--t-r-ctl": "--t-radius-control",
+  "--t-r-panel": "--t-radius-panel",
+  "--t-r-pill": {
+    "alias": "--t-radius-pill",
+    "valueChange": "999px → 9999px"
+  },
+  "--t-r-sheet": "--t-radius-sheet",
+  "--t-radius-chip": {
+    "alias": "--t-radius-control",
+    "valueChange": "4px → 6px"
+  },
+  "--t-radius-hairline": {
+    "alias": "--t-radius-pill",
+    "valueChange": "2px → 9999px"
+  },
+  "--t-raised": "--t-bg-raised",
+  "--t-s-1": "--t-space-xs",
+  "--t-s-2": "--t-space-sm",
+  "--t-s-3": "--t-space-md",
+  "--t-s-4": "--t-space-lg",
+  "--t-s-5": "--t-space-xl",
+  "--t-s-6": "--t-space-2xl",
+  "--t-s-7": "--t-space-3xl",
+  "--t-s-8": {
+    "alias": "--t-space-3xl",
+    "valueChange": "64px → 48px"
+  },
+  "--t-scrim": "--t-overlay-scrim",
+  "--t-series-5": {
+    "report": "The data colours are --t-series-1 to --t-series-4; a fifth series repeats the first."
+  },
+  "--t-series-6": {
+    "report": "The data colours are --t-series-1 to --t-series-4; a sixth series repeats the second."
+  },
+  "--t-series-7": {
+    "report": "The data colours are --t-series-1 to --t-series-4; a seventh series repeats the third."
+  },
+  "--t-series-8": {
+    "report": "The data colours are --t-series-1 to --t-series-4; an eighth series repeats the fourth."
+  },
+  "--t-shadow-1": "--t-shadow-raised",
+  "--t-shadow-2": "--t-shadow-float",
+  "--t-shadow-3": "--t-shadow-overlay",
+  "--t-signal": {
+    "alias": "--t-intent-signal",
+    "candidates": {
+      "color": "--t-intent-signal-text",
+      "fill": "--t-intent-signal",
+      "stroke": "--t-intent-signal",
+      "background": "--t-intent-signal",
+      "background-color": "--t-intent-signal",
+      "border-color": "--t-intent-signal"
+    },
+    "valueChange": "color only: fill tone → text tone, one step lighter in dark and one darker in light"
+  },
+  "--t-signal-ink": "--t-fg-on-fill",
+  "--t-signal-wash": "--t-intent-signal-wash",
+  "--t-size-page-max-width": "--t-layout-width-max",
+  "--t-space-gap-2xs": "--t-space-2xs",
+  "--t-space-gap-compact": {
+    "alias": "--t-space-sm",
+    "valueChange": "10px → 8px"
+  },
+  "--t-space-gap-control": {
+    "alias": "--t-space-lg",
+    "valueChange": "14px → 16px"
+  },
+  "--t-space-gap-hairline": "--t-size-hairline",
+  "--t-space-gap-lg": "--t-space-lg",
+  "--t-space-gap-md": "--t-space-md",
+  "--t-space-gap-micro": {
+    "alias": "--t-space-2xs",
+    "valueChange": "3px → 2px"
+  },
+  "--t-space-gap-roomy": {
+    "alias": "--t-space-lg",
+    "valueChange": "18px → 16px"
+  },
+  "--t-space-gap-sm": "--t-space-sm",
+  "--t-space-gap-tight": {
+    "alias": "--t-space-sm",
+    "valueChange": "6px → 8px"
+  },
+  "--t-space-gap-xl": "--t-space-xl",
+  "--t-space-gap-xs": "--t-space-xs",
+  "--t-space-inset-2xs": "--t-space-2xs",
+  "--t-space-inset-axis": "--t-space-3xl",
+  "--t-space-inset-badge": {
+    "alias": "--t-space-xs",
+    "valueChange": "5px → 4px"
+  },
+  "--t-space-inset-compact": {
+    "alias": "--t-space-sm",
+    "valueChange": "10px → 8px"
+  },
+  "--t-space-inset-control": {
+    "alias": "--t-space-lg",
+    "valueChange": "14px → 16px"
+  },
+  "--t-space-inset-empty-state": {
+    "alias": "--t-space-3xl",
+    "valueChange": "56px → 48px"
+  },
+  "--t-space-inset-hairline": {
+    "alias": "--t-space-2xs",
+    "valueChange": "3px → 2px"
+  },
+  "--t-space-inset-lg": "--t-space-lg",
+  "--t-space-inset-md": "--t-space-md",
+  "--t-space-inset-menu-item": {
+    "alias": "--t-space-sm",
+    "valueChange": "9px → 8px"
+  },
+  "--t-space-inset-page-end": {
+    "report": "Internal: the end padding of a page is part of the page component; use the Page component."
+  },
+  "--t-space-inset-page-mobile-end": {
+    "report": "Internal: the end padding of a page is part of the page component; use the Page component."
+  },
+  "--t-space-inset-panel": {
+    "alias": "--t-space-lg",
+    "valueChange": "20px → 16px"
+  },
+  "--t-space-inset-roomy": {
+    "alias": "--t-space-lg",
+    "valueChange": "18px → 16px"
+  },
+  "--t-space-inset-sm": "--t-space-sm",
+  "--t-space-inset-tab": {
+    "alias": "--t-space-md",
+    "valueChange": "11px → 12px"
+  },
+  "--t-space-inset-tight": {
+    "alias": "--t-space-sm",
+    "valueChange": "6px → 8px"
+  },
+  "--t-space-inset-xl": "--t-space-xl",
+  "--t-space-inset-xs": "--t-space-xs",
+  "--t-space-section-lg": {
+    "alias": "--t-space-3xl",
+    "valueChange": "64px → 48px"
+  },
+  "--t-space-section-md": "--t-space-3xl",
+  "--t-space-section-sm": "--t-space-2xl",
+  "--t-sunken": "--t-bg-sunken",
+  "--t-surface": "--t-bg-surface",
+  "--t-tab-h": {
+    "report": "Internal: shell geometry. Use --t-layout-chrome-height for the height of the fixed bars."
+  },
+  "--t-text-base-tracking": {
+    "report": "Removed: base text has no tracking of its own."
+  },
+  "--t-text-base-weight": "--t-font-weight-regular",
+  "--t-text-body-tracking": {
+    "report": "Removed: body text has no tracking of its own."
+  },
+  "--t-text-body-weight": "--t-font-weight-regular",
+  "--t-text-caption-line": "--t-text-meta-line",
+  "--t-text-caption-size": {
+    "alias": "--t-text-meta-size",
+    "valueChange": "11px → 12px"
+  },
+  "--t-text-caption-tracking": {
+    "report": "Removed: text of this size has no tracking of its own."
+  },
+  "--t-text-caption-weight": "--t-font-weight-regular",
+  "--t-text-compact-line": "--t-text-base-line",
+  "--t-text-compact-size": {
+    "alias": "--t-text-base-size",
+    "valueChange": "13px → 14px"
+  },
+  "--t-text-compact-tracking": {
+    "report": "Removed: text of this size has no tracking of its own."
+  },
+  "--t-text-compact-weight": "--t-font-weight-regular",
+  "--t-text-display-weight": "--t-font-weight-light",
+  "--t-text-figure-weight": "--t-font-weight-light",
+  "--t-text-heading-weight": "--t-font-weight-regular",
+  "--t-text-hero-line": {
+    "alias": "--t-text-figure-line",
+    "valueChange": "1.5 → 1"
+  },
+  "--t-text-hero-size": "--t-text-figure-size",
+  "--t-text-hero-tracking": {
+    "report": "Internal: the tracking of figure text is part of the .t-text-figure class."
+  },
+  "--t-text-hero-weight": {
+    "alias": "--t-font-weight-light",
+    "valueChange": "400 → 300"
+  },
+  "--t-text-label-line": "--t-text-meta-line",
+  "--t-text-label-size": "--t-text-meta-size",
+  "--t-text-label-tracking": {
+    "report": "Removed: text of this size has no tracking of its own."
+  },
+  "--t-text-label-weight": "--t-font-weight-medium",
+  "--t-text-lead-line": "--t-text-body-line",
+  "--t-text-lead-size": {
+    "alias": "--t-text-body-size",
+    "valueChange": "17px → 16px"
+  },
+  "--t-text-lead-tracking": {
+    "report": "Removed: text of this size has no tracking of its own."
+  },
+  "--t-text-lead-weight": "--t-font-weight-regular",
+  "--t-text-meta-tracking": {
+    "report": "Removed: meta text has no tracking of its own."
+  },
+  "--t-text-meta-weight": "--t-font-weight-regular",
+  "--t-text-micro-line": "--t-text-meta-line",
+  "--t-text-micro-size": {
+    "alias": "--t-text-meta-size",
+    "valueChange": "10px → 12px"
+  },
+  "--t-text-micro-tracking": {
+    "report": "Removed: text of this size has no tracking of its own."
+  },
+  "--t-text-micro-weight": "--t-font-weight-regular",
+  "--t-text-subheading-line": {
+    "alias": "--t-text-body-line",
+    "valueChange": "1.35 → 1.6"
+  },
+  "--t-text-subheading-size": "--t-text-body-size",
+  "--t-text-subheading-tracking": {
+    "report": "Removed: text of this size has no tracking of its own."
+  },
+  "--t-text-subheading-weight": "--t-font-weight-medium",
+  "--t-text-title-tracking": {
+    "report": "Removed: title text has no tracking of its own."
+  },
+  "--t-text-title-weight": "--t-font-weight-regular",
+  "--t-warn": {
+    "alias": "--t-intent-warn",
+    "candidates": {
+      "color": "--t-intent-warn-text",
+      "fill": "--t-intent-warn",
+      "stroke": "--t-intent-warn",
+      "background": "--t-intent-warn",
+      "background-color": "--t-intent-warn",
+      "border-color": "--t-intent-warn"
+    },
+    "valueChange": "color only: fill tone → text tone, one step lighter in dark and one darker in light"
+  },
+  "--t-warn-wash": "--t-intent-warn-wash",
+  "--text-base": "--t-text-base-size",
+  "--text-body": {
+    "alias": "--t-text-base-size",
+    "valueChange": "13px → 14px"
+  },
+  "--text-caption": {
+    "alias": "--t-text-meta-size",
+    "valueChange": "11px → 12px"
+  },
+  "--text-display": "--t-text-title-size",
+  "--text-hero": "--t-text-display-size",
+  "--text-label": "--t-text-meta-size",
+  "--text-lead": {
+    "alias": "--t-text-body-size",
+    "valueChange": "17px → 16px"
+  },
+  "--text-meta": "--t-text-meta-size",
+  "--text-micro": {
+    "alias": "--t-text-meta-size",
+    "valueChange": "10px → 12px"
+  },
+  "--text-title": "--t-text-heading-size",
+  "--tint": "--t-bg-sunken",
+  "--tint-2": "--t-bg-selected",
+  "--tracking-caps": {
+    "report": "Internal: --t-text-label-caps-tracking belongs to @facet-tools/ui and may change in any release."
+  },
+  "--tracking-wide": {
+    "report": "Internal: --t-text-micro-caps-tracking belongs to @facet-tools/ui and may change in any release."
+  }
+}

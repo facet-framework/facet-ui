@@ -1,0 +1,10 @@
+@property --text-label {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 1px;
+}
+
+.app {
+  --t-fs-13: var(--t-text-base-size);
+  --app-gap: 6px;
+}

@@ -1,8 +1,4 @@
-import FieldRow from "./FieldRow";
-import { withFieldRowLogic } from "./FieldRow.hoc";
+import { FieldRowControl } from "./FieldRow";
 
-export default withFieldRowLogic(FieldRow);
-
+export default FieldRowControl;
 export * from "./FieldRow";
-export * from "./FieldRow.hoc";
-export { FieldRow };

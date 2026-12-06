@@ -3,7 +3,8 @@ import KbdWithLogic from ".";
 import Text from "../Text";
 
 const meta: Meta<typeof KbdWithLogic> = {
-  title: "Atoms/Kbd",
+  title: "Deprecated/Kbd",
+  tags: ["deprecated"],
   component: KbdWithLogic,
   parameters: {
     docs: {

@@ -2,7 +2,8 @@ import { useState } from "react";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Grid, Page, Row, Stack } from "./layout";
-import { Select, TextArea, TextInput } from "./inputs";
+import { TextArea, TextInput } from "./inputs";
+import { Select } from "./select";
 import { BarChart, LineChart, Sparkline, chartColor, linePaths } from "./charts";
 import { Avatar, Spinner, Timeline, avatarHue, initials } from "./activity";
 import { ColorSwatches, Toolbar, ToolbarSeparator } from "./toolbar";
@@ -26,7 +27,7 @@ describe("layout", () => {
     );
     const stack = screen.getByTestId("stack");
     expect(stack).toHaveClass("t-stack");
-    expect(stack.style.gap).toBe("var(--t-s-4)");
+    expect(stack.style.gap).toBe("var(--t-space-lg)");
     expect(stack.style.alignItems).toBe("start");
     const row = screen.getByTestId("row");
     expect(row.tagName).toBe("UL");
@@ -35,7 +36,7 @@ describe("layout", () => {
     expect(row.style.justifyContent).toBe("space-between");
     const grid = screen.getByTestId("grid");
     expect(grid.style.getPropertyValue("--t-grid-min")).toBe("180px");
-    expect(grid.style.gap).toBe("var(--t-s-2)");
+    expect(grid.style.gap).toBe("var(--t-space-sm)");
     expect(screen.getByTestId("grid-rem")).toHaveClass("t-grid--fit");
     expect(grid).not.toHaveClass("t-grid--fit");
     expect(screen.getByTestId("grid-rem").style.getPropertyValue("--t-grid-min")).toBe("12rem");
@@ -83,6 +84,7 @@ describe("inputs", () => {
       <>
         <TextArea aria-label="Notes" code onValueChange={text} />
         <Select
+          native
           aria-label="Owner"
           defaultValue="a"
           invalid
@@ -123,9 +125,10 @@ describe("charts", () => {
   });
 
   it("maps tones to series and status colours", () => {
+    expect(chartColor(undefined, 3)).toBe("var(--t-series-4)");
     expect(chartColor(undefined, 5)).toBe("var(--t-series-2)");
     expect(chartColor(3)).toBe("var(--t-series-3)");
-    expect(chartColor("warn")).toBe("var(--t-warn)");
+    expect(chartColor("warn")).toBe("var(--t-intent-warn)");
   });
 
   it("names a sparkline with its latest measured value and draws its area", () => {
@@ -168,10 +171,10 @@ describe("charts", () => {
     expect(rows[2]).toHaveTextContent("4 of 10");
     const fill = rows[2].querySelector<HTMLElement>(".t-bars__fill")!;
     expect(fill.style.getPropertyValue("--t-value")).toBe("0.5");
-    expect(fill.style.background).toBe("var(--t-warn)");
+    expect(fill.style.background).toBe("var(--t-intent-warn)");
     // One measure is one colour: bars without a tone share the chart's tone.
     expect(rows[0].querySelector<HTMLElement>(".t-bars__fill")!.style.background).toBe(
-      "var(--t-signal)",
+      "var(--t-intent-signal)",
     );
 
     rerender(
@@ -205,11 +208,11 @@ describe("charts", () => {
     const cells = within(table)
       .getAllByRole("row")
       .map((r) => r.textContent);
-    expect(cells).toEqual(["ActivePlanned", "W11 ft4 ft", "W22 ft–", "W33 ft2 ft"]);
+    expect(cells).toEqual(["ActivePlanned", "W11 ft4 ft", "W22 ftnot measured", "W33 ft2 ft"]);
     expect(container.querySelectorAll(".t-linechart__line")).toHaveLength(3);
     expect(container.querySelector(".t-linechart__legend")).toHaveTextContent("ActivePlanned");
 
-    const svg = container.querySelector("svg")!;
+    const svg = container.querySelector(".t-linechart__area svg")!;
     svg.getBoundingClientRect = () => ({ left: 0, top: 0, width: 640, height: 200 }) as DOMRect;
     fireEvent.pointerMove(svg);
     expect(container.querySelector(".t-linechart__tip")).toBeNull();
@@ -243,7 +246,7 @@ describe("activity", () => {
     expect(initials("Q")).toBe("Q");
     expect(initials("  ")).toBe("?");
     expect(avatarHue("Ada")).toBe(avatarHue("Ada"));
-    expect([1, 2, 3, 4]).toContain(avatarHue("anything"));
+    expect([1, 2, 3, 4, 5, 6, 7, 8]).toContain(avatarHue("anything"));
   });
 
   it("names the avatar and shows its state", () => {

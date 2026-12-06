@@ -1,12 +1,12 @@
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { useState } from "react";
+import { Profiler, useState } from "react";
 import { createText } from "../i18n/text";
 import { renderInGerman } from "../i18n/testing";
 import { AreaBar, TabPanel } from "./area";
 import { DataTable } from "./collection";
 import { ConfirmButton, CONFIRM_LOCK_MS, isControl } from "./confirm";
-import { Button, Chip, Segment, Tabs, tabId } from "./controls";
+import { Button, Chip, IconButton, Segment, Tabs, tabId } from "./controls";
 import { ErrorState, ListRow, LoadingState, Metric, OfflineState } from "./display";
 import { Dialog, Sheet } from "./overlay";
 import { OVERLAY_HOST_ATTRIBUTE, focusableIn, initialFocus, overlayHostFor } from "./overlayHost";
@@ -517,6 +517,44 @@ describe("AreaBar placement", () => {
   });
 });
 
+describe("AreaBar renders", () => {
+  function Page({ value, onRender }: { value: "a" | "b"; onRender: () => void }) {
+    return (
+      <Profiler id="bar" onRender={onRender}>
+        <AreaBar
+          title="Area"
+          area="renders"
+          value={value}
+          tabs={[
+            { value: "a", label: "A" },
+            { value: "b", label: "B" },
+          ]}
+        />
+      </Profiler>
+    );
+  }
+
+  it("renders once per parent render for an inline tabs array and stores the tab once", () => {
+    const onRender = jest.fn();
+    const store = jest.spyOn(Storage.prototype, "setItem");
+    try {
+      const { rerender } = render(<Page value="a" onRender={onRender} />);
+      expect(store).toHaveBeenCalledTimes(1);
+      // The first render after mounting switches gliding on once; every later one is plain.
+      rerender(<Page value="a" onRender={onRender} />);
+      onRender.mockClear();
+      for (let i = 0; i < 5; i++) rerender(<Page value="a" onRender={onRender} />);
+      expect(onRender).toHaveBeenCalledTimes(5);
+      expect(store).toHaveBeenCalledTimes(1);
+      rerender(<Page value="b" onRender={onRender} />);
+      expect(store).toHaveBeenCalledTimes(2);
+      expect(store).toHaveBeenLastCalledWith("t-area-renders", "b");
+    } finally {
+      store.mockRestore();
+    }
+  });
+});
+
 describe("Metric", () => {
   it("draws an unmeasured value as a dash read as not measured, never as 0", () => {
     render(<Metric label="Tokens" value={null} of={null} detail="offline" />);
@@ -711,6 +749,27 @@ describe("ConfirmButton", () => {
     expect(isControl(null)).toBe(false);
   });
 
+  it("keeps its label while busy and shows the spinner in place of its icon", async () => {
+    const time = clock();
+    let finish: (carried: boolean) => void = () => undefined;
+    const onConfirm = jest.fn(() => new Promise<boolean>((resolve) => (finish = resolve)));
+    render(<ConfirmButton label="Delete" icon="trash" onConfirm={onConfirm} now={time.now} />);
+    const button = screen.getByRole("button", { name: "Delete" });
+    expect(button.querySelector(".t-btn__spinner")).toBeNull();
+    await userEvent.click(button);
+    time.advance(CONFIRM_LOCK_MS);
+    await userEvent.click(button);
+    expect(button).toHaveAttribute("aria-busy", "true");
+    expect(button).toHaveTextContent("Delete");
+    const spinner = button.firstElementChild as HTMLElement;
+    expect(spinner).toHaveClass("t-btn__spinner");
+    expect(spinner).toHaveAttribute("aria-hidden", "true");
+    expect(button.querySelector("svg")).toBeNull();
+    await act(async () => finish(true));
+    expect(button).not.toHaveAttribute("aria-busy");
+    expect(button.querySelector(".t-btn__spinner")).toBeNull();
+  });
+
   it("arms in German under the German locale", async () => {
     renderInGerman(
       <ConfirmButton label="Delete" size="small" icon="trash" onConfirm={() => true} />,
@@ -763,6 +822,56 @@ describe("Rows, chips and buttons", () => {
     await userEvent.click(button);
     expect(onClick).not.toHaveBeenCalled();
     expect(onSubmit).not.toHaveBeenCalled();
+  });
+
+  it("shows the spinner before the label while loading and keeps the label", () => {
+    const { rerender } = render(<Button>Save</Button>);
+    const button = screen.getByRole("button", { name: "Save" });
+    expect(button.querySelector(".t-btn__spinner")).toBeNull();
+    rerender(<Button loading>Save</Button>);
+    expect(screen.getByRole("button", { name: "Save" })).toBe(button);
+    expect(button).toHaveAttribute("aria-busy", "true");
+    expect(button).toHaveTextContent("Save");
+    const spinner = button.firstElementChild as HTMLElement;
+    expect(spinner).toHaveClass("t-btn__spinner");
+    expect(spinner).toHaveAttribute("aria-hidden", "true");
+    expect(spinner.nextSibling?.textContent).toBe("Save");
+  });
+
+  it("puts the spinner in place of a leading icon and keeps the trailing one", () => {
+    render(
+      <Button icon="upload" iconAfter="down" loading>
+        Publish
+      </Button>,
+    );
+    const button = screen.getByRole("button", { name: "Publish" });
+    expect(button.firstElementChild).toHaveClass("t-btn__spinner");
+    expect(button.querySelectorAll("svg")).toHaveLength(1);
+    expect(button.lastElementChild?.tagName.toLowerCase()).toBe("svg");
+    expect(button.querySelectorAll(".t-btn__spinner")).toHaveLength(1);
+  });
+
+  it("draws the spinner of an icon button in place of its icon", () => {
+    render(<IconButton icon="refresh" label="Refresh" loading />);
+    const button = screen.getByRole("button", { name: "Refresh" });
+    expect(button).toHaveClass("t-btn--icon");
+    expect(button.children).toHaveLength(1);
+    expect(button.firstElementChild).toHaveClass("t-btn__spinner");
+  });
+
+  it("shows no spinner when a reason or a link wins over loading", () => {
+    render(
+      <>
+        <Button loading disabledReason="Nothing to save">
+          Save
+        </Button>
+        <Button loading href="/docs">
+          Docs
+        </Button>
+      </>,
+    );
+    expect(document.querySelector(".t-btn__spinner")).toBeNull();
+    expect(screen.getByRole("button", { name: "Save" })).not.toHaveAttribute("aria-busy");
   });
 
   it("keeps the attributes and handlers of a button drawn as a link", async () => {

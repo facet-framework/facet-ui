@@ -1,0 +1,60 @@
+{
+  "name": "@facet-tools/design-tokens",
+  "version": "0.1.0-rc.4",
+  "description": "Design tokens for the FACET design system.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/facet-framework/facet-ui.git",
+    "directory": "packages/design-tokens"
+  },
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "dist",
+    "tokens",
+    "scripts",
+    "migration.source.json",
+    "contrast.pairs.json",
+    "BUILD.md",
+    "README.md",
+    "LICENSE",
+    "public-tokens.snapshot.json"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/tokens.d.ts",
+      "default": "./dist/tokens.js"
+    },
+    "./tokens.css": "./dist/tokens.css",
+    "./tokens-deprecated.css": "./dist/tokens-deprecated.css",
+    "./tokens.dtcg.json": "./dist/tokens.dtcg.json",
+    "./migration.json": "./dist/migration.json",
+    "./contrast.json": "./dist/contrast.json",
+    "./tokens-classic.css": "./dist/tokens-classic.css",
+    "./public-tokens.json": "./dist/public-tokens.json",
+    "./internal/components.css": "./dist/internal/components.css",
+    "./internal/token-names.json": "./dist/internal/token-names.json"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "prepack": "pnpm build",
+    "test": "node --test test/*.test.mjs",
+    "tokens:deprecated": "node scripts/token-cli.mjs check"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "postcss": "8.5.25",
+    "typescript": "5.9.3"
+  },
+  "bin": {
+    "design-tokens": "./scripts/token-cli.mjs"
+  }
+}

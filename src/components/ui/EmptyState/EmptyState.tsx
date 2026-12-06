@@ -1,38 +1,51 @@
-import type { CSSProperties, ReactNode } from "react";
+import { forwardRef, type CSSProperties, type ReactNode } from "react";
+import type { DomProps } from "../../../component-dom";
+import { EmptyState as CurrentEmptyState } from "../../../facet/primitives/display";
+import { cx, legacyLogic, warnClassic } from "../legacy";
 
-export type EmptyStateProps = {
-  containerStyle: CSSProperties;
-  headlineStyle: CSSProperties;
-  bodyStyle: CSSProperties;
+export type WithEmptyStateProps = DomProps & {
   /** What is missing — as a sentence, not as an empty panel. */
   headline: string;
   /** What it depends on and what it means. */
   body?: string;
   /** Optional way forward. */
   action?: ReactNode;
+  /** `quiet` is the normal case, `open` marks an open task. */
+  tone?: "quiet" | "open";
+  style?: CSSProperties;
   "data-testid"?: string;
 };
 
-/**
- * Empty state: a field is not filled. The best screen in this field is the
- * empty one — it needs a sentence, not axes without data.
- */
-export function EmptyState({
-  containerStyle,
-  headlineStyle,
-  bodyStyle,
-  headline,
-  body,
-  action,
-  ...rest
-}: EmptyStateProps) {
-  return (
-    <div style={containerStyle} role="status" {...rest}>
-      <p style={headlineStyle}>{headline}</p>
-      {body ? <p style={bodyStyle}>{body}</p> : null}
-      {action}
-    </div>
-  );
-}
+/** @deprecated Use `WithEmptyStateProps`. */
+export type EmptyStateProps = WithEmptyStateProps;
 
-export default EmptyState;
+/**
+ * Empty state as a sentence in the flow: the current `EmptyState` in its inline form, without
+ * the art of a whole empty view.
+ *
+ * @deprecated Use `EmptyState` from `@facet-tools/ui`.
+ */
+export const EmptyStateControl = forwardRef<HTMLDivElement, WithEmptyStateProps>(
+  function EmptyStateControl({ headline, tone = "quiet", className, ...rest }, ref) {
+    warnClassic("EmptyStateControl", "EmptyState");
+    return (
+      <CurrentEmptyState
+        ref={ref}
+        title={headline}
+        plain
+        className={cx("t-empty--inline", tone === "open" && "t-empty--open", className)}
+        {...rest}
+      />
+    );
+  },
+);
+
+/** @deprecated Use `EmptyState` from `@facet-tools/ui`. */
+export const EmptyState = EmptyStateControl;
+
+/** @deprecated Use `EmptyState` from `@facet-tools/ui`. */
+export const withEmptyStateLogic = legacyLogic(
+  "withEmptyStateLogic",
+  "EmptyStateControl",
+  EmptyStateControl,
+);

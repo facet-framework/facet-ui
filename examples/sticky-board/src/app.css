@@ -2,11 +2,11 @@ body {
   margin: 0;
 }
 .board {
-  position: relative;
-  height: calc(100vh - var(--t-bars-h));
+  position: fixed;
+  inset: var(--t-layout-chrome-height) 0 0;
   overflow: hidden;
-  background-color: var(--t-ground);
-  background-image: radial-gradient(var(--t-line-strong) 1.2px, transparent 1.4px);
+  background-color: var(--t-bg-ground);
+  background-image: radial-gradient(var(--t-border-strong) 1.2px, transparent 1.4px);
   cursor: grab;
   touch-action: none;
   user-select: none;
@@ -21,6 +21,7 @@ body {
 .board__world {
   position: absolute;
   top: 0;
+  /* stylelint-disable-next-line facet/no-physical-direction -- Canvas origin shares the physical coordinates of notes and connectors. */
   left: 0;
   transform-origin: 0 0;
   pointer-events: none;
@@ -28,9 +29,9 @@ body {
 .board__edges {
   position: absolute;
   overflow: visible;
-  width: 1px;
-  height: 1px;
-  color: var(--t-ink-2);
+  width: var(--t-size-hairline);
+  height: var(--t-size-hairline);
+  color: var(--t-fg-secondary);
 }
 .board__edges path {
   fill: none;
@@ -39,30 +40,28 @@ body {
 }
 .board__note {
   position: absolute;
-  padding: 14px 16px;
-  border-radius: 4px 4px 14px 4px;
-  box-shadow:
-    0 1px 1px rgba(60, 48, 30, 0.12),
-    0 10px 20px -12px rgba(60, 48, 30, 0.45);
-  color: #2b2619;
-  font-size: 15px;
-  line-height: 1.4;
+  padding: var(--t-space-md) var(--t-space-lg);
+  border-radius: var(--t-radius-control) var(--t-radius-control) var(--t-radius-panel)
+    var(--t-radius-control);
+  box-shadow: var(--t-shadow-float);
+  color: var(--t-fg-default);
+  font-size: var(--t-text-body-size);
+  line-height: var(--t-text-body-line);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   cursor: default;
   pointer-events: auto;
 }
 .board__note[data-kind="label"] {
-  padding: 4px 2px;
+  padding: var(--t-space-xs) var(--t-space-2xs);
   box-shadow: none;
-  color: var(--t-ink);
-  font-size: 22px;
-  font-weight: 300;
-  letter-spacing: -0.01em;
+  color: var(--t-fg-default);
+  font-size: var(--t-text-heading-size);
+  font-weight: var(--t-font-weight-light);
 }
 .board__note[data-selected] {
-  outline: 2px solid var(--t-signal);
-  outline-offset: 3px;
+  outline: var(--t-size-rule) solid var(--t-intent-signal);
+  outline-offset: var(--t-space-xs);
 }
 .board__placeholder {
   opacity: 0.45;
@@ -70,7 +69,7 @@ body {
 .board__edit {
   display: block;
   width: 100%;
-  min-height: 100px;
+  min-height: 4.5rem;
   padding: 0;
   border: 0;
   background: transparent;
@@ -81,18 +80,18 @@ body {
 }
 .board__tools {
   position: absolute;
-  top: 16px;
-  left: 16px;
+  inset-block-start: var(--t-space-lg);
+  inset-inline-start: var(--t-space-lg);
 }
 .board__zoom {
   position: absolute;
-  right: 16px;
-  bottom: 16px;
+  inset-inline-end: var(--t-space-lg);
+  inset-block-end: var(--t-space-lg);
 }
 .board__pct {
-  min-width: 48px;
-  color: var(--t-ink-2);
-  font-size: var(--t-fs-12);
+  min-width: var(--t-space-3xl);
+  color: var(--t-fg-secondary);
+  font-size: var(--t-text-meta-size);
   text-align: center;
 }
 .board__context {
@@ -100,9 +99,12 @@ body {
 }
 .board__hint {
   position: absolute;
-  top: 16px;
-  left: 50%;
-  padding: 8px 14px;
-  font-size: var(--t-fs-13);
+  inset-block-start: var(--t-space-lg);
+  inset-inline-start: 50%;
+  padding: var(--t-space-sm) var(--t-space-md);
+  font-size: var(--t-text-base-size);
   transform: translateX(-50%);
+}
+.board__hint:dir(rtl) {
+  transform: translateX(50%);
 }

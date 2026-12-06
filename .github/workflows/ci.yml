@@ -25,10 +25,12 @@ jobs:
           for suite in scripts/release-*.test.sh; do
             sh "$suite"
           done
-      - run: pnpm typecheck
-      - run: pnpm lint
-      - run: pnpm format:check
-      - run: pnpm build
+      - name: Install the browser the keyboard and contrast tests drive
+        run: pnpm exec playwright-core install --with-deps chromium
+      - run: pnpm verify
       - run: pnpm examples:build
-      - run: pnpm test:coverage --runInBand
-      - run: npm pack --dry-run
+      - name: Verify packed npm packages
+        run: |
+          scratch=$(mktemp -d)
+          trap 'rm -rf -- "$scratch"' EXIT
+          sh scripts/release-pack.sh "$(jq -er .version package.json)" "$scratch"

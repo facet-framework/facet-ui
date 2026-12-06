@@ -4,3 +4,9 @@ coverage
 pnpm-lock.yaml
 CLA.md
 THIRD_PARTY.md
+# Copied unchanged from the FACET schema release; reformatting would break byte comparison on update.
+docs/facets/schema
+
+packages/design-tokens/test/fixtures/migration/*.css
+# Reports are emitted directly by the conformance command.
+reports/conformance
