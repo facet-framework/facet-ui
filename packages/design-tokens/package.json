@@ -51,8 +51,8 @@
     "access": "public"
   },
   "dependencies": {
-    "postcss": "8.5.25",
-    "typescript": "5.9.3"
+    "postcss": "8.5.34",
+    "typescript": "7.0.2"
   },
   "bin": {
     "design-tokens": "./scripts/token-cli.mjs"
