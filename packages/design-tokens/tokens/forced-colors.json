@@ -1,0 +1,201 @@
+{
+  "$description": "Roles under @media (forced-colors: active). Values are CSS system colours, which a DTCG colour cannot hold, so this file sits beside the DTCG sources. The contrast check does not measure these roles: the user's colours decide.",
+  "roles": {
+    "bg.ground": {
+      "$value": "Canvas",
+      "$description": "Every surface is the user's canvas; depth comes from borders, not fills."
+    },
+    "bg.ground-translucent": {
+      "$value": "Canvas",
+      "$description": "Every surface is the user's canvas; depth comes from borders, not fills."
+    },
+    "bg.sunken": {
+      "$value": "Canvas",
+      "$description": "Every surface is the user's canvas; depth comes from borders, not fills."
+    },
+    "bg.surface": {
+      "$value": "Canvas",
+      "$description": "Every surface is the user's canvas; depth comes from borders, not fills."
+    },
+    "bg.raised": {
+      "$value": "Canvas",
+      "$description": "Every surface is the user's canvas; depth comes from borders, not fills."
+    },
+    "bg.float": {
+      "$value": "Canvas",
+      "$description": "Every surface is the user's canvas; depth comes from borders, not fills."
+    },
+    "bg.hover": {
+      "$value": "transparent",
+      "$description": "Row and control states add no fill; borders and text carry them."
+    },
+    "bg.pressed": {
+      "$value": "transparent",
+      "$description": "Row and control states add no fill; borders and text carry them."
+    },
+    "bg.skeleton": {
+      "$value": "transparent",
+      "$description": "Row and control states add no fill; borders and text carry them."
+    },
+    "bg.skeleton-highlight": {
+      "$value": "transparent",
+      "$description": "Row and control states add no fill; borders and text carry them."
+    },
+    "bg.selected": {
+      "$value": "transparent",
+      "$description": "A selected item adds no fill; its border and its text carry the state."
+    },
+    "bg.disabled": {
+      "$value": "Canvas",
+      "$description": "A disabled control keeps the canvas and drops to the disabled text colour."
+    },
+    "bg.inverse": {
+      "$value": "Canvas",
+      "$description": "Tooltips and toasts keep the canvas and gain an outline."
+    },
+    "bg.selection": {
+      "$value": "Highlight",
+      "$description": "Text selection uses the user's highlight colour."
+    },
+    "fg.default": {
+      "$value": "CanvasText",
+      "$description": "Running text uses the user's text colour."
+    },
+    "fg.secondary": {
+      "$value": "CanvasText",
+      "$description": "Running text uses the user's text colour."
+    },
+    "fg.muted": {
+      "$value": "CanvasText",
+      "$description": "Running text uses the user's text colour."
+    },
+    "fg.faint": {
+      "$value": "GrayText",
+      "$description": "Decorative and disabled text uses the user's disabled text colour."
+    },
+    "fg.disabled": {
+      "$value": "GrayText",
+      "$description": "Decorative and disabled text uses the user's disabled text colour."
+    },
+    "fg.inverse": {
+      "$value": "CanvasText",
+      "$description": "Text on an inverse surface uses the user's text colour."
+    },
+    "fg.on-fill": {
+      "$value": "Canvas",
+      "$description": "Text on a full intent fill reads as the canvas colour on the system highlight."
+    },
+    "fg.selected": {
+      "$value": "CanvasText",
+      "$description": "A selected control keeps the user's text colour; a ring in the highlight colour carries the state."
+    },
+    "fg.invalid": {
+      "$value": "CanvasText",
+      "$description": "An error message uses the user's text colour; its words and icon carry the state."
+    },
+    "border.default": {
+      "$value": "GrayText",
+      "$description": "Hairlines use the user's disabled text colour."
+    },
+    "border.strong": {
+      "$value": "ButtonBorder",
+      "$description": "Control outlines use the user's button border colour."
+    },
+    "border.disabled": {
+      "$value": "GrayText",
+      "$description": "A disabled outline uses the user's disabled text colour."
+    },
+    "border.invalid": {
+      "$value": "CanvasText",
+      "$description": "An invalid field's outline uses the user's text colour and becomes dashed and wider."
+    },
+    "border.readonly": {
+      "$value": "GrayText",
+      "$description": "A read-only outline uses the user's disabled text colour."
+    },
+    "focus.ring": {
+      "$value": "Highlight",
+      "$description": "The focus ring uses the user's highlight colour."
+    },
+    "overlay.scrim": {
+      "$value": "color-mix(in srgb, Canvas 72%, transparent)",
+      "$description": "The scrim keeps the page legible behind a modal; the canvas is the only colour available."
+    },
+    "intent.signal": {
+      "$value": "Highlight",
+      "$description": "Interactive fill and icon colour use the user's highlight colour."
+    },
+    "intent.ok": {
+      "$value": "ButtonText",
+      "$description": "Intent fills collapse to the user's button text colour; a glyph or label carries the meaning."
+    },
+    "intent.warn": {
+      "$value": "ButtonText",
+      "$description": "Intent fills collapse to the user's button text colour; a glyph or label carries the meaning."
+    },
+    "intent.plan": {
+      "$value": "ButtonText",
+      "$description": "Intent fills collapse to the user's button text colour; a glyph or label carries the meaning."
+    },
+    "intent.bad": {
+      "$value": "ButtonText",
+      "$description": "Intent fills collapse to the user's button text colour; a glyph or label carries the meaning."
+    },
+    "intent.signal-wash": {
+      "$value": "transparent",
+      "$description": "An intent wash adds no fill; the intent's label and border carry it."
+    },
+    "intent.signal-text": {
+      "$value": "LinkText",
+      "$description": "Intent text uses the user's text colour."
+    },
+    "intent.ok-wash": {
+      "$value": "transparent",
+      "$description": "An intent wash adds no fill; the intent's label and border carry it."
+    },
+    "intent.ok-text": {
+      "$value": "CanvasText",
+      "$description": "Intent text uses the user's text colour."
+    },
+    "intent.warn-wash": {
+      "$value": "transparent",
+      "$description": "An intent wash adds no fill; the intent's label and border carry it."
+    },
+    "intent.warn-text": {
+      "$value": "CanvasText",
+      "$description": "Intent text uses the user's text colour."
+    },
+    "intent.plan-wash": {
+      "$value": "transparent",
+      "$description": "An intent wash adds no fill; the intent's label and border carry it."
+    },
+    "intent.plan-text": {
+      "$value": "CanvasText",
+      "$description": "Intent text uses the user's text colour."
+    },
+    "intent.bad-wash": {
+      "$value": "transparent",
+      "$description": "An intent wash adds no fill; the intent's label and border carry it."
+    },
+    "intent.bad-text": {
+      "$value": "CanvasText",
+      "$description": "Intent text uses the user's text colour."
+    },
+    "series.1": {
+      "$value": "CanvasText",
+      "$description": "Data series 1 takes a system colour; charts add dash patterns because system colours can coincide."
+    },
+    "series.2": {
+      "$value": "Highlight",
+      "$description": "Data series 2 takes a system colour; charts add dash patterns because system colours can coincide."
+    },
+    "series.3": {
+      "$value": "LinkText",
+      "$description": "Data series 3 takes a system colour; charts add dash patterns because system colours can coincide."
+    },
+    "series.4": {
+      "$value": "VisitedText",
+      "$description": "Data series 4 takes a system colour; charts add dash patterns because system colours can coincide."
+    }
+  }
+}

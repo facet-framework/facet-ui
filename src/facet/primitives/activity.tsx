@@ -1,4 +1,6 @@
-import type { CSSProperties, ReactNode } from "react";
+import { deprecatedProp } from "../../component-state";
+import { forwardRef, type Ref, type CSSProperties, type ReactNode } from "react";
+import { type DomProps, mergeClassNames } from "../../component-dom";
 import { useText } from "../i18n/TextProvider";
 import { Icon, type IconName } from "./Icon";
 import type { Tone } from "./controls";
@@ -17,14 +19,14 @@ export function initials(name: string): string {
   return (first + last).toUpperCase();
 }
 
-/** The same name always gets the same of the four series colours. */
+/** The same name always gets the same of the four data colours (`--t-series-1` … `-4`). */
 export function avatarHue(name: string): 1 | 2 | 3 | 4 {
   let h = 0;
   for (const ch of name) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
   return ((h % 4) + 1) as 1 | 2 | 3 | 4;
 }
 
-export type AvatarProps = {
+export type AvatarProps = DomProps & {
   /** The person's or agent's name; it is the accessible name and the source of the initials. */
   name: string;
   size?: number;
@@ -33,22 +35,50 @@ export type AvatarProps = {
   /** A state dot at the lower right. */
   status?: Tone;
   /** Draws a ring that pulses while the actor is busy. */
+  loading?: boolean;
+  /** @deprecated Use loading. */
   busy?: boolean;
 };
 
-export function Avatar({ name, size = 32, icon, status, busy }: AvatarProps) {
+// Size in px of each role, used only to pick the role closest to 38 % of the avatar.
+const INITIALS_ROLES = [
+  ["meta", 12],
+  ["base", 14],
+  ["body", 16],
+  ["heading", 20],
+  ["title", 28],
+  ["display", 40],
+] as const;
+
+/** The role whose size is nearest to the initials' share of the avatar. */
+function initialsRole(size: number): string {
+  const target = size * 0.38;
+  return INITIALS_ROLES.reduce((best, entry) =>
+    Math.abs(entry[1] - target) < Math.abs(best[1] - target) ? entry : best,
+  )[0];
+}
+
+export const Avatar = forwardRef(AvatarRender);
+
+function AvatarRender(
+  { name, size = 32, icon, status, busy: legacyBusy, loading, className, ...rest }: AvatarProps,
+  forwardedRef: Ref<HTMLSpanElement>,
+) {
+  const busy = deprecatedProp("Avatar", "busy", "loading", loading, legacyBusy);
   const style = {
     "--t-avatar": `var(--t-series-${avatarHue(name)})`,
     width: size,
     height: size,
-    fontSize: Math.round(size * 0.38),
+    fontSize: `var(--t-text-${initialsRole(size)}-size)`,
   } as CSSProperties;
   return (
     <span
-      className={cx("t-avatar", busy && "t-avatar--busy")}
+      ref={forwardedRef}
+      className={cx("t-avatar", busy && "t-avatar--busy", className)}
       role="img"
       aria-label={name}
       style={style}
+      {...rest}
     >
       {icon ? <Icon name={icon} size={Math.round(size * 0.5)} /> : initials(name)}
       {status ? <span className={cx("t-avatar__status", `t-dot--${status}`)} /> : null}
@@ -69,9 +99,19 @@ export type TimelineItem = {
 };
 
 /** Events in order, each with a marker on one vertical line. */
-export function Timeline({ label, items }: { label: string; items: TimelineItem[] }) {
+export const Timeline = forwardRef(TimelineRender);
+
+function TimelineRender(
+  { label, items, className, ...rest }: DomProps & { label: string; items: TimelineItem[] },
+  forwardedRef: Ref<HTMLOListElement>,
+) {
   return (
-    <ol className="t-timeline" aria-label={label}>
+    <ol
+      ref={forwardedRef}
+      className={mergeClassNames("t-timeline", className)}
+      aria-label={label}
+      {...rest}
+    >
       {items.map((it) => (
         <li
           key={it.key}
@@ -98,14 +138,21 @@ export function Timeline({ label, items }: { label: string; items: TimelineItem[
 }
 
 /** An indeterminate activity indicator. It is still under reduced motion. */
-export function Spinner({ label, size = 16 }: { label?: string; size?: number }) {
+export const Spinner = forwardRef(SpinnerRender);
+
+function SpinnerRender(
+  { label, size = 16, className, ...rest }: DomProps & { label?: string; size?: number },
+  forwardedRef: Ref<HTMLSpanElement>,
+) {
   const { t } = useText();
   return (
     <span
-      className="t-spinner"
+      ref={forwardedRef}
+      className={mergeClassNames("t-spinner", className)}
       role="status"
       aria-label={label ?? t("primitives.spinner.loading")}
       style={{ width: size, height: size }}
+      {...rest}
     />
   );
 }

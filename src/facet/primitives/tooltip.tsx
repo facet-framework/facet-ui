@@ -1,4 +1,15 @@
-import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
+import {
+  forwardRef,
+  type Ref,
+  useCallback,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
+import { type DomProps, mergeClassNames, useMergedRef } from "../../component-dom";
 
 /**
  * One tooltip for every `title` inside the app, and one a keyboard can reach.
@@ -12,8 +23,11 @@ import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
  * It is mounted once (the AppShell does) and listens on the document rather
  * than being wrapped around each control: every `title` in the tree — an
  * IconButton's label included — gets it without its author knowing this
- * exists. The `title` is moved to `data-tip` when a control is first armed;
- * that is what keeps the browser's own tooltip from appearing beside it.
+ * exists. The `title` is held aside while the pointer or the keyboard is on
+ * the control, which keeps the browser's own tooltip from appearing beside it,
+ * and is put back when both have left. The attribute stays React's: a title the
+ * app removes or changes in between is never brought back, and the next tooltip
+ * reads what the control carries then.
  */
 
 /** What the anchor occupies on screen. */
@@ -74,7 +88,11 @@ export function tooltipDelay(byKeyboard: boolean): number {
 
 type Shown = {
   text: string;
-  place: TipPlacement;
+  /**
+   * Null until the rendered tooltip has been measured. The tooltip waits at the
+   * window's corner, hidden, so its size is its own and not what an edge left of it.
+   */
+  place: TipPlacement | null;
   /**
    * False while the tooltip is only on screen to be measured. It has to exist
    * before it can be sized and be sized before it can be placed; during that
@@ -84,25 +102,53 @@ type Shown = {
   ready: boolean;
 };
 
-const OFFSCREEN: TipPlacement = { left: -9999, top: -9999, pos: "top", arrow: 0 };
+const UNPLACED: TipPlacement = { left: 0, top: 0, pos: "top", arrow: 0 };
 
-/**
- * Reads the text and takes the `title` away. "" for a node that has neither,
- * which tells a click on empty space from a control with nothing to say.
- */
-function claim(node: HTMLElement): string {
-  const title = node.getAttribute("title");
-  if (title !== null) {
-    node.dataset.tip = title;
-    node.removeAttribute("title");
-  }
-  return node.dataset.tip ?? "";
+function samePlace(a: TipPlacement | null, b: TipPlacement): boolean {
+  return !!a && a.left === b.left && a.top === b.top && a.pos === b.pos && a.arrow === b.arrow;
 }
 
-function anchorOf(event: Event): HTMLElement | null {
+/** A control whose `title` is held aside, and that title. */
+type Held = { node: HTMLElement; title: string | null };
+
+/**
+ * Reads the text and takes the `title` away until `restore`. "" for a node that
+ * has neither, which tells a click on empty space from a control with nothing to say.
+ */
+function claim(node: HTMLElement, held: Held[]): string {
+  const known = held.find((h) => h.node === node);
+  if (known) return known.title ?? node.dataset.tip ?? "";
+  const title = node.getAttribute("title");
+  if (title !== null) node.removeAttribute("title");
+  held.push({ node, title });
+  return title ?? node.dataset.tip ?? "";
+}
+
+/** Gives a held `title` back, unless the app has set one of its own since. */
+function restore({ node, title }: Held): void {
+  if (title !== null && !node.hasAttribute("title")) node.setAttribute("title", title);
+}
+
+function anchorOf(event: Event, held: Held[]): HTMLElement | null {
   const target = event.target;
   if (!(target instanceof Element)) return null;
-  return target.closest<HTMLElement>("[title],[data-tip]");
+  const near = target.closest<HTMLElement>("[title],[data-tip]");
+  // A held control has no `title` while it is held, so `closest` would pass over it to an
+  // outer one; the innermost held control around the target counts, unless `near` is inside it.
+  let inner: HTMLElement | null = null;
+  for (const { node } of held) {
+    if (node.contains(target) && (!inner || inner.contains(node))) inner = node;
+  }
+  if (inner && !(near && inner.contains(near))) return inner;
+  return near;
+}
+
+function hovered(node: HTMLElement): boolean {
+  try {
+    return node.matches(":hover");
+  } catch {
+    return false;
+  }
 }
 
 function byKeyboard(node: HTMLElement): boolean {
@@ -121,12 +167,85 @@ function byKeyboard(node: HTMLElement): boolean {
  * label) is not pointed at it through `aria-describedby`: a screen reader
  * would read the same words twice. Any other tooltip describes its control.
  */
-export function TooltipLayer() {
-  const id = `t-tip-${useId().replace(/:/g, "")}`;
+export const TooltipLayer = forwardRef(TooltipLayerRender);
+
+function TooltipLayerRender(
+  { className, id: givenId, ...rest }: DomProps,
+  forwardedRef: Ref<HTMLDivElement>,
+) {
+  const generated = `t-tip-${useId().replace(/:/g, "")}`;
+  const id = givenId ?? generated;
   const [shown, setShown] = useState<Shown | null>(null);
   const tipRef = useRef<HTMLDivElement | null>(null);
+  const targetRef = useMergedRef(tipRef, forwardedRef);
   const timer = useRef<number | null>(null);
   const anchor = useRef<HTMLElement | null>(null);
+  const held = useRef<Held[]>([]);
+  const frame = useRef<number | null>(null);
+
+  /**
+   * Measures the rendered tooltip and its control now and places it. Runs after
+   * React has committed the text (a layout effect), never inside the timer: with
+   * the keyboard's delay of 0 the timer can fire before the tooltip exists, and a
+   * size of 0 by 0 put it against the window's edge, one letter per line. It runs
+   * again whenever either box changes size, and when an animation or transition
+   * ends, because a control inside a sheet that slides in moves without resizing.
+   */
+  const place = useCallback(function placeNow() {
+    const tip = tipRef.current;
+    const node = anchor.current;
+    if (!tip || !node || !node.isConnected) return;
+    const box = node.getBoundingClientRect();
+    // Layout sizes, not the bounding box: the entrance animation scales the tooltip.
+    const size = { width: tip.offsetWidth, height: tip.offsetHeight };
+    const next = placeTooltip(
+      { left: box.left, top: box.top, width: box.width, height: box.height },
+      size,
+      { width: window.innerWidth, height: window.innerHeight },
+    );
+    setShown((current) =>
+      current && current.ready && !samePlace(current.place, next)
+        ? { ...current, place: next }
+        : current,
+    );
+    // Not laid out yet (no size): try again on the next frame.
+    if ((!size.width || !size.height) && typeof requestAnimationFrame === "function") {
+      if (frame.current !== null) cancelAnimationFrame(frame.current);
+      frame.current = requestAnimationFrame(() => {
+        frame.current = null;
+        const again = tipRef.current;
+        if (again && again.offsetWidth && again.offsetHeight) placeNow();
+      });
+    }
+  }, []);
+
+  const ready = shown?.ready ?? false;
+  const text = shown?.text;
+  useLayoutEffect(() => {
+    if (ready) place();
+  }, [ready, text, place]);
+
+  useEffect(() => {
+    if (!ready) return;
+    const tip = tipRef.current;
+    const node = anchor.current;
+    const replace = () => place();
+    const settled = (event: Event) => {
+      if (event.target !== tipRef.current) place();
+    };
+    const observer = typeof ResizeObserver === "function" ? new ResizeObserver(replace) : undefined;
+    if (tip) observer?.observe(tip);
+    if (node) observer?.observe(node);
+    document.addEventListener("transitionend", settled, true);
+    document.addEventListener("animationend", settled, true);
+    return () => {
+      observer?.disconnect();
+      document.removeEventListener("transitionend", settled, true);
+      document.removeEventListener("animationend", settled, true);
+      if (frame.current !== null) cancelAnimationFrame(frame.current);
+      frame.current = null;
+    };
+  }, [ready, text, place]);
 
   useEffect(() => {
     const clear = () => {
@@ -140,51 +259,53 @@ export function TooltipLayer() {
       anchor.current = null;
       setShown(null);
     };
+    // A title goes back once neither the pointer nor the focus is on its control.
+    const releaseUnless = (stays: (node: HTMLElement) => boolean) => {
+      held.current = held.current.filter((h) => {
+        if (stays(h.node)) return true;
+        restore(h);
+        return false;
+      });
+    };
 
     const arm = (node: HTMLElement, keyboard: boolean) => {
-      const text = claim(node);
+      releaseUnless((h) => h.contains(node) || h.contains(document.activeElement) || hovered(h));
+      const text = claim(node, held.current);
       if (!text) return;
       clear();
       anchor.current = node;
       timer.current = window.setTimeout(() => {
         timer.current = null;
-        const tip = tipRef.current;
-        const box = node.getBoundingClientRect();
-        // Measured from the rendered tooltip, which is why the text is put in
-        // before the position: a guessed size lands beside the control.
-        const size = tip
-          ? { width: tip.offsetWidth, height: tip.offsetHeight }
-          : { width: 0, height: 0 };
         const name = node.getAttribute("aria-label");
         if (name !== text && !node.hasAttribute("aria-describedby"))
           node.setAttribute("aria-describedby", id);
-        setShown({
-          text,
-          ready: true,
-          place: placeTooltip(
-            { left: box.left, top: box.top, width: box.width, height: box.height },
-            size,
-            { width: window.innerWidth, height: window.innerHeight },
-          ),
-        });
+        // Placed by the layout effect once this state is on screen and has a size.
+        setShown({ text, ready: true, place: null });
       }, tooltipDelay(keyboard));
       // Drawn once, unready, so it can be measured; placed when the delay is over.
-      setShown({ text, ready: false, place: OFFSCREEN });
+      setShown({ text, ready: false, place: null });
     };
 
     const onOver = (event: MouseEvent) => {
-      const node = anchorOf(event);
+      const node = anchorOf(event, held.current);
       if (!node || node === anchor.current) return;
       hide();
       arm(node, false);
     };
     const onOut = (event: MouseEvent) => {
-      const node = anchorOf(event);
-      if (node && node === anchor.current && !node.contains(event.relatedTarget as Node | null))
-        hide();
+      const to = event.relatedTarget as Node | null;
+      const node = anchorOf(event, held.current);
+      if (node && node === anchor.current && !node.contains(to)) hide();
+      releaseUnless((h) => h.contains(to) || h.contains(document.activeElement));
+    };
+    const onBlur = (event: FocusEvent) => {
+      hide();
+      const to = event.relatedTarget as Node | null;
+      // The pointer may still rest on the control; its title goes back when the pointer leaves.
+      releaseUnless((h) => h.contains(to) || hovered(h));
     };
     const onFocus = (event: FocusEvent) => {
-      const node = anchorOf(event);
+      const node = anchorOf(event, held.current);
       if (!node) return;
       hide();
       // Only for the keyboard: a click focuses too, and a tooltip on every
@@ -198,7 +319,7 @@ export function TooltipLayer() {
     document.addEventListener("mouseover", onOver);
     document.addEventListener("mouseout", onOut);
     document.addEventListener("focusin", onFocus);
-    document.addEventListener("focusout", hide);
+    document.addEventListener("focusout", onBlur);
     document.addEventListener("mousedown", hide);
     document.addEventListener("keydown", onKey);
     // Capture, because the box that scrolls is usually not the document.
@@ -206,10 +327,11 @@ export function TooltipLayer() {
     window.addEventListener("resize", hide);
     return () => {
       clear();
+      releaseUnless(() => false);
       document.removeEventListener("mouseover", onOver);
       document.removeEventListener("mouseout", onOut);
       document.removeEventListener("focusin", onFocus);
-      document.removeEventListener("focusout", hide);
+      document.removeEventListener("focusout", onBlur);
       document.removeEventListener("mousedown", hide);
       document.removeEventListener("keydown", onKey);
       document.removeEventListener("scroll", hide, true);
@@ -218,23 +340,27 @@ export function TooltipLayer() {
   }, [id]);
 
   if (!shown) return null;
+  const at = shown.place ?? UNPLACED;
+  const visible = shown.ready && shown.place !== null;
   return (
     <div
       id={id}
-      ref={tipRef}
-      className="t-tooltip t-tooltip--layer"
+      ref={targetRef}
+      className={mergeClassNames("t-tooltip t-tooltip--layer", className)}
       role="tooltip"
-      aria-hidden={!shown.ready || undefined}
-      data-ready={shown.ready ? "yes" : "no"}
-      data-pos={shown.place.pos}
+      aria-hidden={!visible || undefined}
+      data-ready={visible ? "yes" : "no"}
+      data-pos={at.pos}
       style={
         {
-          left: shown.place.left,
-          top: shown.place.top,
-          visibility: shown.ready ? undefined : "hidden",
-          "--t-tip-arrow": `${shown.place.arrow}px`,
+          // Viewport coordinates returned by placeTooltip share the DOMRect axes.
+          left: at.left,
+          top: at.top,
+          visibility: visible ? undefined : "hidden",
+          "--t-tip-arrow": `${at.arrow}px`,
         } as CSSProperties
       }
+      {...rest}
     >
       {shown.text}
     </div>

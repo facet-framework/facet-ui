@@ -3,7 +3,8 @@ import EmptyStateWithLogic from ".";
 import Button from "../Button";
 
 const meta: Meta<typeof EmptyStateWithLogic> = {
-  title: "FACET UI/EmptyState",
+  title: "Deprecated/EmptyState",
+  tags: ["deprecated"],
   component: EmptyStateWithLogic,
   parameters: {
     docs: {

@@ -27,15 +27,23 @@ describe("package entry contract", () => {
       "ToolbarSeparator",
       "ColorSwatches",
     ])
-      expect(typeof (root as Record<string, unknown>)[name]).toBe("function");
+      expect(root).toHaveProperty(name);
     for (const name of ["Seal", "withSealLogic", "frame", "items", "plugins", "contents"])
       expect(root).not.toHaveProperty(name);
   });
   it("declares exactly the supported entries", () => {
     expect(Object.keys(pkg.exports).sort()).toEqual(
-      [".", "./package.json", "./primitives", "./tokens", "./styles.css", "./tokens.css"].sort(),
+      [
+        ".",
+        "./deprecations.json",
+        "./package.json",
+        "./primitives",
+        "./tokens",
+        "./styles.css",
+        "./tokens.css",
+      ].sort(),
     );
-    expect(pkg.version).toBe("0.1.0-rc.3");
+    expect(pkg.version).toBe("0.1.0-rc.4");
     expect(pkg.exports["./styles.css"]).toBe("./dist/styles.css");
   });
 });

@@ -1,0 +1,351 @@
+/*
+ * Forced colours (Windows high contrast and the like).
+ *
+ * The user agent replaces author colours with the user's system colours and removes every
+ * `box-shadow`. The token layer already maps the roles to system colours, so this file does
+ * what a role cannot:
+ *
+ * - control and surface boundaries move from inset shadows to `border` and `outline`;
+ * - selected, pressed and current states get a mark that is not a colour or a shadow;
+ * - chart marks keep their series colours (`forced-color-adjust: none`) and add a dash
+ *   pattern, because two system colours can coincide.
+ *
+ * Only system colours are written here; the user's choice decides what they look like.
+ */
+@media (forced-colors: active) {
+  /* Passive boundaries: an outline draws inside the edge and moves no content. */
+  .t-surface,
+  .t-raised,
+  .t-float,
+  .t-sheet,
+  .t-toast,
+  .t-empty,
+  .t-table-wrap,
+  .t-loading__row,
+  .t-pyramid__layer,
+  .t-share--empty,
+  .t-chart-legend__swatch--unmeasured,
+  .t-timeline__mark,
+  .t-meter,
+  .t-badge,
+  .t-bars__track {
+    outline: var(--t-size-hairline) solid GrayText;
+    outline-offset: calc(-1 * var(--t-size-hairline));
+  }
+  .t-float,
+  .t-sheet,
+  .t-toast {
+    outline-color: CanvasText;
+  }
+  .t-scrim {
+    forced-color-adjust: none;
+  }
+
+  /* A mark that was not measured keeps its hatch in system colours, so it stays apart from an
+     empty mark and a mark of zero. */
+  .t-chart-hatch {
+    forced-color-adjust: none;
+    background: repeating-linear-gradient(135deg, transparent 0 3px, GrayText 3px 4px);
+    box-shadow: inset 0 0 0 var(--t-size-hairline) GrayText;
+  }
+  .t-chart-hatch-line {
+    stroke: GrayText;
+  }
+  .t-pyramid__layer--unmeasured {
+    outline-style: dashed;
+  }
+
+  /* A figure's line is shorter than its glyphs, and the text backplate covers the glyphs, not the
+     line. Positioned, the eyebrow above paints after the figure's backplate and stays readable. */
+  .t-finding > .t-eyebrow {
+    position: relative;
+  }
+
+  /* Controls: a real border, so the boundary survives the focus ring. */
+  .t-btn,
+  .t-chip,
+  .t-input,
+  .t-textarea,
+  .t-select,
+  .t-search,
+  .t-switch__track {
+    border: var(--t-size-hairline) solid ButtonBorder;
+  }
+  .t-btn--quiet {
+    border-color: transparent;
+  }
+  .t-btn:hover,
+  button.t-chip:hover {
+    border-color: Highlight;
+  }
+  /* The primary action keeps the button face and text and gains a heavier highlight border;
+     text on a highlight fill is left to the user's theme, which may make the fill translucent. */
+  .t-btn--primary {
+    background: ButtonFace;
+    color: ButtonText;
+    border: var(--t-size-rule) solid Highlight;
+    font-weight: 600;
+  }
+  .t-input[aria-invalid="true"],
+  .t-textarea[aria-invalid="true"],
+  .t-select[aria-invalid="true"] {
+    border-style: dashed;
+    border-width: var(--t-size-rule);
+  }
+  .t-btn[disabled],
+  .t-btn[aria-disabled="true"],
+  .t-chip:is(:disabled, [aria-disabled="true"]),
+  .t-input:disabled,
+  .t-textarea:disabled,
+  .t-select:disabled,
+  .t-switch[aria-disabled="true"] .t-switch__track {
+    border-color: GrayText;
+    color: GrayText;
+  }
+  /* The busy spinner: forced colours would paint its track and arc in one colour, a closed
+     ring that does not visibly turn. The arc keeps the label's colour on a grey track. */
+  :root .t-btn[aria-busy="true"] .t-btn__spinner {
+    forced-color-adjust: none;
+    border-color: GrayText;
+    border-block-start-color: ButtonText;
+  }
+  /* A read-only field keeps a quiet outline: it can be read and copied, not changed. */
+  .t-input[readonly],
+  .t-textarea[readonly] {
+    border-color: GrayText;
+  }
+
+  /* Selected and pressed: an inner ring next to the border, not a fill, so text keeps
+     its colour. The raised options of a segment, a chip, a page number and a tile lose their
+     surface and shadow here, so this ring in Highlight is their only mark. */
+  .t-btn--pressed,
+  .t-btn[aria-pressed="true"],
+  .t-chip[aria-pressed="true"],
+  .t-chip[aria-checked="true"],
+  .t-segment__opt[aria-checked="true"],
+  .t-segment__opt[aria-pressed="true"],
+  .t-segment__opt[aria-selected="true"],
+  .t-pager__num[aria-current="page"],
+  .t-more__tile[aria-current="page"],
+  .t-dist__seg[aria-pressed="true"],
+  .t-pyramid__layer[aria-pressed="true"],
+  .t-pyramid__layer[data-selected],
+  .t-treemap__cell[aria-pressed="true"],
+  .t-treemap__cell[data-selected] {
+    border-color: Highlight;
+    outline: var(--t-size-rule) solid Highlight;
+    outline-offset: calc(-1 * var(--t-size-rule) - var(--t-size-hairline));
+  }
+  .t-menu-item[aria-checked="true"],
+  .t-menu-item[aria-current="true"],
+  .t-list-row[aria-current="true"],
+  .t-list-row[aria-current="page"],
+  .t-table tbody tr[aria-selected="true"],
+  .t-history .t-menu-item[aria-current="true"],
+  .t-selected {
+    outline: var(--t-size-rule) solid Highlight;
+    outline-offset: calc(-1 * var(--t-size-rule));
+  }
+  .t-nav__item[aria-current="page"]::after,
+  .t-tabbar__item[aria-current="page"]::after,
+  .t-tabbar__item[aria-expanded="true"]::after,
+  .t-tab[aria-selected="true"]::after {
+    background: Highlight;
+  }
+  .t-tab[aria-selected="true"] {
+    text-decoration: underline var(--t-size-rule);
+    text-underline-offset: 6px;
+  }
+
+  /* Select: the active option is drawn as the platform draws it, the chosen one keeps its
+     check and gains the selection ring of rows. */
+  /* Without its own colours the text would sit on the Canvas backplate inside the highlight. */
+  .t-select__option[data-active="true"] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+  .t-select__option[data-active="true"] :is(.t-select__option-desc, .t-select__check) {
+    color: HighlightText;
+  }
+  .t-select__option[aria-selected="true"] {
+    outline: var(--t-size-rule) solid Highlight;
+    outline-offset: calc(-1 * var(--t-size-rule));
+  }
+  .t-select__option[aria-disabled="true"] {
+    color: GrayText;
+  }
+  .t-select__option[data-keyboard="true"] {
+    outline: var(--t-focus-ring-width-strong) solid CanvasText;
+    outline-offset: calc(-1 * var(--t-focus-ring-width-strong));
+  }
+
+  /* Checkbox: a real border on the box; ticked, the box fills with the highlight and the mark
+     takes its text colour. */
+  .t-checkbox__face {
+    border: var(--t-size-hairline) solid ButtonText;
+  }
+  .t-checkbox__input:is(:checked, :indeterminate) + .t-checkbox__face {
+    background: Highlight;
+    border-color: Highlight;
+  }
+  .t-checkbox__mark {
+    forced-color-adjust: none;
+    color: HighlightText;
+  }
+  .t-checkbox__input:disabled + .t-checkbox__face {
+    border-color: GrayText;
+  }
+  .t-checkbox__input:disabled:is(:checked, :indeterminate) + .t-checkbox__face {
+    background: GrayText;
+  }
+  :root .t-checkbox__input:disabled + .t-checkbox__face .t-checkbox__mark {
+    color: Canvas;
+  }
+  .t-checkbox--disabled .t-checkbox__label {
+    color: GrayText;
+  }
+  .t-checkbox__input[aria-invalid="true"] + .t-checkbox__face {
+    border-style: dashed;
+    border-width: var(--t-size-rule);
+  }
+  .t-checkbox__input:focus-visible + .t-checkbox__face {
+    outline: var(--t-focus-ring-width-strong) solid Highlight;
+    outline-offset: var(--t-focus-ring-offset);
+  }
+
+  /* Switch: the thumb's position and the filled track say on and off. */
+  .t-switch__thumb {
+    inset-block-start: var(--t-size-rule);
+    inset-inline-start: var(--t-size-rule);
+    background: ButtonText;
+  }
+  .t-switch[aria-checked="true"] .t-switch__track {
+    background: Highlight;
+    border-color: Highlight;
+  }
+  .t-switch[aria-checked="true"] .t-switch__thumb {
+    background: HighlightText;
+  }
+  .t-switch[aria-disabled="true"] .t-switch__thumb {
+    background: GrayText;
+  }
+
+  /* Focus and selection. */
+  .t-app :focus-visible,
+  .t-input:focus,
+  .t-textarea:focus,
+  .t-select--native:focus,
+  .t-search:focus-within {
+    outline: var(--t-focus-ring-width-strong) solid Highlight;
+    outline-offset: var(--t-focus-ring-offset);
+  }
+  /* Items in a clipping container keep their ring inside, at its forced width. */
+  .t-app
+    :where(
+      .t-segment__opt,
+      .t-list-row,
+      .t-table tbody tr,
+      .t-table th > button,
+      .t-menu-item,
+      .t-bars__row--pick,
+      .t-tab,
+      .t-nav__item,
+      .t-area-bar__tab,
+      .t-tabbar__item,
+      .t-treemap__cell
+    ):focus-visible {
+    outline-offset: calc(-1 * var(--t-focus-ring-width-strong));
+  }
+  .t-app .t-crumbs__caret:focus-visible {
+    outline-offset: calc(var(--t-focus-ring-offset) - var(--t-crumbs-caret-outset));
+  }
+  .t-app :focus-visible:is(.t-toast *) {
+    outline-color: CanvasText;
+  }
+  .t-app ::selection {
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  /* Charts: the marks keep their series colour; a dash pattern and an outline keep the
+     series apart when two system colours coincide. */
+  .t-bars__fill,
+  .t-dist__seg,
+  .t-treemap__cell,
+  .t-linechart__line,
+  .t-linechart__key,
+  .t-chart-legend__swatch,
+  .t-sun__swatch,
+  .t-dot,
+  .t-meter__value {
+    forced-color-adjust: none;
+  }
+  .t-bars__fill,
+  .t-dist__seg,
+  .t-treemap__cell,
+  .t-chart-legend__swatch,
+  .t-sun__swatch {
+    outline: var(--t-size-hairline) solid CanvasText;
+    outline-offset: calc(-1 * var(--t-size-hairline));
+  }
+  /* Square corners: cell outlines would otherwise be clipped unevenly by the rounded frame. */
+  .t-treemap {
+    border-radius: 0;
+  }
+  /* Calendar days keep an edge, so a day of zero on the canvas does not disappear. */
+  .t-cal__day {
+    stroke: GrayText;
+    stroke-width: var(--t-size-hairline);
+  }
+  /* The legend key is a short stroke of its line: the same width and the same dashes. */
+  .t-linechart__line,
+  .t-linechart__key-line {
+    stroke-width: 3;
+  }
+  :is(.t-linechart__line, .t-linechart__key-line)[data-series="2"] {
+    stroke-dasharray: 8 4;
+  }
+  :is(.t-linechart__line, .t-linechart__key-line)[data-series="3"] {
+    stroke-dasharray: 2 4;
+  }
+  :is(.t-linechart__line, .t-linechart__key-line)[data-series="4"] {
+    stroke-dasharray: 10 4 2 4;
+  }
+  :is(.t-linechart__line, .t-linechart__key-line)[data-series="5"] {
+    stroke-dasharray: 14 4;
+  }
+  :is(.t-linechart__line, .t-linechart__key-line)[data-series="6"] {
+    stroke-dasharray: 4 2;
+  }
+  :is(.t-linechart__line, .t-linechart__key-line)[data-series="7"] {
+    stroke-dasharray: 1 3;
+  }
+  :is(.t-linechart__line, .t-linechart__key-line)[data-series="8"] {
+    stroke-dasharray: 12 3 1 3 1 3;
+  }
+  .t-linechart__key-line {
+    stroke-linecap: butt;
+  }
+
+  /* Parts of a distribution may all turn one system colour: each part carries its own fill,
+     the same in the band and in its legend key. */
+  :is(.t-dist__seg, .t-dist__key)[data-pattern] {
+    outline: var(--t-size-hairline) solid CanvasText;
+    outline-offset: calc(-1 * var(--t-size-hairline));
+  }
+  :is(.t-dist__seg, .t-dist__key)[data-pattern="1"] {
+    background: CanvasText !important;
+  }
+  /* stylelint-disable facet/no-raw-px -- Pattern pitch keeps forced-colour parts apart. */
+  :is(.t-dist__seg, .t-dist__key)[data-pattern="2"] {
+    background: repeating-linear-gradient(45deg, CanvasText 0 2px, Canvas 2px 4px) !important;
+  }
+  :is(.t-dist__seg, .t-dist__key)[data-pattern="3"] {
+    background: repeating-linear-gradient(90deg, CanvasText 0 1px, Canvas 1px 3px) !important;
+  }
+  /* stylelint-enable facet/no-raw-px */
+  :is(.t-dist__seg, .t-dist__key)[data-pattern="4"] {
+    background: Canvas !important;
+  }
+}

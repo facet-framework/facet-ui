@@ -3,7 +3,8 @@ import DotWithLogic from ".";
 import Text from "../Text";
 
 const meta: Meta<typeof DotWithLogic> = {
-  title: "Atoms/Dot",
+  title: "Deprecated/Dot",
+  tags: ["deprecated"],
   component: DotWithLogic,
   parameters: {
     docs: {

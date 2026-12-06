@@ -1,0 +1,2334 @@
+{
+  "app": {
+    "bg": {
+      "$type": "color",
+      "$value": "{bg.ground}",
+      "$description": "Background of the app frame."
+    },
+    "fg": {
+      "$type": "color",
+      "$value": "{fg.default}",
+      "$description": "Text and icon colour of the app frame."
+    },
+    "selection-bg": {
+      "$type": "color",
+      "$value": "{bg.selection}",
+      "$description": "Background of the app frame (selection)."
+    }
+  },
+  "appbar": {
+    "brand-fg": {
+      "$type": "color",
+      "$value": "{fg.default}",
+      "$description": "Text and icon colour of the app bar (brand)."
+    },
+    "brand-home-bg-hover": {
+      "$type": "color",
+      "$value": "{bg.hover}",
+      "$description": "Background of the app bar (brand home), on hover."
+    },
+    "brand-home-bg-pressed": {
+      "$type": "color",
+      "$value": "{bg.pressed}",
+      "$description": "Background of the app bar (brand home), while pressed."
+    },
+    "command-bg": {
+      "$type": "color",
+      "$value": "{bg.sunken}",
+      "$description": "Background of the app bar (command)."
+    },
+    "command-bg-hover": {
+      "$type": "color",
+      "$value": "{bg.hover}",
+      "$description": "Background of the app bar (command), on hover."
+    },
+    "command-bg-pressed": {
+      "$type": "color",
+      "$value": "{bg.pressed}",
+      "$description": "Background of the app bar (command), while pressed."
+    },
+    "command-border": {
+      "$type": "color",
+      "$value": "{border.default}",
+      "$description": "Edge colour of the app bar (command)."
+    },
+    "command-fg": {
+      "$type": "color",
+      "$value": "{fg.muted}",
+      "$description": "Text and icon colour of the app bar (command)."
+    },
+    "command-fg-hover": {
+      "$type": "color",
+      "$value": "{fg.default}",
+      "$description": "Text and icon colour of the app bar (command), on hover."
+    },
+    "stats-border": {
+      "$type": "color",
+      "$value": "{border.default}",
+      "$description": "Edge colour of the app bar (stats)."
+    },
+    "stats-term-fg": {
+      "$type": "color",
+      "$value": "{fg.muted}",
+      "$description": "Text and icon colour of the app bar (stats term)."
+    }
+  },
+  "area-bar": {
+    "count-fg": {
+      "$type": "color",
+      "$value": "{fg.muted}",
+      "$description": "Text and icon colour of the area bar (count)."
+    },
+    "indicator-bg": {
+      "$type": "color",
+      "$value": "{intent.signal}",
+      "$description": "Background of the area bar (indicator)."
+    },
+    "separator-bg": {
+      "$type": "color",
+      "$value": "{border.default}",
+      "$description": "Background of the area bar (separator)."
+    },
+    "tab-bg-hover": {
+      "$type": "color",
+      "$value": "{bg.hover}",
+      "$description": "Background of the area bar (tab), on hover."
+    },
+    "tab-bg-pressed": {
+      "$type": "color",
+      "$value": "{bg.pressed}",
+      "$description": "Background of the area bar (tab), while pressed."
+    },
+    "tab-fg": {
+      "$type": "color",
+      "$value": "{fg.muted}",
+      "$description": "Text and icon colour of the area bar (tab)."
+    },
+    "tab-fg-disabled": {
+      "$type": "color",
+      "$value": "{fg.disabled}",
+      "$description": "Text and icon colour of the area bar (tab), when disabled."
+    },
+    "tab-fg-hover": {
+      "$type": "color",
+      "$value": "{fg.default}",
+      "$description": "Text and icon colour of the area bar (tab), on hover."
+    },
+    "tab-fg-selected": {
+      "$type": "color",
+      "$value": "{fg.default}",
+      "$description": "Text and icon colour of the area bar (tab), when selected."
+    },
+    "tabs-bg": {
+      "$type": "color",
+      "$value": "{border.default}",
+      "$description": "Background of the area bar (tabs)."
+    }
+  },
+  "avatar": {
+    "status-border": {
+      "$type": "color",
+      "$value": "{bg.surface}",
+      "$description": "Edge colour of the avatar (status)."
+    },
+    "fg": {
+      "$type": "color",
+      "$value": "{fg.default}",
+      "$description": "Initials on the avatar, laid on its data colour at a quarter of its strength."
+    }
+  },
+  "badge": {
+    "bad-bg": {
+      "$type": "color",
+      "$value": "{intent.bad-wash}",
+      "$description": "Background of the badge (bad)."
+    },
+    "bad-fg": {
+      "$type": "color",
+      "$value": "{intent.bad-text}",
+      "$description": "Text and icon colour of the badge (bad)."
+    },
+    "bg": {
+      "$type": "color",
+      "$value": "{bg.sunken}",
+      "$description": "Background of the badge."
+    },
+    "fg": {
+      "$type": "color",
+      "$value": "{fg.secondary}",
+      "$description": "Text and icon colour of the badge."
+    },
+    "ok-bg": {
+      "$type": "color",
+      "$value": "{intent.ok-wash}",
+      "$description": "Background of the badge (ok)."
+    },
+    "ok-fg": {
+      "$type": "color",
+      "$value": "{intent.ok-text}",
+      "$description": "Text and icon colour of the badge (ok)."
+    },
+    "plan-bg": {
+      "$type": "color",
+      "$value": "{intent.plan-wash}",
+      "$description": "Background of the badge (plan)."
+    },
+    "plan-fg": {
+      "$type": "color",
+      "$value": "{intent.plan-text}",
+      "$description": "Text and icon colour of the badge (plan)."
+    },
+    "signal-bg": {
+      "$type": "color",
+      "$value": "{intent.signal-wash}",
+      "$description": "Background of the badge (signal)."
+    },
+    "signal-fg": {
+      "$type": "color",
+      "$value": "{intent.signal-text}",
+      "$description": "Text and icon colour of the badge (signal)."
+    },
+    "warn-bg": {
+      "$type": "color",
+      "$value": "{intent.warn-wash}",
+      "$description": "Background of the badge (warn)."
+    },
+    "warn-fg": {
+      "$type": "color",
+      "$value": "{intent.warn-text}",
+      "$description": "Text and icon colour of the badge (warn)."
+    }
+  },
+  "band": {
+    "dot-fill": {
+      "$type": "color",
+      "$value": "{intent.signal}",
+      "$description": "Fill of the band chart (dot)."
+    },
+    "dot-out-fill": {
+      "$type": "color",
+      "$value": "{intent.warn}",
+      "$description": "Fill of the band chart (dot out)."
+    },
+    "median-stroke": {
+      "$type": "color",
+      "$value": "{fg.default}",
+      "$description": "Stroke of the band chart (median)."
+    },
+    "span-line-stroke": {
+      "$type": "color",
+      "$value": "{fg.secondary}",
+      "$description": "Stroke of the band chart (span line)."
+    },
+    "target-fill": {
+      "$type": "color",
+      "$value": "{intent.ok-wash}",
+      "$description": "Fill of the band chart (target)."
+    },
+    "target-stroke": {
+      "$type": "color",
+      "$value": "{intent.ok}",
+      "$description": "Stroke of the band chart (target)."
+    }
+  },
+  "bars": {
+    "row-fg": {
+      "$type": "color",
+      "$value": "{fg.secondary}",
+      "$description": "Text and icon colour of the bar chart (row)."
+    },
+    "row-pick-bg-hover": {
+      "$type": "color",
+      "$value": "{bg.hover}",
+      "$description": "Background of the bar chart (row pick), on hover."
+    },
+    "row-pick-bg-pressed": {
+      "$type": "color",
+      "$value": "{bg.pressed}",
+      "$description": "Background of the bar chart (row pick), while pressed."
+    },
+    "row-pick-bg-selected": {
+      "$type": "color",
+      "$value": "{bg.selected}",
+      "$description": "Background of the bar chart (row pick), when selected."
+    },
+    "row-pick-bg-selected-pressed": {
+      "$type": "color",
+      "$value": "{bg.hover}",
+      "$description": "Background of the bar chart (row pick), when selected and while pressed."
+    },
+    "row-pick-border-selected": {
+      "$type": "color",
+      "$value": "{intent.signal}",
+      "$description": "Edge colour of the bar chart (row pick), when selected."
+    },
+    "row-pick-fg-hover": {
+      "$type": "color",
+      "$value": "{fg.default}",
+      "$description": "Text and icon colour of the bar chart (row pick), on hover."
+    },
+    "row-pick-fg-selected": {
+      "$type": "color",
+      "$value": "{fg.default}",
+      "$description": "Text and icon colour of the bar chart (row pick), when selected."
+    },
+    "track-bg": {
+      "$type": "color",
+      "$value": "{bg.sunken}",
+      "$description": "Background of the bar chart (track)."
+    },
+    "value-fg": {
+      "$type": "color",
+      "$value": "{fg.default}",
+      "$description": "Text and icon colour of the bar chart (value)."
+    },
+    "value-muted-fg": {
+      "$type": "color",
+      "$value": "{fg.muted}",
+      "$description": "Text and icon colour of the bar chart (value muted)."
+    }
+  },
+  "btn": {
+    "bg": {
+      "$type": "color",
+      "$value": "{bg.raised}",
+      "$description": "Background of the button."
+    },
+    "bg-disabled": {
+      "$type": "color",
+      "$value": "{bg.disabled}",
+      "$description": "Background of the button, when disabled."
+    },
+    "bg-hover": {
+      "$type": "color",
+      "$value": "{bg.hover}",
+      "$description": "Background of the button, on hover."
+    },
+    "bg-pressed": {
+      "$type": "color",
+      "$value": "{bg.pressed}",
+      "$description": "Background of the button, while pressed."
+    },
+    "bg-selected": {
+      "$type": "color",
+      "$value": "{bg.selected}",
+      "$description": "Background of the button, when selected."
+    },
+    "bg-selected-pressed": {
+      "$type": "color",
+      "$value": "{bg.hover}",
+      "$description": "Background of the button, when selected and while pressed."
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{border.default}",
+      "$description": "Edge colour of the button: a hairline, because the fill and the label mark the control."
+    },
+    "border-disabled": {
+      "$type": "color",
+      "$value": "{border.disabled}",
+      "$description": "Edge colour of the button, when disabled."
+    },
+    "border-selected": {
+      "$type": "color",
+      "$value": "{intent.signal}",
+      "$description": "Edge colour of the button, when selected."
+    },
+    "danger-fg": {
+      "$type": "color",
+      "$value": "{intent.bad-text}",
+      "$description": "Text and icon colour of the button (danger)."
+    },
+    "fg": {
+      "$type": "color",
+      "$value": "{fg.default}",
+      "$description": "Text and icon colour of the button."
+    },
+    "fg-disabled": {
+      "$type": "color",
+      "$value": "{fg.disabled}",
+      "$description": "Text and icon colour of the button, when disabled."
+    },
+    "fg-selected": {
+      "$type": "color",
+      "$value": "{fg.selected}",
+      "$description": "Text and icon colour of the button, when selected."
+    },
+    "primary-bg": {
+      "$type": "color",
+      "$value": "{intent.signal}",
+      "$description": "Background of the button (primary)."
+    },
+    "primary-fg": {
+      "$type": "color",
+      "$value": "{fg.on-fill}",
+      "$description": "Text and icon colour of the button (primary)."
+    },
+    "quiet-fg": {
+      "$type": "color",
+      "$value": "{fg.secondary}",
+      "$description": "Text and icon colour of the button (quiet)."
+    },
+    "quiet-fg-hover": {
+      "$type": "color",
+      "$value": "{fg.default}",
+      "$description": "Text and icon colour of the button (quiet), on hover."
+    },
+    "shadow": {
+      "$type": "shadow",
+      "$value": "{shadow.raised}",
+      "$description": "Elevation of the button at rest: one step above what it stands on, so the fill reads as a control without a strong edge."
+    },
+    "spinner-border-busy": {
+      "$type": "color",
+      "$value": "{border.default}",
+      "$description": "Edge colour of the button (spinner), while busy."
+    }
+  },
+  "btn-reason": {
+    "text-fg": {
+      "$type": "color",
+      "$value": "{fg.muted}",
+      "$description": "Text and icon colour of the disabled reason (text)."
+    }
+  },
+  "cal": {
+    "day-fill": {
+      "$type": "color",
+      "$value": "{bg.sunken}",
+      "$description": "Fill of the calendar heatmap (day)."
+    }
+  },
+  "chart-legend": {
+    "fg": {
+      "$type": "color",
+      "$value": "{fg.muted}",
+      "$description": "Text and icon colour of the chart legend."
+    }
+  },
+  "checkbox": {
+    "box-bg": {
+      "$type": "color",
+      "$value": "{bg.sunken}",
+      "$description": "Background of the empty checkbox: sunken, as a place to put a mark."
+    },
+    "box-bg-checked": {
+      "$type": "color",
+      "$value": "{intent.signal}",
+      "$description": "Fill of the checkbox, when checked or mixed."
+    },
+    "box-bg-disabled": {
+      "$type": "color",
+      "$value": "{bg.disabled}",
+      "$description": "Background of the checkbox, when disabled."
+    },
+    "box-bg-hover": {
+      "$type": "color",
+      "$value": "{bg.hover}",
+      "$description": "Wash over the checkbox, on hover."
+    },
+    "box-bg-pressed": {
+      "$type": "color",
+      "$value": "{bg.pressed}",
+      "$description": "Wash over the checkbox, while pressed."
+    },
+    "box-border": {
+      "$type": "color",
+      "$value": "{border.strong}",
+      "$description": "Edge colour of the empty checkbox: an empty box is identified by its edge alone, so it keeps the 3:1 control edge."
+    },
+    "box-border-disabled": {
+      "$type": "color",
+      "$value": "{border.disabled}",
+      "$description": "Edge colour of the checkbox, when disabled."
+    },
+    "box-border-invalid": {
+      "$type": "color",
+      "$value": "{border.invalid}",
+      "$description": "Edge colour of the checkbox, when it is invalid."
+    },
+    "desc-fg": {
+      "$type": "color",
+      "$value": "{fg.muted}",
+      "$description": "Text colour of the checkbox's description."
+    },
+    "label-fg": {
+      "$type": "color",
+      "$value": "{fg.default}",
+      "$description": "Text colour of the checkbox's label."
+    },
+    "label-fg-disabled": {
+      "$type": "color",
+      "$value": "{fg.disabled}",
+      "$description": "Text colour of the checkbox's label, when disabled."
+    },
+    "mark-fg": {
+      "$type": "color",
+      "$value": "{fg.on-fill}",
+      "$description": "Colour of the check and the dash on the filled box."
+    },
+    "mark-fg-disabled": {
+      "$type": "color",
+      "$value": "{fg.disabled}",
+      "$description": "Colour of the check and the dash, when disabled."
+    }
+  },
+  "chip": {
+    "bg": {
+      "$type": "color",
+      "$value": "{bg.surface}",
+      "$description": "Background of the chip."
+    },
+    "bg-disabled": {
+      "$type": "color",
+      "$value": "{bg.disabled}",
+      "$description": "Background of the chip, when disabled."
+    },
+    "bg-hover": {
+      "$type": "color",
+      "$value": "{bg.hover}",
+      "$description": "Background of the chip, on hover."
+    },
+    "bg-pressed": {
+      "$type": "color",
+      "$value": "{bg.pressed}",
+      "$description": "Background of the chip, while pressed."
+    },
+    "bg-selected": {
+      "$type": "color",
+      "$value": "{bg.raised}",
+      "$description": "Surface of the selected chip: it is raised, without a ring."
+    },
+    "bg-selected-pressed": {
+      "$type": "color",
+      "$value": "{bg.hover}",
+      "$description": "Background of the chip, when selected and while pressed."
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{border.default}",
+      "$description": "Edge colour of the chip: a hairline, as on a button, because its label and its place in a filter bar mark it as a control."
+    },
+    "border-disabled": {
+      "$type": "color",
+      "$value": "{border.disabled}",
+      "$description": "Edge colour of the chip, when disabled."
+    },
+    "count-fg": {
+      "$type": "color",
+      "$value": "{fg.muted}",
+      "$description": "Text and icon colour of the chip (count)."
+    },
+    "fg": {
+      "$type": "color",
+      "$value": "{fg.secondary}",
+      "$description": "Text and icon colour of the chip."
+    },
+    "fg-disabled": {
+      "$type": "color",
+      "$value": "{fg.disabled}",
+      "$description": "Text and icon colour of the chip, when disabled."
+    },
+    "fg-hover": {
+      "$type": "color",
+      "$value": "{fg.default}",
+      "$description": "Text and icon colour of the chip, on hover."
+    },
+    "fg-selected": {
+      "$type": "color",
+      "$value": "{fg.default}",
+      "$description": "Text of the selected chip."
+    },
+    "shadow-selected": {
+      "$type": "shadow",
+      "$value": "{shadow.raised}",
+      "$description": "Elevation of the selected chip: one step, the same as a raised surface."
+    }
+  },
+  "confirm": {
+    "armed-after-fg": {
+      "$type": "color",
+      "$value": "{intent.bad}",
+      "$description": "Text and icon colour of the confirm (armed after)."
+    },
+    "armed-bg": {
+      "$type": "color",
+      "$value": "{intent.bad}",
+      "$description": "Background of the confirm (armed)."
+    },
+    "armed-fg": {
+      "$type": "color",
+      "$value": "{fg.on-fill}",
+      "$description": "Text and icon colour of the confirm (armed)."
+    },
+    "default-armed-bg": {
+      "$type": "color",
+      "$value": "{bg.inverse}",
+      "$description": "Background of an armed confirm button of the default variant."
+    },
+    "default-armed-fg": {
+      "$type": "color",
+      "$value": "{fg.inverse}",
+      "$description": "Text and icon colour of an armed confirm button of the default variant."
+    },
+    "done-fg": {
+      "$type": "color",
+      "$value": "{intent.ok-text}",
+      "$description": "Text and icon colour of the confirm (done)."
+    },
+    "primary-armed-after-fg": {
+      "$type": "color",
+      "$value": "{intent.signal}",
+      "$description": "Text and icon colour of the confirm (primary armed after)."
+    },
+    "primary-armed-bg": {
+      "$type": "color",
+      "$value": "{intent.signal}",
+      "$description": "Background of the confirm (primary armed)."
+    },
+    "primary-armed-fg": {
+      "$type": "color",
+      "$value": "{fg.on-fill}",
+      "$description": "Text and icon colour of the confirm (primary armed)."
+    }
+  },
+  "crumbs": {
+    "caret-chip-bg-hover": {
+      "$type": "color",
+      "$value": "{bg.hover}",
+      "$description": "Background of the breadcrumbs (caret chip), on hover."
+    },
+    "caret-fg": {
+      "$type": "color",
+      "$value": "{fg.muted}",
+      "$description": "Text and icon colour of the breadcrumbs (caret)."
+    },
+    "caret-fg-hover": {
+      "$type": "color",
+      "$value": "{fg.default}",
+      "$description": "Text and icon colour of the breadcrumbs (caret), on hover."
+    },
+    "find-bg": {
+      "$type": "color",
+      "$value": "{bg.float}",
+      "$description": "Background of the breadcrumbs (find)."
+    },
+    "item-bg-hover": {
+      "$type": "color",
+      "$value": "{bg.hover}",
+      "$description": "Background of the breadcrumbs (item), on hover."
+    },
+    "item-bg-pressed": {
+      "$type": "color",
+      "$value": "{bg.pressed}",
+      "$description": "Background of the breadcrumbs (item), while pressed."
+    },
+    "item-fg": {
+      "$type": "color",
+      "$value": "{fg.muted}",
+      "$description": "Text and icon colour of the breadcrumbs (item)."
+    },
+    "item-fg-hover": {
+      "$type": "color",
+      "$value": "{fg.default}",
+      "$description": "Text and icon colour of the breadcrumbs (item), on hover."
+    },
+    "item-fg-selected": {
+      "$type": "color",
+      "$value": "{fg.default}",
+      "$description": "Text and icon colour of the breadcrumbs (item), when selected."
+    },
+    "sep-fg": {
+      "$type": "color",
+      "$value": "{fg.faint}",
+      "$description": "Text and icon colour of the breadcrumbs (sep)."
+    },
+    "text-fg": {
+      "$type": "color",
+      "$value": "{fg.muted}",
+      "$description": "Text and icon colour of the breadcrumbs (text)."
+    }
+  },
+  "dist": {
+    "legend-fg": {
+      "$type": "color",
+      "$value": "{fg.secondary}",
+      "$description": "Text and icon colour of the distribution (legend)."
+    },
+    "seg-bg-hover": {
+      "$type": "color",
+      "$value": "{bg.hover}",
+      "$description": "Background of the distribution (seg), on hover."
+    },
+    "seg-bg-pressed": {
+      "$type": "color",
+      "$value": "{bg.pressed}",
+      "$description": "Background of the distribution (seg), while pressed."
+    },
+    "seg-ring-selected": {
+      "$type": "color",
+      "$value": "{fg.default}",
+      "$description": "Ring around a selected distribution segment; its fill can be any colour."
+    }
+  },
+  "divider": {
+    "border": {
+      "$type": "color",
+      "$value": "{border.default}",
+      "$description": "Edge colour of the divider."
+    },
+    "vertical-border": {
+      "$type": "color",
+      "$value": "{border.default}",
+      "$description": "Edge colour of the divider (vertical)."
+    }
+  },
+  "dot": {
+    "bad-bg": {
+      "$type": "color",
+      "$value": "{intent.bad}",
+      "$description": "Background of the dot (bad)."
+    },
+    "bg": {
+      "$type": "color",
+      "$value": "{fg.muted}",
+      "$description": "Background of the dot."
+    },
+    "hollow-bad-border": {
+      "$type": "color",
+      "$value": "{intent.bad}",
+      "$description": "Edge colour of the dot (hollow bad)."
+    },
+    "hollow-border": {
+      "$type": "color",
+      "$value": "{fg.muted}",
+      "$description": "Edge colour of the dot (hollow)."
+    },
+    "hollow-ok-border": {
+      "$type": "color",
+      "$value": "{intent.ok}",
+      "$description": "Edge colour of the dot (hollow ok)."
+    },
+    "hollow-plan-border": {
+      "$type": "color",
+      "$value": "{intent.plan}",
+      "$description": "Edge colour of the dot (hollow plan)."
+    },
+    "hollow-signal-border": {
+      "$type": "color",
+      "$value": "{intent.signal}",
+      "$description": "Edge colour of the dot (hollow signal)."
+    },
+    "hollow-warn-border": {
+      "$type": "color",
+      "$value": "{intent.warn}",
+      "$description": "Edge colour of the dot (hollow warn)."
+    },
+    "ok-bg": {
+      "$type": "color",
+      "$value": "{intent.ok}",
+      "$description": "Background of the dot (ok)."
+    },
+    "open-border": {
+      "$type": "color",
+      "$value": "{intent.warn}",
+      "$description": "Edge colour of the dot (open)."
+    },
+    "plan-bg": {
+      "$type": "color",
+      "$value": "{intent.plan}",
+      "$description": "Background of the dot (plan)."
+    },
+    "signal-bg": {
+      "$type": "color",
+      "$value": "{intent.signal}",
+      "$description": "Background of the dot (signal)."
+    },
+    "warn-bg": {
+      "$type": "color",
+      "$value": "{intent.warn}",
+      "$description": "Background of the dot (warn)."
+    }
+  },
+  "empty": {
+    "art-fg": {
+      "$type": "color",
+      "$value": "{fg.faint}",
+      "$description": "Text and icon colour of the empty state (art)."
+    },
+    "bg": {
+      "$type": "color",
+      "$value": "{bg.surface}",
+      "$description": "Background of the empty state, under its hatch."
+    },
+    "body-fg": {
+      "$type": "color",
+      "$value": "{fg.muted}",
+      "$description": "Text and icon colour of the empty state (body)."
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{border.default}",
+      "$description": "Edge colour of the empty state."
+    },
+    "error-art-fg": {
+      "$type": "color",
+      "$value": "{intent.bad}",
+      "$description": "Text and icon colour of the empty state (error art)."
+    },
+    "forbidden-art-fg": {
+      "$type": "color",
+      "$value": "{fg.muted}",
+      "$description": "Text and icon colour of the empty state (forbidden art)."
+    },
+    "hatch": {
+      "$type": "color",
+      "$value": "{border.default}",
+      "$description": "Colour of the diagonal hatch lines of the empty state."
+    },
+    "inline-error-bg": {
+      "$type": "color",
+      "$value": "{intent.bad-wash}",
+      "$description": "Background of the empty state (inline error)."
+    },
+    "inline-error-border": {
+      "$type": "color",
+      "$value": "{intent.bad}",
+      "$description": "Edge colour of the empty state (inline error)."
+    },
+    "inline-error-title-fg": {
+      "$type": "color",
+      "$value": "{intent.bad-text}",
+      "$description": "Text and icon colour of the empty state (inline error title)."
+    },
+    "inline-open-title-fg": {
+      "$type": "color",
+      "$value": "{fg.default}",
+      "$description": "Text and icon colour of the empty state (inline open title)."
+    },
+    "inline-title-fg": {
+      "$type": "color",
+      "$value": "{fg.muted}",
+      "$description": "Text and icon colour of the empty state (inline title)."
+    }
+  },
+  "entry-card": {
+    "lead-fg": {
+      "$type": "color",
+      "$value": "{fg.secondary}",
+      "$description": "Text and icon colour of the entry card (lead)."
+    },
+    "open-border": {
+      "$type": "color",
+      "$value": "{intent.signal}",
+      "$description": "Edge colour of the entry card (open)."
+    },
+    "open-tag-fg": {
+      "$type": "color",
+      "$value": "{intent.signal-text}",
+      "$description": "Text and icon colour of the entry card (open tag)."
+    },
+    "tag-fg": {
+      "$type": "color",
+      "$value": "{fg.muted}",
+      "$description": "Text and icon colour of the entry card (tag)."
+    }
+  },
+  "error-summary": {
+    "bg": {
+      "$type": "color",
+      "$value": "{intent.bad-wash}",
+      "$description": "Background of the error summary."
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{intent.bad}",
+      "$description": "Edge colour of the error summary."
+    },
+    "list-fg": {
+      "$type": "color",
+      "$value": "{intent.bad-text}",
+      "$description": "Text and icon colour of the error summary (list)."
+    },
+    "title-fg": {
+      "$type": "color",
+      "$value": "{intent.bad-text}",
+      "$description": "Text and icon colour of the error summary (title)."
+    }
+  },
+  "field": {
+    "error-fg": {
+      "$type": "color",
+      "$value": "{fg.invalid}",
+      "$description": "Text and icon colour of the field (error)."
+    },
+    "hint-fg": {
+      "$type": "color",
+      "$value": "{fg.muted}",
+      "$description": "Text and icon colour of the field (hint)."
+    },
+    "label-fg": {
+      "$type": "color",
+      "$value": "{fg.default}",
+      "$description": "Text and icon colour of the field (label)."
+    }
+  },
+  "hist": {
+    "caption-fg": {
+      "$type": "color",
+      "$value": "{fg.muted}",
+      "$description": "Text and icon colour of the date histogram (caption)."
+    }
+  },
+  "history": {
+    "foot-border": {
+      "$type": "color",
+      "$value": "{border.default}",
+      "$description": "Edge colour of the history menu (foot)."
+    }
+  },
+  "historynav": {
+    "bg": {
+      "$type": "color",
+      "$value": "{bg.surface}",
+      "$description": "Background of the history navigation."
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{border.default}",
+      "$description": "Edge colour of the history navigation."
+    }
+  },
+  "input": {
+    "bg": {
+      "$type": "color",
+      "$value": "{bg.sunken}",
+      "$description": "Background of the text input."
+    },
+    "bg-disabled": {
+      "$type": "color",
+      "$value": "{bg.disabled}",
+      "$description": "Background of the text input, when disabled."
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{border.strong}",
+      "$description": "Edge colour of the text input."
+    },
+    "border-disabled": {
+      "$type": "color",
+      "$value": "{border.disabled}",
+      "$description": "Edge colour of the text input, when disabled."
+    },
+    "border-invalid": {
+      "$type": "color",
+      "$value": "{border.invalid}",
+      "$description": "Edge colour of the text input, when the value is invalid."
+    },
+    "border-readonly": {
+      "$type": "color",
+      "$value": "{border.readonly}",
+      "$description": "Edge colour of the text input, when read-only."
+    },
+    "fg": {
+      "$type": "color",
+      "$value": "{fg.default}",
+      "$description": "Text and icon colour of the text input."
+    },
+    "fg-disabled": {
+      "$type": "color",
+      "$value": "{fg.disabled}",
+      "$description": "Text and icon colour of the text input, when disabled."
+    },
+    "fg-readonly": {
+      "$type": "color",
+      "$value": "{fg.default}",
+      "$description": "Text and icon colour of the text input, when read-only."
+    }
+  },
+  "kbd": {
+    "bg": {
+      "$type": "color",
+      "$value": "{bg.sunken}",
+      "$description": "Background of the key."
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{border.default}",
+      "$description": "Edge colour of the key."
+    },
+    "fg": {
+      "$type": "color",
+      "$value": "{fg.muted}",
+      "$description": "Text and icon colour of the key."
+    }
+  },
+  "key-value": {
+    "bad-value-fg": {
+      "$type": "color",
+      "$value": "{intent.bad-text}",
+      "$description": "Text and icon colour of the key-value row (bad value)."
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{border.default}",
+      "$description": "Edge colour of the key-value row."
+    },
+    "emphasis-label-fg": {
+      "$type": "color",
+      "$value": "{intent.signal-text}",
+      "$description": "Text and icon colour of the key-value row (emphasis label)."
+    },
+    "emphasis-value-fg": {
+      "$type": "color",
+      "$value": "{fg.default}",
+      "$description": "Text and icon colour of the key-value row (emphasis value)."
+    },
+    "label-fg": {
+      "$type": "color",
+      "$value": "{fg.muted}",
+      "$description": "Text and icon colour of the key-value row (label)."
+    },
+    "signal-value-fg": {
+      "$type": "color",
+      "$value": "{intent.signal-text}",
+      "$description": "Text and icon colour of the key-value row (signal value)."
+    },
+    "value-fg": {
+      "$type": "color",
+      "$value": "{fg.secondary}",
+      "$description": "Text and icon colour of the key-value row (value)."
+    }
+  },
+  "linechart": {
+    "legend-fg": {
+      "$type": "color",
+      "$value": "{fg.secondary}",
+      "$description": "Text and icon colour of the line chart (legend)."
+    },
+    "note-fg": {
+      "$type": "color",
+      "$value": "{fg.muted}",
+      "$description": "Text and icon colour of the line chart (note)."
+    }
+  },
+  "list-row": {
+    "bg-hover": {
+      "$type": "color",
+      "$value": "{bg.hover}",
+      "$description": "Background of the list row, on hover."
+    },
+    "bg-pressed": {
+      "$type": "color",
+      "$value": "{bg.pressed}",
+      "$description": "Background of the list row, while pressed."
+    },
+    "bg-selected": {
+      "$type": "color",
+      "$value": "{bg.selected}",
+      "$description": "Background of the list row, when selected."
+    },
+    "bg-selected-pressed": {
+      "$type": "color",
+      "$value": "{bg.hover}",
+      "$description": "Background of the list row, when selected and while pressed."
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{border.default}",
+      "$description": "Hairline between a list row and the row above it."
+    },
+    "border-selected": {
+      "$type": "color",
+      "$value": "{intent.signal}",
+      "$description": "Bar on the start edge of a selected list row."
+    },
+    "fg": {
+      "$type": "color",
+      "$value": "{fg.default}",
+      "$description": "Text and icon colour of the list row."
+    },
+    "sub-fg": {
+      "$type": "color",
+      "$value": "{fg.muted}",
+      "$description": "Text and icon colour of the list row (sub)."
+    }
+  },
+  "loading": {
+    "row-border": {
+      "$type": "color",
+      "$value": "{border.default}",
+      "$description": "Edge colour of the loading state (row)."
+    },
+    "table-bg": {
+      "$type": "color",
+      "$value": "{bg.surface}",
+      "$description": "Background of the loading state (table)."
+    },
+    "table-row-border": {
+      "$type": "color",
+      "$value": "{border.default}",
+      "$description": "Edge colour of the loading state (table row)."
+    }
+  },
+  "menu-item": {
+    "bg-hover": {
+      "$type": "color",
+      "$value": "{bg.hover}",
+      "$description": "Background of the menu item, on hover."
+    },
+    "bg-pressed": {
+      "$type": "color",
+      "$value": "{bg.pressed}",
+      "$description": "Background of the menu item, while pressed."
+    },
+    "bg-selected": {
+      "$type": "color",
+      "$value": "{bg.selected}",
+      "$description": "Background of the menu item, when selected."
+    },
+    "bg-selected-pressed": {
+      "$type": "color",
+      "$value": "{bg.hover}",
+      "$description": "Background of the menu item, when selected and while pressed."
+    },
+    "border-selected": {
+      "$type": "color",
+      "$value": "{intent.signal}",
+      "$description": "Edge colour of the menu item, when selected."
+    },
+    "fg": {
+      "$type": "color",
+      "$value": "{fg.default}",
+      "$description": "Text and icon colour of the menu item."
+    },
+    "fg-disabled": {
+      "$type": "color",
+      "$value": "{fg.disabled}",
+      "$description": "Text and icon colour of the menu item, when disabled."
+    }
+  },
+  "menu-label": {
+    "fg": {
+      "$type": "color",
+      "$value": "{fg.muted}",
+      "$description": "Text and icon colour of the menu label."
+    }
+  },
+  "meter": {
+    "bad-value-bg": {
+      "$type": "color",
+      "$value": "{intent.bad}",
+      "$description": "Background of the meter (bad value)."
+    },
+    "bg": {
+      "$type": "color",
+      "$value": "{bg.sunken}",
+      "$description": "Background of the meter."
+    },
+    "neutral-value-bg": {
+      "$type": "color",
+      "$value": "{fg.default}",
+      "$description": "Background of the meter (neutral value)."
+    },
+    "plan-value-bg": {
+      "$type": "color",
+      "$value": "{intent.plan}",
+      "$description": "Background of the meter (plan value)."
+    },
+    "signal-value-bg": {
+      "$type": "color",
+      "$value": "{intent.signal}",
+      "$description": "Background of the meter (signal value)."
+    },
+    "unmeasured-bg": {
+      "$type": "color",
+      "$value": "{bg.sunken}",
+      "$description": "Background of the meter (unmeasured)."
+    },
+    "value-bg": {
+      "$type": "color",
+      "$value": "{intent.ok}",
+      "$description": "Background of the meter (value)."
+    },
+    "warn-value-bg": {
+      "$type": "color",
+      "$value": "{intent.warn}",
+      "$description": "Background of the meter (warn value)."
+    }
+  },
+  "metric": {
+    "label-fg": {
+      "$type": "color",
+      "$value": "{fg.muted}",
+      "$description": "Text and icon colour of the metric (label)."
+    },
+    "unit-fg": {
+      "$type": "color",
+      "$value": "{fg.muted}",
+      "$description": "Text and icon colour of the metric (unit)."
+    },
+    "unmeasured-value-fg": {
+      "$type": "color",
+      "$value": "{fg.faint}",
+      "$description": "Text and icon colour of the metric (unmeasured value)."
+    },
+    "value-signal-fg": {
+      "$type": "color",
+      "$value": "{intent.signal-text}",
+      "$description": "Text and icon colour of the metric (value signal)."
+    },
+    "value-unit-fg": {
+      "$type": "color",
+      "$value": "{fg.muted}",
+      "$description": "Text and icon colour of the metric (value unit)."
+    }
+  },
+  "more": {
+    "tile-bg-hover": {
+      "$type": "color",
+      "$value": "{bg.hover}",
+      "$description": "Background of the more sheet (tile), on hover."
+    },
+    "tile-bg-pressed": {
+      "$type": "color",
+      "$value": "{bg.pressed}",
+      "$description": "Background of the more sheet (tile), while pressed."
+    },
+    "tile-bg-selected": {
+      "$type": "color",
+      "$value": "{bg.raised}",
+      "$description": "Surface of the selected tile: it is raised, without a ring."
+    },
+    "tile-border": {
+      "$type": "color",
+      "$value": "{border.default}",
+      "$description": "Edge colour of the more sheet (tile)."
+    },
+    "tile-fg": {
+      "$type": "color",
+      "$value": "{fg.secondary}",
+      "$description": "Text and icon colour of the more sheet (tile)."
+    },
+    "tile-fg-hover": {
+      "$type": "color",
+      "$value": "{fg.default}",
+      "$description": "Text and icon colour of the more sheet (tile), on hover."
+    },
+    "tile-fg-selected": {
+      "$type": "color",
+      "$value": "{fg.default}",
+      "$description": "Text of the selected tile."
+    },
+    "tile-shadow-selected": {
+      "$type": "shadow",
+      "$value": "{shadow.raised}",
+      "$description": "Elevation of the selected tile: one step, the same as a raised surface."
+    }
+  },
+  "nav": {
+    "badge-bg": {
+      "$type": "color",
+      "$value": "{intent.warn-wash}",
+      "$description": "Background of the navigation bar (badge)."
+    },
+    "badge-fg": {
+      "$type": "color",
+      "$value": "{intent.warn-text}",
+      "$description": "Text and icon colour of the navigation bar (badge)."
+    },
+    "divider-bg": {
+      "$type": "color",
+      "$value": "{border.default}",
+      "$description": "Background of the navigation bar (divider)."
+    },
+    "item-bg-hover": {
+      "$type": "color",
+      "$value": "{bg.hover}",
+      "$description": "Background of the navigation bar (item), on hover."
+    },
+    "item-bg-pressed": {
+      "$type": "color",
+      "$value": "{bg.pressed}",
+      "$description": "Background of the navigation bar (item), while pressed."
+    },
+    "item-fg": {
+      "$type": "color",
+      "$value": "{fg.muted}",
+      "$description": "Text and icon colour of the navigation bar (item)."
+    },
+    "item-fg-hover": {
+      "$type": "color",
+      "$value": "{fg.default}",
+      "$description": "Text and icon colour of the navigation bar (item), on hover."
+    },
+    "item-fg-selected": {
+      "$type": "color",
+      "$value": "{fg.default}",
+      "$description": "Text and icon colour of the navigation bar (item), when selected."
+    },
+    "item-indicator-bg-selected": {
+      "$type": "color",
+      "$value": "{intent.signal}",
+      "$description": "Background of the navigation bar (item indicator), when selected."
+    }
+  },
+  "offline": {
+    "bg": {
+      "$type": "color",
+      "$value": "{bg.sunken}",
+      "$description": "Background of the offline notice."
+    },
+    "fg": {
+      "$type": "color",
+      "$value": "{fg.secondary}",
+      "$description": "Text and icon colour of the offline notice."
+    },
+    "sign-fg": {
+      "$type": "color",
+      "$value": "{intent.warn}",
+      "$description": "Text and icon colour of the offline notice (sign)."
+    },
+    "since-fg": {
+      "$type": "color",
+      "$value": "{fg.muted}",
+      "$description": "Text and icon colour of the offline notice (since)."
+    },
+    "title-fg": {
+      "$type": "color",
+      "$value": "{fg.default}",
+      "$description": "Text and icon colour of the offline notice (title)."
+    }
+  },
+  "pager": {
+    "num-bg-hover": {
+      "$type": "color",
+      "$value": "{bg.hover}",
+      "$description": "Background of the pagination (num), on hover."
+    },
+    "num-bg-pressed": {
+      "$type": "color",
+      "$value": "{bg.pressed}",
+      "$description": "Background of the pagination (num), while pressed."
+    },
+    "num-bg-selected": {
+      "$type": "color",
+      "$value": "{bg.raised}",
+      "$description": "Surface of the selected page number: it is raised, without a ring."
+    },
+    "num-bg-selected-pressed": {
+      "$type": "color",
+      "$value": "{bg.hover}",
+      "$description": "Background of the pagination (num), when selected and while pressed."
+    },
+    "num-fg": {
+      "$type": "color",
+      "$value": "{fg.secondary}",
+      "$description": "Text and icon colour of the pagination (num)."
+    },
+    "num-fg-disabled": {
+      "$type": "color",
+      "$value": "{fg.disabled}",
+      "$description": "Text and icon colour of the pagination (num), when disabled."
+    },
+    "num-fg-hover": {
+      "$type": "color",
+      "$value": "{fg.default}",
+      "$description": "Text and icon colour of the pagination (num), on hover."
+    },
+    "num-fg-selected": {
+      "$type": "color",
+      "$value": "{fg.default}",
+      "$description": "Text of the selected page number."
+    },
+    "num-shadow-selected": {
+      "$type": "shadow",
+      "$value": "{shadow.raised}",
+      "$description": "Elevation of the selected page number: one step, the same as a raised surface."
+    }
+  },
+  "pyramid": {
+    "layer-bg": {
+      "$type": "color",
+      "$value": "{bg.raised}",
+      "$description": "Background of a pyramid layer, under its wash."
+    },
+    "layer-bg-hover": {
+      "$type": "color",
+      "$value": "{bg.hover}",
+      "$description": "Wash laid over a pickable pyramid layer on hover."
+    },
+    "layer-bg-selected": {
+      "$type": "color",
+      "$value": "{bg.selected}",
+      "$description": "Wash laid over a selected pyramid layer."
+    },
+    "layer-border": {
+      "$type": "color",
+      "$value": "{border.default}",
+      "$description": "Edge colour of the pyramid (layer)."
+    },
+    "layer-border-selected": {
+      "$type": "color",
+      "$value": "{intent.signal}",
+      "$description": "Edge colour of the pyramid (layer), when selected."
+    },
+    "layer-meta-fg": {
+      "$type": "color",
+      "$value": "{fg.secondary}",
+      "$description": "Text and icon colour of the pyramid (layer meta)."
+    },
+    "layer-unmeasured-bg": {
+      "$type": "color",
+      "$value": "{bg.raised}",
+      "$description": "Background of a pyramid layer that was not measured; it shows no state."
+    },
+    "layer-wash": {
+      "$type": "color",
+      "$value": "{intent.signal-wash}",
+      "$description": "Wash laid over the background of a pyramid layer."
+    }
+  },
+  "ring": {
+    "display-fg": {
+      "$type": "color",
+      "$value": "{fg.default}",
+      "$description": "Text and icon colour of the ring chart (display)."
+    },
+    "track-stroke": {
+      "$type": "color",
+      "$value": "{border.default}",
+      "$description": "Stroke of the ring chart (track)."
+    },
+    "unmeasured-display-fg": {
+      "$type": "color",
+      "$value": "{fg.muted}",
+      "$description": "Text and icon colour of the ring chart (unmeasured display)."
+    }
+  },
+  "scrim": {
+    "bg": {
+      "$type": "color",
+      "$value": "{overlay.scrim}",
+      "$description": "Background of the scrim."
+    }
+  },
+  "search": {
+    "bg": {
+      "$type": "color",
+      "$value": "{bg.sunken}",
+      "$description": "Background of the search field."
+    },
+    "bg-disabled": {
+      "$type": "color",
+      "$value": "{bg.disabled}",
+      "$description": "Background of the search field, when disabled."
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{border.strong}",
+      "$description": "Edge colour of the search field."
+    },
+    "border-disabled": {
+      "$type": "color",
+      "$value": "{border.disabled}",
+      "$description": "Edge colour of the search field, when disabled."
+    },
+    "fg": {
+      "$type": "color",
+      "$value": "{fg.muted}",
+      "$description": "Text and icon colour of the search field."
+    },
+    "fg-disabled": {
+      "$type": "color",
+      "$value": "{fg.disabled}",
+      "$description": "Text and icon colour of the search field, when disabled."
+    },
+    "hero-bg": {
+      "$type": "color",
+      "$value": "{bg.raised}",
+      "$description": "Background of the search field (hero)."
+    },
+    "hero-border": {
+      "$type": "color",
+      "$value": "{border.strong}",
+      "$description": "Edge colour of the search field (hero)."
+    },
+    "hero-shadow": {
+      "$type": "shadow",
+      "$value": "{shadow.float}",
+      "$description": "Shadow of the search field (hero)."
+    },
+    "input-fg": {
+      "$type": "color",
+      "$value": "{fg.default}",
+      "$description": "Text and icon colour of the search field (input)."
+    },
+    "input-fg-disabled": {
+      "$type": "color",
+      "$value": "{fg.disabled}",
+      "$description": "Text and icon colour of the search field (input), when disabled."
+    }
+  },
+  "segment": {
+    "bg": {
+      "$type": "color",
+      "$value": "{bg.sunken}",
+      "$description": "Background of the segmented control."
+    },
+    "opt-bg-hover": {
+      "$type": "color",
+      "$value": "{bg.hover}",
+      "$description": "Background of the segmented control (opt), on hover."
+    },
+    "opt-bg-pressed": {
+      "$type": "color",
+      "$value": "{bg.pressed}",
+      "$description": "Background of the segmented control (opt), while pressed."
+    },
+    "opt-bg-selected": {
+      "$type": "color",
+      "$value": "{bg.raised}",
+      "$description": "Surface of the selected segment option: it is raised, without a ring."
+    },
+    "opt-bg-selected-pressed": {
+      "$type": "color",
+      "$value": "{bg.hover}",
+      "$description": "Background of the segmented control (opt), when selected and while pressed."
+    },
+    "opt-fg": {
+      "$type": "color",
+      "$value": "{fg.muted}",
+      "$description": "Text and icon colour of the segmented control (opt)."
+    },
+    "opt-fg-disabled": {
+      "$type": "color",
+      "$value": "{fg.disabled}",
+      "$description": "Text and icon colour of the segmented control (opt), when disabled."
+    },
+    "opt-fg-hover": {
+      "$type": "color",
+      "$value": "{fg.default}",
+      "$description": "Text and icon colour of the segmented control (opt), on hover."
+    },
+    "opt-fg-selected": {
+      "$type": "color",
+      "$value": "{fg.default}",
+      "$description": "Text of the selected segment option."
+    },
+    "opt-shadow-selected": {
+      "$type": "shadow",
+      "$value": "{shadow.raised}",
+      "$description": "Elevation of the selected segment option: one step, the same as a raised surface."
+    }
+  },
+  "select": {
+    "bg": {
+      "$type": "color",
+      "$value": "{bg.raised}",
+      "$description": "Background of the select's trigger: raised like a default button, because a select is a button that opens a list."
+    },
+    "bg-disabled": {
+      "$type": "color",
+      "$value": "{bg.disabled}",
+      "$description": "Background of the select, when disabled."
+    },
+    "bg-hover": {
+      "$type": "color",
+      "$value": "{bg.hover}",
+      "$description": "Background of the select, on hover and while its list is open."
+    },
+    "bg-pressed": {
+      "$type": "color",
+      "$value": "{bg.pressed}",
+      "$description": "Background of the select, while pressed."
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{border.default}",
+      "$description": "Edge colour of the select: a hairline, because the fill, the shadow and the chevron mark the control."
+    },
+    "border-disabled": {
+      "$type": "color",
+      "$value": "{border.disabled}",
+      "$description": "Edge colour of the select, when disabled."
+    },
+    "border-invalid": {
+      "$type": "color",
+      "$value": "{border.invalid}",
+      "$description": "Edge colour of the select, when the value is invalid."
+    },
+    "fg": {
+      "$type": "color",
+      "$value": "{fg.default}",
+      "$description": "Text colour of the select's value."
+    },
+    "fg-disabled": {
+      "$type": "color",
+      "$value": "{fg.disabled}",
+      "$description": "Text and icon colour of the select, when disabled."
+    },
+    "group-label-fg": {
+      "$type": "color",
+      "$value": "{fg.muted}",
+      "$description": "Text colour of an option group's label in the select's list."
+    },
+    "icon-fg": {
+      "$type": "color",
+      "$value": "{fg.muted}",
+      "$description": "Colour of the select's chevron."
+    },
+    "option-bg-hover": {
+      "$type": "color",
+      "$value": "{bg.hover}",
+      "$description": "Background of an option in the select's list, on hover and when active."
+    },
+    "option-bg-pressed": {
+      "$type": "color",
+      "$value": "{bg.pressed}",
+      "$description": "Background of an option in the select's list, while pressed."
+    },
+    "option-bg-selected": {
+      "$type": "color",
+      "$value": "{bg.selected}",
+      "$description": "Background of the chosen option in the select's list: a tint, never a ring."
+    },
+    "option-check-fg": {
+      "$type": "color",
+      "$value": "{intent.signal}",
+      "$description": "Colour of the check beside the chosen option."
+    },
+    "option-desc-fg": {
+      "$type": "color",
+      "$value": "{fg.muted}",
+      "$description": "Text colour of an option's description in the select's list."
+    },
+    "option-fg": {
+      "$type": "color",
+      "$value": "{fg.default}",
+      "$description": "Text colour of an option in the select's list."
+    },
+    "option-fg-disabled": {
+      "$type": "color",
+      "$value": "{fg.disabled}",
+      "$description": "Text colour of an option in the select's list, when disabled."
+    },
+    "placeholder-fg": {
+      "$type": "color",
+      "$value": "{fg.muted}",
+      "$description": "Text colour of the select's placeholder, while no option is chosen."
+    },
+    "shadow": {
+      "$type": "shadow",
+      "$value": "{shadow.raised}",
+      "$description": "Elevation of the select at rest: one step above what it stands on, as a default button."
+    }
+  },
+  "share": {
+    "bg": {
+      "$type": "color",
+      "$value": "{bg.sunken}",
+      "$description": "Background of the share bar."
+    },
+    "empty-border": {
+      "$type": "color",
+      "$value": "{border.default}",
+      "$description": "Edge colour of the share bar (empty)."
+    }
+  },
+  "sheet": {
+    "bg": {
+      "$type": "color",
+      "$value": "{bg.float}",
+      "$description": "Background of the sheet."
+    },
+    "foot-border": {
+      "$type": "color",
+      "$value": "{border.default}",
+      "$description": "Edge colour of the sheet (foot)."
+    },
+    "full-bg": {
+      "$type": "color",
+      "$value": "{bg.ground}",
+      "$description": "Background of the sheet (full)."
+    },
+    "grip-bg": {
+      "$type": "color",
+      "$value": "{border.default}",
+      "$description": "Background of the sheet (grip)."
+    },
+    "head-border": {
+      "$type": "color",
+      "$value": "{border.default}",
+      "$description": "Edge colour of the sheet (head)."
+    },
+    "shadow": {
+      "$type": "shadow",
+      "$value": "{shadow.overlay}",
+      "$description": "Shadow of the sheet."
+    }
+  },
+  "shell": {
+    "bg": {
+      "$type": "color",
+      "$value": "{bg.ground}",
+      "$description": "Background of the app shell."
+    },
+    "head-bg": {
+      "$type": "color",
+      "$value": "{bg.ground-translucent}",
+      "$description": "Background of the app shell (head)."
+    },
+    "head-border": {
+      "$type": "color",
+      "$value": "{border.default}",
+      "$description": "Edge colour of the app shell (head)."
+    },
+    "nav-border": {
+      "$type": "color",
+      "$value": "{border.default}",
+      "$description": "Edge colour of the app shell (nav)."
+    }
+  },
+  "skel": {
+    "bg": {
+      "$type": "color",
+      "$value": "{bg.skeleton}",
+      "$description": "Background of the skeleton placeholder."
+    },
+    "highlight": {
+      "$type": "color",
+      "$value": "{bg.skeleton-highlight}",
+      "$description": "Highlight that sweeps across the skeleton placeholder."
+    }
+  },
+  "spinner": {
+    "arc": {
+      "$type": "color",
+      "$value": "{intent.signal}",
+      "$description": "Colour of the moving arc of the spinner."
+    },
+    "track": {
+      "$type": "color",
+      "$value": "{border.default}",
+      "$description": "Colour of the spinner's track."
+    }
+  },
+  "sun": {
+    "empty-stroke": {
+      "$type": "color",
+      "$value": "{bg.sunken}",
+      "$description": "Stroke of the sunburst (empty)."
+    },
+    "label-fill": {
+      "$type": "color",
+      "$value": "{fg.default}",
+      "$description": "Fill of the sunburst (label)."
+    },
+    "legend-fg": {
+      "$type": "color",
+      "$value": "{fg.secondary}",
+      "$description": "Text and icon colour of the sunburst (legend)."
+    }
+  },
+  "surface": {
+    "bg": {
+      "$type": "color",
+      "$value": "{bg.surface}",
+      "$description": "Background of the surface."
+    },
+    "bg-selected": {
+      "$type": "color",
+      "$value": "{bg.selected}",
+      "$description": "Wash laid over a selected card, over its own surface."
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{border.default}",
+      "$description": "Edge colour of the surface."
+    },
+    "border-selected": {
+      "$type": "color",
+      "$value": "{intent.signal}",
+      "$description": "Edge colour of the surface, when selected."
+    },
+    "float-bg": {
+      "$type": "color",
+      "$value": "{bg.float}",
+      "$description": "Background of the surface (float)."
+    },
+    "float-border": {
+      "$type": "color",
+      "$value": "{border.default}",
+      "$description": "Edge colour of the surface (float)."
+    },
+    "float-shadow": {
+      "$type": "shadow",
+      "$value": "{shadow.overlay}",
+      "$description": "Shadow of the surface (float)."
+    },
+    "interactive-bg-hover": {
+      "$type": "color",
+      "$value": "{bg.hover}",
+      "$description": "Wash laid over an interactive card on hover."
+    },
+    "interactive-bg-pressed": {
+      "$type": "color",
+      "$value": "{bg.pressed}",
+      "$description": "Background of the surface (interactive), while pressed."
+    },
+    "raised-bg": {
+      "$type": "color",
+      "$value": "{bg.raised}",
+      "$description": "Background of the surface (raised)."
+    },
+    "raised-border": {
+      "$type": "color",
+      "$value": "{border.default}",
+      "$description": "Edge colour of the surface (raised)."
+    },
+    "raised-shadow": {
+      "$type": "shadow",
+      "$value": "{shadow.float}",
+      "$description": "Shadow of the surface (raised)."
+    },
+    "shadow": {
+      "$type": "shadow",
+      "$value": "{shadow.raised}",
+      "$description": "Shadow of the surface."
+    },
+    "shadow-selected": {
+      "$type": "shadow",
+      "$value": "{shadow.float}",
+      "$description": "Shadow of the surface, when selected."
+    },
+    "sunken-bg": {
+      "$type": "color",
+      "$value": "{bg.sunken}",
+      "$description": "Background of the surface (sunken)."
+    }
+  },
+  "swatch": {
+    "bg-hover": {
+      "$type": "color",
+      "$value": "{bg.hover}",
+      "$description": "Background of the colour swatch, on hover."
+    },
+    "bg-pressed": {
+      "$type": "color",
+      "$value": "{bg.pressed}",
+      "$description": "Background of the colour swatch, while pressed."
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{border.default}",
+      "$description": "Hairline rim of a colour swatch, so a swatch close to the surface keeps its edge."
+    },
+    "border-selected": {
+      "$type": "color",
+      "$value": "{bg.float}",
+      "$description": "Gap ring between a selected colour swatch and its selection ring."
+    },
+    "ring-selected": {
+      "$type": "color",
+      "$value": "{fg.default}",
+      "$description": "Ring around a selected colour swatch."
+    }
+  },
+  "switch": {
+    "thumb-bg": {
+      "$type": "color",
+      "$value": "{fg.secondary}",
+      "$description": "Background of the switch (thumb)."
+    },
+    "thumb-bg-disabled": {
+      "$type": "color",
+      "$value": "{fg.disabled}",
+      "$description": "Background of the switch (thumb), when disabled."
+    },
+    "thumb-bg-selected": {
+      "$type": "color",
+      "$value": "{fg.on-fill}",
+      "$description": "Background of the switch (thumb), when selected."
+    },
+    "track-bg": {
+      "$type": "color",
+      "$value": "{bg.sunken}",
+      "$description": "Background of the switch (track)."
+    },
+    "track-bg-disabled": {
+      "$type": "color",
+      "$value": "{bg.disabled}",
+      "$description": "Background of the switch (track), when disabled."
+    },
+    "track-bg-selected": {
+      "$type": "color",
+      "$value": "{intent.signal}",
+      "$description": "Background of the switch (track), when selected."
+    },
+    "track-border": {
+      "$type": "color",
+      "$value": "{border.strong}",
+      "$description": "Edge colour of the switch (track)."
+    },
+    "track-border-disabled": {
+      "$type": "color",
+      "$value": "{border.disabled}",
+      "$description": "Edge colour of the switch (track), when disabled."
+    }
+  },
+  "switch-field": {
+    "fg": {
+      "$type": "color",
+      "$value": "{fg.muted}",
+      "$description": "Text and icon colour of the switch field."
+    }
+  },
+  "tab": {
+    "bg-hover": {
+      "$type": "color",
+      "$value": "{bg.hover}",
+      "$description": "Background of the tab, on hover."
+    },
+    "bg-pressed": {
+      "$type": "color",
+      "$value": "{bg.pressed}",
+      "$description": "Background of the tab, while pressed."
+    },
+    "fg": {
+      "$type": "color",
+      "$value": "{fg.muted}",
+      "$description": "Text and icon colour of the tab."
+    },
+    "fg-disabled": {
+      "$type": "color",
+      "$value": "{fg.disabled}",
+      "$description": "Text and icon colour of the tab, when disabled."
+    },
+    "fg-hover": {
+      "$type": "color",
+      "$value": "{fg.default}",
+      "$description": "Text and icon colour of the tab, on hover."
+    },
+    "fg-selected": {
+      "$type": "color",
+      "$value": "{fg.default}",
+      "$description": "Text and icon colour of the tab, when selected."
+    },
+    "indicator-bg-selected": {
+      "$type": "color",
+      "$value": "{intent.signal}",
+      "$description": "Background of the tab (indicator), when selected."
+    }
+  },
+  "tabbar": {
+    "bg": {
+      "$type": "color",
+      "$value": "{bg.ground-translucent}",
+      "$description": "Background of the mobile tab bar."
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{border.default}",
+      "$description": "Edge colour of the mobile tab bar."
+    },
+    "dot-bg": {
+      "$type": "color",
+      "$value": "{intent.warn}",
+      "$description": "Background of the mobile tab bar (dot)."
+    },
+    "dot-border": {
+      "$type": "color",
+      "$value": "{bg.sunken}",
+      "$description": "Edge colour of the mobile tab bar (dot)."
+    },
+    "item-bg-hover": {
+      "$type": "color",
+      "$value": "{bg.hover}",
+      "$description": "Background of the mobile tab bar (item), on hover."
+    },
+    "item-bg-pressed": {
+      "$type": "color",
+      "$value": "{bg.pressed}",
+      "$description": "Background of the mobile tab bar (item), while pressed."
+    },
+    "item-fg": {
+      "$type": "color",
+      "$value": "{fg.muted}",
+      "$description": "Text and icon colour of the mobile tab bar (item)."
+    },
+    "item-fg-hover": {
+      "$type": "color",
+      "$value": "{fg.default}",
+      "$description": "Text and icon colour of the mobile tab bar (item), on hover."
+    },
+    "item-fg-selected": {
+      "$type": "color",
+      "$value": "{fg.default}",
+      "$description": "Text and icon colour of the mobile tab bar (item), when selected."
+    },
+    "item-indicator-bg-selected": {
+      "$type": "color",
+      "$value": "{intent.signal}",
+      "$description": "Background of the mobile tab bar (item indicator), when selected."
+    }
+  },
+  "table": {
+    "cell-border": {
+      "$type": "color",
+      "$value": "{border.default}",
+      "$description": "Edge colour of the table (cell)."
+    },
+    "cell-label-fg": {
+      "$type": "color",
+      "$value": "{fg.muted}",
+      "$description": "Text and icon colour of the table (cell label)."
+    },
+    "head-bg": {
+      "$type": "color",
+      "$value": "{bg.surface}",
+      "$description": "Background of the table (head)."
+    },
+    "head-bg-hover": {
+      "$type": "color",
+      "$value": "{bg.hover}",
+      "$description": "Background of the table (head), on hover."
+    },
+    "head-bg-pressed": {
+      "$type": "color",
+      "$value": "{bg.pressed}",
+      "$description": "Background of the table (head), while pressed."
+    },
+    "head-border": {
+      "$type": "color",
+      "$value": "{border.default}",
+      "$description": "Edge colour of the table (head)."
+    },
+    "head-fg": {
+      "$type": "color",
+      "$value": "{fg.muted}",
+      "$description": "Text and icon colour of the table (head)."
+    },
+    "head-fg-hover": {
+      "$type": "color",
+      "$value": "{fg.default}",
+      "$description": "Text and icon colour of the table (head), on hover."
+    },
+    "head-fg-sorted": {
+      "$type": "color",
+      "$value": "{fg.default}",
+      "$description": "Text and icon colour of the table (head), when the column is sorted."
+    },
+    "row-bg-hover": {
+      "$type": "color",
+      "$value": "{bg.hover}",
+      "$description": "Background of the table (row), on hover."
+    },
+    "row-bg-pressed": {
+      "$type": "color",
+      "$value": "{bg.pressed}",
+      "$description": "Background of the table (row), while pressed."
+    },
+    "row-bg-selected": {
+      "$type": "color",
+      "$value": "{bg.selected}",
+      "$description": "Background of the table (row), when selected."
+    },
+    "row-bg-selected-pressed": {
+      "$type": "color",
+      "$value": "{bg.hover}",
+      "$description": "Background of the table (row), when selected and while pressed."
+    },
+    "row-border": {
+      "$type": "color",
+      "$value": "{border.default}",
+      "$description": "Edge colour of the table (row)."
+    },
+    "row-border-selected": {
+      "$type": "color",
+      "$value": "{intent.signal}",
+      "$description": "Edge colour of the table (row), when selected."
+    }
+  },
+  "table-wrap": {
+    "bg": {
+      "$type": "color",
+      "$value": "{bg.surface}",
+      "$description": "Background of the table frame."
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{border.default}",
+      "$description": "Edge colour of the table frame."
+    }
+  },
+  "tabs": {
+    "border": {
+      "$type": "color",
+      "$value": "{border.default}",
+      "$description": "Edge colour of the tab list."
+    }
+  },
+  "textarea": {
+    "bg": {
+      "$type": "color",
+      "$value": "{bg.sunken}",
+      "$description": "Background of the text area."
+    },
+    "bg-disabled": {
+      "$type": "color",
+      "$value": "{bg.disabled}",
+      "$description": "Background of the text area, when disabled."
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{border.strong}",
+      "$description": "Edge colour of the text area."
+    },
+    "border-disabled": {
+      "$type": "color",
+      "$value": "{border.disabled}",
+      "$description": "Edge colour of the text area, when disabled."
+    },
+    "border-invalid": {
+      "$type": "color",
+      "$value": "{border.invalid}",
+      "$description": "Edge colour of the text area, when the value is invalid."
+    },
+    "border-readonly": {
+      "$type": "color",
+      "$value": "{border.readonly}",
+      "$description": "Edge colour of the text area, when read-only."
+    },
+    "fg": {
+      "$type": "color",
+      "$value": "{fg.default}",
+      "$description": "Text and icon colour of the text area."
+    },
+    "fg-disabled": {
+      "$type": "color",
+      "$value": "{fg.disabled}",
+      "$description": "Text and icon colour of the text area, when disabled."
+    },
+    "fg-readonly": {
+      "$type": "color",
+      "$value": "{fg.default}",
+      "$description": "Text and icon colour of the text area, when read-only."
+    }
+  },
+  "timeline": {
+    "body-fg": {
+      "$type": "color",
+      "$value": "{fg.secondary}",
+      "$description": "Text and icon colour of the timeline (body)."
+    },
+    "item-bad-mark-bg": {
+      "$type": "color",
+      "$value": "{intent.bad-wash}",
+      "$description": "Background of the timeline (item bad mark)."
+    },
+    "item-bad-mark-fg": {
+      "$type": "color",
+      "$value": "{intent.bad-text}",
+      "$description": "Text and icon colour of the timeline (item bad mark)."
+    },
+    "item-line-bg": {
+      "$type": "color",
+      "$value": "{border.default}",
+      "$description": "Background of the timeline (item line)."
+    },
+    "item-ok-mark-bg": {
+      "$type": "color",
+      "$value": "{intent.ok-wash}",
+      "$description": "Background of the timeline (item ok mark)."
+    },
+    "item-ok-mark-fg": {
+      "$type": "color",
+      "$value": "{intent.ok-text}",
+      "$description": "Text and icon colour of the timeline (item ok mark)."
+    },
+    "item-plan-mark-bg": {
+      "$type": "color",
+      "$value": "{intent.plan-wash}",
+      "$description": "Background of the timeline (item plan mark)."
+    },
+    "item-plan-mark-fg": {
+      "$type": "color",
+      "$value": "{intent.plan-text}",
+      "$description": "Text and icon colour of the timeline (item plan mark)."
+    },
+    "item-signal-mark-bg": {
+      "$type": "color",
+      "$value": "{intent.signal-wash}",
+      "$description": "Background of the timeline (item signal mark)."
+    },
+    "item-signal-mark-fg": {
+      "$type": "color",
+      "$value": "{intent.signal-text}",
+      "$description": "Text and icon colour of the timeline (item signal mark)."
+    },
+    "item-warn-mark-bg": {
+      "$type": "color",
+      "$value": "{intent.warn-wash}",
+      "$description": "Background of the timeline (item warn mark)."
+    },
+    "item-warn-mark-fg": {
+      "$type": "color",
+      "$value": "{intent.warn-text}",
+      "$description": "Text and icon colour of the timeline (item warn mark)."
+    },
+    "mark-bg": {
+      "$type": "color",
+      "$value": "{bg.sunken}",
+      "$description": "Background of the timeline (mark)."
+    },
+    "mark-border": {
+      "$type": "color",
+      "$value": "{border.default}",
+      "$description": "Edge colour of the timeline (mark)."
+    },
+    "mark-fg": {
+      "$type": "color",
+      "$value": "{fg.muted}",
+      "$description": "Text and icon colour of the timeline (mark)."
+    },
+    "title-fg": {
+      "$type": "color",
+      "$value": "{fg.default}",
+      "$description": "Text and icon colour of the timeline (title)."
+    }
+  },
+  "toast": {
+    "bad-rail": {
+      "$type": "color",
+      "$value": "{fg.inverse}",
+      "$description": "Rail on the start edge of a toast that reports an error."
+    },
+    "bad-shadow": {
+      "$type": "shadow",
+      "$value": "{shadow.overlay}",
+      "$description": "Shadow of the toast (bad)."
+    },
+    "bg": {
+      "$type": "color",
+      "$value": "{bg.inverse}",
+      "$description": "Background of the toast."
+    },
+    "btn-quiet-border-hover": {
+      "$type": "color",
+      "$value": "{fg.inverse}",
+      "$description": "Edge colour of the toast (btn quiet), on hover."
+    },
+    "btn-quiet-fg-hover": {
+      "$type": "color",
+      "$value": "{fg.inverse}",
+      "$description": "Text and icon colour of the toast (btn quiet), on hover."
+    },
+    "fg": {
+      "$type": "color",
+      "$value": "{fg.inverse}",
+      "$description": "Text and icon colour of the toast."
+    },
+    "focus-ring": {
+      "$type": "color",
+      "$value": "{fg.inverse}",
+      "$description": "Focus ring inside a toast, where the page's ring would have no contrast on the inverse surface."
+    },
+    "rest-bg": {
+      "$type": "color",
+      "$value": "{fg.inverse}",
+      "$description": "Background of the toast (rest)."
+    },
+    "shadow": {
+      "$type": "shadow",
+      "$value": "{shadow.overlay}",
+      "$description": "Shadow of the toast."
+    },
+    "undo-fg": {
+      "$type": "color",
+      "$value": "{fg.inverse}",
+      "$description": "Text and icon colour of the toast (undo)."
+    }
+  },
+  "tools": {
+    "sep-bg": {
+      "$type": "color",
+      "$value": "{border.default}",
+      "$description": "Background of the tool group (sep)."
+    }
+  },
+  "tooltip": {
+    "bg": {
+      "$type": "color",
+      "$value": "{bg.inverse}",
+      "$description": "Background of the tooltip."
+    },
+    "fg": {
+      "$type": "color",
+      "$value": "{fg.inverse}",
+      "$description": "Text and icon colour of the tooltip."
+    }
+  },
+  "treemap": {
+    "bg": {
+      "$type": "color",
+      "$value": "{bg.sunken}",
+      "$description": "Background of the treemap."
+    },
+    "cell-bg-hover": {
+      "$type": "color",
+      "$value": "{bg.hover}",
+      "$description": "Background of the treemap (cell), on hover."
+    },
+    "cell-bg-pressed": {
+      "$type": "color",
+      "$value": "{bg.pressed}",
+      "$description": "Background of the treemap (cell), while pressed."
+    },
+    "cell-border": {
+      "$type": "color",
+      "$value": "{bg.ground}",
+      "$description": "Hairline of page ground between treemap cells."
+    },
+    "cell-border-focus": {
+      "$type": "color",
+      "$value": "{bg.ground}",
+      "$description": "Band of page ground inside the focus ring of a treemap cell, so the ring is measured against the ground."
+    },
+    "cell-border-selected": {
+      "$type": "color",
+      "$value": "{bg.ground}",
+      "$description": "Band of page ground inside the selection ring of a treemap cell."
+    },
+    "cell-fg": {
+      "$type": "color",
+      "$value": "{fg.default}",
+      "$description": "Text and icon colour of the treemap (cell)."
+    },
+    "cell-ring-selected": {
+      "$type": "color",
+      "$value": "{fg.default}",
+      "$description": "Ring around a selected treemap cell; its fill can be any colour."
+    },
+    "cell-unmeasured-bg": {
+      "$type": "color",
+      "$value": "{bg.raised}",
+      "$description": "Background of the treemap (cell unmeasured)."
+    },
+    "cell-unmeasured-border": {
+      "$type": "color",
+      "$value": "{bg.ground}",
+      "$description": "Edge colour of the treemap (cell unmeasured)."
+    },
+    "cell-unmeasured-value-fg": {
+      "$type": "color",
+      "$value": "{fg.secondary}",
+      "$description": "Text and icon colour of the treemap (cell unmeasured value)."
+    },
+    "sub-fg": {
+      "$type": "color",
+      "$value": "{fg.secondary}",
+      "$description": "Text and icon colour of the treemap (sub)."
+    }
+  }
+}

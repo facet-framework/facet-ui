@@ -1,0 +1,91 @@
+schema_version: "0.1"
+id: design-system/conformance/lint-design-usage
+lifecycle: active
+intent:
+  summary: Check application source for design values and APIs that should use current FACET roles and components.
+  decision_records: [docs/adr/0001-facet-design-system.md]
+contract:
+  scenarios:
+    - id: report-css-violations
+      statement: |
+        Given a stylesheet with raw design values, primitive references, reserved declarations or deprecated token names
+        When the developer lints the stylesheet with the FACET Stylelint config
+        Then Stylelint reports each violation covered by an enabled rule
+    - id: report-physical-directions
+      statement: |
+        Given a stylesheet with a physical left or right property or alignment keyword
+        When the developer lints the stylesheet with the FACET Stylelint config
+        Then Stylelint reports the declaration
+    - id: allow-physical-coordinates
+      statement: |
+        Given a physical chart coordinate and a raw layer value on the same line
+        And a Stylelint disable comment naming only the physical direction rule
+        When the developer lints the stylesheet with the FACET Stylelint config
+        Then Stylelint reports only the layer violation
+    - id: report-inline-colours
+      statement: |
+        Given JSX with a literal colour in a style object or colour prop
+        When the developer lints the file with the recommended FACET ESLint config
+        Then ESLint reports the inline colour
+    - id: report-deprecated-api
+      statement: |
+        Given an application using a deprecated FACET component import or JSX prop
+        And the application provides the FACET UI deprecation manifest
+        When the developer lints the application with the recommended FACET ESLint config
+        Then ESLint reports the deprecated component or prop
+    - id: warn-when-deprecation-manifest-is-unavailable
+      statement: |
+        Given files that use a FACET UI version without the deprecation manifest and contain inline colours
+        When the developer lints those files with the recommended FACET ESLint config in one process
+        Then ESLint skips the deprecation checks and reports the inline colours
+        And the plugin emits one warning about the unavailable manifest
+    - id: allow-zero-duration
+      statement: |
+        Given a stylesheet with durations of 0s and 0ms
+        When the developer lints it with the FACET raw duration rule
+        Then the rule accepts those durations
+    - id: suppress-one-css-rule
+      statement: |
+        Given a line with both a raw colour and a raw layer value
+        And a Stylelint disable comment naming only the colour rule for that line
+        When the developer lints the stylesheet with the FACET Stylelint config
+        Then Stylelint reports the layer violation
+verification:
+  unit_tests:
+    - id: "packages/stylelint-config/test/rules.test.mjs::accepts role values and reports CSS violations"
+      proves: [report-css-violations, allow-zero-duration, report-physical-directions]
+    - id: "packages/stylelint-config/test/rules.test.mjs::a documented Stylelint disable comment escapes only the named rule"
+      proves: [suppress-one-css-rule]
+    - id: "packages/stylelint-config/test/rules.test.mjs::a physical coordinate can use the standard Stylelint escape"
+      proves: [allow-physical-coordinates]
+    - id: "packages/eslint-plugin/test/rules.test.mjs::no-inline-color"
+      proves: [report-inline-colours]
+    - id: "packages/eslint-plugin/test/rules.test.mjs::no-deprecated-component"
+      proves: [report-deprecated-api]
+    - id: "packages/eslint-plugin/test/rules.test.mjs::no-deprecated-prop"
+      proves: [report-deprecated-api]
+    - id: "packages/eslint-plugin/test/rules.test.mjs::warns once and keeps linting when an older UI package lacks the manifest"
+      proves: [warn-when-deprecation-manifest-is-unavailable]
+  integration_tests:
+    - id: scripts/test-packed.mjs
+      proves: [report-css-violations, report-inline-colours, report-deprecated-api]
+knowledge:
+  prerequisite_knowledge:
+    question: What must the application install?
+    answer: Use Stylelint 16 for CSS and ESLint 9 with the existing parser setup for JSX or TypeScript. Install the lint packages alongside the FACET release used by the application.
+  not_for:
+    question: Which values need a different check?
+    answer: Lint checks source. Colours and props known only at runtime need a separate check.
+  discoverability:
+    question: Where do developers enable the checks?
+    answer: Extend the Stylelint config and add the recommended FACET ESLint config to the application's flat config.
+  common_pitfalls:
+    question: Which stylesheets should the application pass to Stylelint?
+    answer: Pass application source stylesheets and exclude generated token output.
+  success_signal:
+    question: How do developers see the result?
+    answer: Violations carry a rule ID and a source location in the lint output.
+lineage:
+  owner:
+    team: facet-ui
+  created_at: "2026-11-29"

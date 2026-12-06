@@ -1,0 +1,80 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/resolver.json",
+  "version": "2025.10",
+  "sets": {
+    "common": {
+      "sources": [
+        {
+          "$ref": "primitives.tokens.json"
+        },
+        {
+          "$ref": "roles/foundation.tokens.json"
+        },
+        {
+          "$ref": "internal/foundation.tokens.json"
+        },
+        {
+          "$ref": "internal/classic.tokens.json"
+        },
+        {
+          "$ref": "internal/component-geometry.tokens.json"
+        },
+        {
+          "$ref": "internal/component.tokens.json"
+        }
+      ]
+    }
+  },
+  "modifiers": {
+    "theme-mode": {
+      "default": "facet-dark",
+      "contexts": {
+        "facet-dark": [
+          {
+            "$ref": "roles/facet-dark.tokens.json"
+          },
+          {
+            "$ref": "internal/facet-dark.tokens.json"
+          },
+          {
+            "$ref": "internal/chart.tokens.json"
+          },
+          {
+            "$ref": "internal/state.tokens.json"
+          },
+          {
+            "$ref": "internal/component-color.tokens.json"
+          },
+          {
+            "$ref": "internal/classic-dark.tokens.json"
+          }
+        ],
+        "facet-light": [
+          {
+            "$ref": "roles/facet-light.tokens.json"
+          },
+          {
+            "$ref": "internal/facet-light.tokens.json"
+          },
+          {
+            "$ref": "internal/chart.tokens.json"
+          },
+          {
+            "$ref": "internal/state.tokens.json"
+          },
+          {
+            "$ref": "internal/component-color.tokens.json"
+          }
+        ]
+      }
+    }
+  },
+  "resolutionOrder": [
+    {
+      "$ref": "#/sets/common"
+    },
+    {
+      "$ref": "#/modifiers/theme-mode"
+    }
+  ]
+}

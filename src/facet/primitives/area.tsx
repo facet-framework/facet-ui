@@ -1,4 +1,9 @@
+import { deprecatedProp, useControllableValue } from "../../component-state";
 import {
+  forwardRef,
+  type Ref,
+  type ReactElement,
+  type RefAttributes,
   Fragment,
   useCallback,
   useId,
@@ -10,6 +15,7 @@ import {
   type MouseEvent,
   type ReactNode,
 } from "react";
+import { type DomProps } from "../../component-dom";
 import { reducedMotion } from "../shell/motion";
 import { tabId } from "./controls";
 
@@ -19,7 +25,7 @@ const cx = (...parts: (string | false | null | undefined)[]) => parts.filter(Boo
 export type AreaTab<V extends string = string> = {
   value: V;
   label: ReactNode;
-  /** Link target with `kind="pages"`. */
+  /** Link target with `variant="pages"`. */
   href?: string;
   /** A count after the label. */
   count?: ReactNode;
@@ -27,7 +33,7 @@ export type AreaTab<V extends string = string> = {
   group?: string;
 };
 
-export type AreaBarProps<V extends string = string> = {
+export type AreaBarProps<V extends string = string> = DomProps & {
   /** The area's title; also the accessible name of the tab bar. */
   title: ReactNode;
   /** One line beside the title: a state, a count, a time. Announced politely when it changes. */
@@ -36,16 +42,21 @@ export type AreaBarProps<V extends string = string> = {
    * `pages` (the default): links between pages, the current one with `aria-current="page"`.
    * `tabs`: an in-page tablist with one tab stop and arrow keys; pair it with `TabPanel`.
    */
+  variant?: "pages" | "tabs";
+  /** @deprecated Use variant. */
   kind?: "pages" | "tabs";
-  /** The active tab; the only truth. A press only reports `onChange`. */
-  value: V;
+  /** The active tab when controlled. */
+  value?: V;
+  defaultValue?: V;
+  onValueChange?: (value: V) => void;
   tabs: AreaTab<V>[];
+  /** @deprecated Use onValueChange. */
   onChange?: (value: V) => void;
   /** The area's one primary action, e.g. a `Button`. */
   action?: ReactNode;
   /** Only the tab bar; the title stays as its accessible name, visually hidden. */
   compact?: boolean;
-  /** Id of the panel below, for `aria-controls` with `kind="tabs"`. */
+  /** Id of the panel below, for `aria-controls` with `variant="tabs"`. */
   panelId?: string;
   /** Prefix of the tab ids (`tabId(idPrefix, value)`); generated when absent. */
   idPrefix?: string;
@@ -83,43 +94,84 @@ function remember(area: string, value: string): void {
  * fades the edge that hides tabs. Nothing waits for a running transition and nothing turns
  * pointer events off; every press starts the next change at once.
  */
-export function AreaBar<V extends string = string>({
-  title,
-  meta,
-  kind = "pages",
-  value,
-  tabs,
-  onChange,
-  action,
-  compact,
-  panelId,
-  idPrefix,
-  area,
-}: AreaBarProps<V>) {
+export const AreaBar = forwardRef(AreaBarRender) as <V extends string = string>(
+  props: AreaBarProps<V> & RefAttributes<HTMLDivElement>,
+) => ReactElement | null;
+
+function AreaBarRender<V extends string = string>(
+  {
+    title,
+    meta,
+    variant,
+    kind: legacyKind,
+    value: givenValue,
+    defaultValue,
+    onValueChange,
+    tabs,
+    onChange,
+    action,
+    compact,
+    panelId,
+    idPrefix,
+    area,
+    className,
+    ...rest
+  }: AreaBarProps<V>,
+  forwardedRef: Ref<HTMLDivElement>,
+) {
+  const notify = deprecatedProp("AreaBar", "onChange", "onValueChange", onValueChange, onChange);
+  const [selection, setValue] = useControllableValue<V>(
+    givenValue,
+    defaultValue ?? tabs[0]?.value,
+    notify,
+  );
+  const value = selection ?? tabs[0]?.value;
+  const kind = deprecatedProp("AreaBar", "kind", "variant", variant, legacyKind) ?? "pages";
   const generated = useId();
   const prefix = idPrefix ?? generated;
   const titleId = `${prefix}-title`;
   const inPage = kind === "tabs";
   const barRef = useRef<HTMLDivElement & HTMLElement>(null);
-  const [indicator, setIndicator] = useState<Indicator | null>(null);
+  const [indicator, setIndicatorState] = useState<Indicator | null>(null);
+  // The effect below runs for every new `tabs` array, usually one written inline. An unchanged
+  // indicator is not set again, so the bar renders once per render of its parent.
+  const placed = useRef<Indicator | null>(null);
+  const setIndicator = useCallback((next: Indicator) => {
+    const old = placed.current;
+    if (old && old.x === next.x && old.width === next.width && old.glide === next.glide) return;
+    placed.current = next;
+    setIndicatorState(next);
+  }, []);
   const [edges, setEdges] = useState({ start: false, end: false });
+  // Compared here, not in an updater: React may render once more before it drops an update
+  // whose updater returns the old state, and this runs after every render of the bar.
+  const edgesSeen = useRef(edges);
   const measured = useRef(false);
+  const remembered = useRef<string | null>(null);
 
   const measureEdges = useCallback(() => {
     const bar = barRef.current;
     if (!bar) return;
-    const start = bar.scrollLeft > 2;
-    const end = bar.scrollLeft + bar.clientWidth < bar.scrollWidth - 2;
-    setEdges((old) => (old.start === start && old.end === end ? old : { start, end }));
+    const scrolled = bar.matches(":dir(rtl)") ? -bar.scrollLeft : bar.scrollLeft;
+    const start = scrolled > 2;
+    const end = scrolled + bar.clientWidth < bar.scrollWidth - 2;
+    const old = edgesSeen.current;
+    if (old.start === start && old.end === end) return;
+    edgesSeen.current = { start, end };
+    setEdges(edgesSeen.current);
   }, []);
 
   useLayoutEffect(() => {
     const bar = barRef.current;
+    if (value === undefined) return undefined;
     const target = document.getElementById(tabId(prefix, value));
     if (!bar || !target) return undefined;
     const reduced = reducedMotion();
+    const rtl = bar.matches(":dir(rtl)");
+    const inlineOffset = (tab: HTMLElement) =>
+      rtl ? bar.clientWidth - tab.offsetLeft - tab.offsetWidth : tab.offsetLeft;
     const to = {
-      x: target.offsetLeft,
+      x: inlineOffset(target),
       width: target.offsetWidth,
       glide: measured.current && !reduced,
     };
@@ -128,41 +180,49 @@ export function AreaBar<V extends string = string>({
     const from =
       last && last !== value && !reduced ? document.getElementById(tabId(prefix, last)) : null;
     if (from) {
-      setIndicator({ x: from.offsetLeft, width: from.offsetWidth, glide: false });
+      setIndicator({ x: inlineOffset(from), width: from.offsetWidth, glide: false });
       frame = window.requestAnimationFrame(() => setIndicator({ ...to, glide: true }));
     } else {
       setIndicator(to);
     }
-    if (area) remember(area, value);
+    const key = area ? `${area}\u0000${value}` : null;
+    if (area && remembered.current !== key) {
+      remember(area, value);
+      remembered.current = key;
+    }
     // The active tab scrolls into view: at once on mount, smoothly afterwards.
     const margin = 32;
-    const left = target.offsetLeft;
-    const right = left + target.offsetWidth;
+    const scrolled = rtl ? -bar.scrollLeft : bar.scrollLeft;
+    const start = to.x;
+    const end = start + to.width;
     let x: number | null = null;
-    if (left - margin < bar.scrollLeft) x = Math.max(0, left - margin);
-    else if (right + margin > bar.scrollLeft + bar.clientWidth)
-      x = right + margin - bar.clientWidth;
+    if (start - margin < scrolled) x = Math.max(0, start - margin);
+    else if (end + margin > scrolled + bar.clientWidth) x = end + margin - bar.clientWidth;
     if (x !== null && typeof bar.scrollTo === "function") {
-      bar.scrollTo({ left: x, behavior: measured.current && !reduced ? "smooth" : "auto" });
+      bar.scrollTo({
+        left: rtl ? -x : x,
+        behavior: measured.current && !reduced ? "smooth" : "auto",
+      });
     }
     measured.current = true;
     measureEdges();
     return () => window.cancelAnimationFrame(frame);
-  }, [value, tabs, prefix, area, measureEdges]);
+  }, [value, tabs, prefix, area, measureEdges, setIndicator]);
 
   const select = (next: V, e: MouseEvent<HTMLElement>) => {
     const tab = tabs.find((t) => t.value === next);
     if (inPage || !tab?.href) e.preventDefault();
-    if (next !== value) onChange?.(next);
+    if (next !== value) setValue(next);
   };
 
   const onKeyDown = (e: KeyboardEvent<HTMLElement>) => {
     const n = tabs.length;
     const at = tabs.findIndex((t) => t.value === value);
+    const rtl = e.currentTarget.matches(":dir(rtl)");
     const to =
-      e.key === "ArrowRight"
+      e.key === (rtl ? "ArrowLeft" : "ArrowRight")
         ? (at + 1) % n
-        : e.key === "ArrowLeft"
+        : e.key === (rtl ? "ArrowRight" : "ArrowLeft")
           ? (at - 1 + n) % n
           : e.key === "Home"
             ? 0
@@ -172,7 +232,7 @@ export function AreaBar<V extends string = string>({
     if (to < 0 || !n) return;
     e.preventDefault();
     const next = tabs[to].value;
-    if (next !== value) onChange?.(next);
+    if (next !== value) setValue(next);
     document.getElementById(tabId(prefix, next))?.focus();
   };
 
@@ -250,7 +310,11 @@ export function AreaBar<V extends string = string>({
   };
 
   return (
-    <div className={cx("t-area-bar", compact && "t-area-bar--compact")}>
+    <div
+      ref={forwardedRef}
+      className={cx("t-area-bar", compact && "t-area-bar--compact", className)}
+      {...rest}
+    >
       {compact ? (
         <span id={titleId} className="t-sr-only">
           {title}
@@ -280,7 +344,7 @@ export function AreaBar<V extends string = string>({
   );
 }
 
-export type TabPanelProps = {
+export type TabPanelProps = DomProps & {
   /** Element id; the bar's or tabs' `panelId` points here. */
   id?: string;
   /** The active tab. A new value mounts fresh content and restarts the entry transition. */
@@ -296,15 +360,22 @@ export type TabPanelProps = {
  * change of `tabKey` mounts a fresh element, so a second press during a running change is
  * never queued and never swallowed.
  */
-export function TabPanel({ id, tabKey, labelledBy, children, className }: TabPanelProps) {
+export const TabPanel = forwardRef(TabPanelRender);
+
+function TabPanelRender(
+  { id, tabKey, labelledBy, children, className, ...rest }: TabPanelProps,
+  forwardedRef: Ref<HTMLDivElement>,
+) {
   return (
     <div
+      ref={forwardedRef}
       key={tabKey}
       id={id}
       className={cx("t-tab-panel", className)}
       role={labelledBy ? "tabpanel" : undefined}
       aria-labelledby={labelledBy}
       data-tab={tabKey}
+      {...rest}
     >
       {children}
     </div>

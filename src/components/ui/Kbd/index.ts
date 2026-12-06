@@ -1,8 +1,4 @@
-import Kbd from "./Kbd";
-import { withKbdLogic } from "./Kbd.hoc";
+import { KbdControl } from "./Kbd";
 
-export default withKbdLogic(Kbd);
-
+export default KbdControl;
 export * from "./Kbd";
-export * from "./Kbd.hoc";
-export { Kbd };

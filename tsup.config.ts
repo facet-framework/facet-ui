@@ -1,4 +1,5 @@
-import { copyFileSync, readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { defineConfig } from "tsup";
 
@@ -24,14 +25,20 @@ export default defineConfig({
   external: ["react", "react-dom", "react-dom/client"],
   // Flatten the design system stylesheet into dist/styles.css.
   onSuccess: async () => {
-    copyFileSync("src/design-system/tokens.css", "dist/tokens.css");
+    const classic = inlineImports("src/design-system/tokens.css");
+    const facet = inlineImports("src/facet/styles/tokens.css");
+    writeFileSync("dist/tokens.css", `${facet}\n${classic}`);
     writeFileSync("dist/styles.css", inlineImports("src/facet/styles/index.css"));
   },
 });
 
-/** Resolve relative `@import "./x.css";` lines recursively into one stylesheet. */
+const resolvePackage = createRequire(join(process.cwd(), "package.json")).resolve;
+
+/** Flatten the stylesheet so consumers can load it without a package-aware CSS loader. */
 function inlineImports(file: string): string {
-  return readFileSync(file, "utf8").replace(/^@import "(\.[^"]+)";$/gm, (_, rel: string) =>
-    inlineImports(join(dirname(file), rel)),
+  return readFileSync(file, "utf8").replace(/^@import "([^"]+)";$/gm, (_, specifier: string) =>
+    inlineImports(
+      specifier.startsWith(".") ? join(dirname(file), specifier) : resolvePackage(specifier),
+    ),
   );
 }

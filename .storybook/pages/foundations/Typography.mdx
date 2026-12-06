@@ -1,0 +1,89 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Text } from "../../../src/facet";
+import { DoDont } from "../../blocks/DoDont";
+import { FontScale, TypeScale } from "../../blocks/foundations";
+import { IndexList } from "../../blocks/IndexList";
+
+<Meta title="Foundations/Typography" />
+
+# Typography
+
+Seven type roles set all text, from 12 to 64 px. A component picks a role class and never writes a
+font size.
+
+## The scale
+
+A role is a class, `t-text-body`, and two tokens, `--t-text-body-size` and `--t-text-body-line`.
+The class adds the weight, the tracking and the figures. Sizes are in rem, so text follows the
+reader's font size.
+
+<TypeScale />
+
+## Families and weights
+
+<FontScale />
+
+## When to use which
+
+- `meta` labels and annotates; `base` sets controls, lists and the chrome; `body` is for reading.
+- `heading` and `title` structure a page; `display` and `figure` show one large number.
+- A label is `meta` in the medium weight, not a size of its own.
+- Mono is for identifiers, paths, field values and numbers only. `t-num` keeps digits aligned in a
+  column.
+- Focus mode moves `meta` and `base` up one step, to 14 and 16 px; `body` stays.
+
+## Do and don’t
+
+<DoDont
+  rule="Take a size from the scale"
+  why="A size between two roles is a step the reader cannot place."
+  do={{
+    caption: "Running text in the body role.",
+    render: () => <Text variant="body">Three records need a decision.</Text>,
+  }}
+  dont={{
+    caption: "A font size of 15 px, between base and body.",
+    render: () => <Text style={{ fontSize: "15px" }}>Three records need a decision.</Text>,
+  }}
+/>
+
+<DoDont
+  rule="Mono for identifiers, not for sentences"
+  why="Mono says: copy me exactly. A sentence in mono reads slower and looks like code."
+  do={{
+    caption: "The path is mono, the sentence is not.",
+    render: () => (
+      <Text>
+        Moved to <Text mono>docs/adr/0007.md</Text>
+      </Text>
+    ),
+  }}
+  dont={{
+    caption: "The whole sentence in mono.",
+    render: () => <Text mono>Moved to docs/adr/0007.md</Text>,
+  }}
+/>
+
+## Rules
+
+- Do not use the shorthand `font`; it resets the tabular figures of a role.
+- Do not set a weight above medium; 600 and 700 carry no hierarchy that medium does not.
+- Use no more than five roles in one view.
+
+## Related
+
+<IndexList
+  label="Related"
+  items={[
+    {
+      title: "Text",
+      sub: "The component that sets a type role and a colour role.",
+      path: "?path=/docs/components-data-display-text--docs",
+    },
+    {
+      title: "Writing",
+      sub: "How the product speaks.",
+      path: "?path=/docs/introduction-writing--docs",
+    },
+  ]}
+/>

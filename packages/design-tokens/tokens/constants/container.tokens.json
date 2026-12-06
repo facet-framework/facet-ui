@@ -1,0 +1,21 @@
+{
+  "layout": {
+    "container": {
+      "small": {
+        "$type": "dimension",
+        "$value": "{ref.layout.480}",
+        "$description": "First width of the small container class; narrower containers are compact."
+      },
+      "medium": {
+        "$type": "dimension",
+        "$value": "{ref.breakpoint.768px}",
+        "$description": "First width of the medium container class."
+      },
+      "wide": {
+        "$type": "dimension",
+        "$value": "{ref.breakpoint.1024px}",
+        "$description": "First width of the wide container class."
+      }
+    }
+  }
+}

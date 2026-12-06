@@ -3,7 +3,8 @@ import StatValueWithLogic from ".";
 import Counter from "../Counter";
 
 const meta: Meta<typeof StatValueWithLogic> = {
-  title: "Atoms/StatValue",
+  title: "Deprecated/StatValue",
+  tags: ["deprecated"],
   component: StatValueWithLogic,
   parameters: {
     docs: {

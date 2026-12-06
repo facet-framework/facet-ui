@@ -1,59 +1,52 @@
-import type { CSSProperties, KeyboardEvent, ReactNode } from "react";
+import { forwardRef, type CSSProperties, type ReactNode } from "react";
+import type { DomProps } from "../../../component-dom";
+import { Sheet } from "../../../facet/primitives/overlay";
+import { legacyLogic, warnClassic } from "../legacy";
 
-export type BlindProps = {
-  scrimStyle: CSSProperties;
-  panelStyle: CSSProperties;
+export type WithBlindProps = DomProps & {
   open: boolean;
-  /** Label of the region, e.g. "Detail: Quick add". */
+  /** Label of the region, e.g. "Detail: Quick add"; it is the panel's title. */
   label: string;
   children: ReactNode;
-  onScrimClick: () => void;
-  onKeyDown: (event: KeyboardEvent<HTMLDivElement>) => void;
-  panelRef?: (element: HTMLDivElement | null) => void;
+  /** Esc, the scrim and the close button go back exactly one level. */
+  onClose?: () => void;
+  /** Width of the blind; the sheet width role by default. */
+  width?: number | string;
+  style?: CSSProperties;
   "data-testid"?: string;
 };
 
+/** @deprecated Use `WithBlindProps`. */
+export type BlindProps = WithBlindProps;
+
 /**
- * Detail — slides in from the right. Mechanic 9 · direction of origin: the
- * detail comes from the depth and goes back the same way.
+ * Detail from the inline end, drawn by the current `Sheet` with `side="right"`. The ref
+ * addresses the panel.
+ *
+ * @deprecated Use `Sheet` from `@facet-tools/ui` with `side="right"`.
  */
-export function Blind({
-  scrimStyle,
-  panelStyle,
-  open,
-  label,
-  children,
-  onScrimClick,
-  onKeyDown,
-  panelRef,
-  ...rest
-}: BlindProps) {
-  if (!open) return null;
-
-  // The scrim is a surface, not a control: clicking it is a convenience for
-  // the mouse, and the keyboard way to close is Esc on the dialog. A
-  // focusable scrim would be an extra stop before the dialog that can do
-  // nothing but what Esc already does. The click handler on the dialog itself
-  // only stops the event and operates nothing.
-  /* eslint-disable jsx-a11y/no-noninteractive-element-interactions */
+export const BlindControl = forwardRef<HTMLElement, WithBlindProps>(function BlindControl(
+  { open, label, children, onClose, width, style, ...rest },
+  ref,
+) {
+  warnClassic("BlindControl", 'Sheet side="right"');
   return (
-    <div style={scrimStyle} role="presentation" onClick={onScrimClick} data-in {...rest}>
-      <div
-        ref={panelRef}
-        style={panelStyle}
-        role="dialog"
-        aria-modal="true"
-        aria-label={label}
-        tabIndex={-1}
-        onClick={(event) => event.stopPropagation()}
-        onKeyDown={onKeyDown}
-        data-right
-      >
-        {children}
-      </div>
-    </div>
+    <Sheet
+      ref={ref}
+      side="right"
+      open={open}
+      title={label}
+      onOpenChange={onClose ? (next) => next || onClose() : undefined}
+      {...{ style: width != null ? { width, maxWidth: "100%", ...style } : style }}
+      {...rest}
+    >
+      {children}
+    </Sheet>
   );
-  /* eslint-enable jsx-a11y/no-noninteractive-element-interactions */
-}
+});
 
-export default Blind;
+/** @deprecated Use `Sheet` from `@facet-tools/ui` with `side="right"`. */
+export const Blind = BlindControl;
+
+/** @deprecated Use `Sheet` from `@facet-tools/ui` with `side="right"`. */
+export const withBlindLogic = legacyLogic("withBlindLogic", "BlindControl", BlindControl);

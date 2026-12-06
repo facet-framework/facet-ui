@@ -1,0 +1,305 @@
+/* FACET — layout: content widths, columns, container-driven rows and the page templates.
+
+   Everything here reads the width of the nearest size container, never the window. The
+   containers are the app (`.t-app`), the page (`.t-page`), the head of the shell, the
+   template roots, the panes of a split view and the cells of a grid. A query that finds no
+   nearer container reads the app. The thresholds are the container constants of the token
+   package (small 480, medium 768, wide 1024 px); custom properties cannot appear in a query,
+   so a test keeps these literals in step with the constants. */
+
+/* Containers ------------------------------------------------------------- */
+.t-container,
+.t-grid > * {
+  container-type: inline-size;
+}
+
+/* Content widths ---------------------------------------------------------- */
+.t-width-reading,
+.t-width-form,
+.t-width-table,
+.t-width-full {
+  width: 100%;
+  margin-inline: auto;
+}
+.t-width-reading,
+.t-page--reading {
+  max-width: var(--t-layout-width-reading);
+}
+.t-width-form,
+.t-page--form {
+  max-width: var(--t-layout-width-text);
+}
+.t-width-table,
+.t-page--table {
+  max-width: var(--t-layout-width-max);
+}
+.t-width-full,
+.t-page--full {
+  max-width: var(--t-layout-width-max);
+}
+
+/* Columns ----------------------------------------------------------------- */
+.t-cols,
+.t-cols-2,
+.t-cols-main-side {
+  display: grid;
+  gap: var(--t-cols-gap);
+  grid-template-columns: minmax(0, 1fr);
+}
+.t-cols--main-side,
+.t-cols--side-main,
+.t-cols-main-side {
+  align-items: start;
+}
+@container (min-width: 768px) {
+  .t-cols--two,
+  .t-cols--three,
+  .t-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--t-cols-wide-gap);
+  }
+}
+@container (min-width: 1024px) {
+  .t-cols--three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .t-cols--main-side,
+  .t-cols-main-side {
+    grid-template-columns: minmax(0, 1fr) minmax(
+        var(--t-cols-main-side-column-width),
+        var(--t-cols-main-side-column-width-limit)
+      );
+    gap: var(--t-cols-main-side-gap);
+  }
+  .t-cols--side-main {
+    grid-template-columns:
+      minmax(var(--t-cols-main-side-column-width), var(--t-cols-main-side-column-width-limit))
+      minmax(0, 1fr);
+    gap: var(--t-cols-side-main-gap);
+  }
+}
+
+/* Lists -------------------------------------------------------------------- */
+/* In a narrow container the trailing part of a row drops under the text. */
+@container (max-width: 479px) {
+  .t-list-row {
+    grid-template-columns: auto minmax(0, 1fr);
+    row-gap: var(--t-list-row-row-gap);
+  }
+  .t-list-row > :last-child:not(:empty) {
+    grid-column: 2;
+  }
+  .t-list-row:has(> :first-child:empty) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .t-list-row:has(> :first-child:empty) > :last-child:not(:empty) {
+    grid-column: 1;
+  }
+}
+
+/* Cards in a narrow cell keep their figures readable. */
+@container (max-width: 479px) {
+  .t-metric__value {
+    font-size: var(--t-text-heading-size);
+  }
+}
+
+/* Split view: a list beside a detail, one pane at a time when narrow --------- */
+.t-split {
+  container: t-split / inline-size;
+  min-width: 0;
+}
+.t-split__panes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--t-split-panes-gap);
+  align-items: start;
+}
+.t-split__list {
+  container-type: inline-size;
+  min-width: 0;
+}
+.t-split__detail {
+  /* The detail is a column of sections, spaced as sections are on a page. */
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-split-detail-gap);
+  min-width: 0;
+}
+.t-split[data-pane="list"] .t-split__detail,
+.t-split[data-pane="detail"] .t-split__list {
+  display: none;
+}
+.t-split__back {
+  align-self: flex-start;
+  /* The way back belongs to the heading under it, closer than the next section. */
+  margin-block-end: calc(var(--t-split-back-gap) - var(--t-split-detail-gap));
+}
+@container (min-width: 768px) {
+  .t-split__panes {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: var(--t-split-panes-wide-gap);
+  }
+  .t-split[data-pane] .t-split__list,
+  .t-split[data-pane] .t-split__detail {
+    display: flex;
+    flex-direction: column;
+  }
+  .t-split__back {
+    display: none;
+  }
+}
+
+/* Overview ------------------------------------------------------------------- */
+.t-overview,
+.t-settings {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.t-overview {
+  gap: var(--t-overview-gap);
+}
+.t-settings {
+  gap: var(--t-settings-gap);
+}
+.t-overview__head {
+  /* The actions sit on the line of the heading, centred on it; the quiet line runs under the
+     heading. */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--t-overview-head-row-gap) var(--t-overview-head-column-gap);
+}
+.t-overview__title {
+  display: contents;
+}
+.t-overview__title > .t-h1 {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+}
+.t-overview__title > .t-meta {
+  grid-column: 1;
+  grid-row: 2;
+}
+.t-overview__actions {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--t-overview-actions-gap);
+}
+/* In a narrow container the actions move under the heading and its quiet line. */
+@container (max-width: 479px) {
+  .t-overview__head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .t-overview__actions {
+    grid-column: 1;
+    grid-row: 3;
+    justify-content: flex-start;
+    margin-block-start: var(--t-overview-actions-margin-block-start);
+  }
+}
+/* A template's heading takes the smaller size in a narrow container, as on a narrow window. */
+@container (max-width: 767px) {
+  .t-overview__head .t-h1,
+  .t-settings > .t-h1 {
+    font-size: var(--t-text-title-size);
+  }
+}
+.t-overview__main,
+.t-overview__aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-overview-gap);
+  min-width: 0;
+}
+
+/* Settings -------------------------------------------------------------------- */
+/* The section list is a narrow column; the open section starts beside it, not centred in the
+   free width. */
+@container (min-width: 768px) {
+  .t-settings .t-split__panes {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  }
+}
+.t-settings .t-split__detail > .t-width-form {
+  margin-inline: 0;
+}
+/* A narrow container shows the open section with its way back; the page heading gives way to
+   it. */
+@container (max-width: 767px) {
+  .t-settings[data-open] > .t-h1 {
+    display: none;
+  }
+}
+
+/* Beside the open section the list stays in view while a long section scrolls. It is never
+   taller than the viewport below the bars, so a long list scrolls on its own and its last rows
+   stay reachable. */
+@container (min-width: 768px) {
+  .t-settings .t-split__list {
+    position: sticky;
+    inset-block-start: var(--t-layout-chrome-height);
+    max-block-size: calc(100dvh - var(--t-layout-chrome-height, 0px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    /* A scrolling box clips what is drawn outside it: the gutter keeps the card's shadow, and
+       the negative margin keeps the list where it stood. */
+    padding: var(--t-size-rule) var(--t-size-rule) calc(2 * var(--t-size-rule));
+    margin: calc(-1 * var(--t-size-rule)) calc(-1 * var(--t-size-rule)) 0;
+  }
+}
+
+/* The section list: each row keeps its badge, its dot and its chevron at its end, also in a
+   narrow column. The chevron shows only where the layout shows one pane, as the way into the
+   section. */
+.t-settings-nav .t-list-row:not(:has(> :first-child:empty)) {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+.t-settings-nav .t-list-row:has(> :first-child:empty) {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.t-settings-nav .t-list-row > :last-child:not(:empty),
+.t-settings-nav .t-list-row:has(> :first-child:empty) > :last-child:not(:empty) {
+  grid-column: auto;
+}
+.t-settings-nav__open {
+  display: none;
+}
+@container t-split (max-width: 767px) {
+  .t-settings-nav__open {
+    display: inline-flex;
+  }
+}
+
+/* A setting: label and description at the start, the control at the end; in a narrow container
+   the control drops under the label (the list row's own rule). */
+.t-setting-row__control {
+  justify-content: flex-end;
+}
+@container (max-width: 479px) {
+  .t-setting-row__control {
+    justify-content: flex-start;
+  }
+}
+/* The alert region is in the tree from the start, so a message put into it is announced; empty,
+   it takes no place in the column. */
+.t-setting-row__error:empty {
+  position: absolute;
+}
+.t-setting-row.t-setting-row--stacked:has(> :first-child:empty) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.t-setting-row--stacked > .t-setting-row__control {
+  grid-column: 1;
+  justify-content: stretch;
+}
+.t-setting-row--stacked > .t-setting-row__control > * {
+  flex: 1 1 auto;
+}

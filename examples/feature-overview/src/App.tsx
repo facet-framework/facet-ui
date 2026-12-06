@@ -213,7 +213,9 @@ export function App() {
           title={open?.title ?? ""}
           meta={open?.id}
           width={520}
-          onClose={() => setOpen(null)}
+          onOpenChange={(nextOpen) => {
+            if (!nextOpen) setOpen(null);
+          }}
         >
           {open ? <RecordDetail record={open} /> : null}
         </Sheet>
@@ -290,8 +292,8 @@ export function App() {
                     label="Verified scenarios by domain"
                     unit="%"
                     max={100}
-                    active={domain ?? undefined}
-                    onPick={(d) => setDomain(domain === d ? null : d)}
+                    value={domain}
+                    onValueChange={setDomain}
                     bars={domains.map((d) => {
                       const s = records.filter((r) => r.domain === d).flatMap((r) => r.scenarios);
                       const ok = s.filter((x) => x.verified).length;
@@ -313,10 +315,10 @@ export function App() {
                       active: life === l,
                       tone:
                         l === "active"
-                          ? "var(--t-ok)"
+                          ? "var(--t-intent-ok)"
                           : l === "planned"
-                            ? "var(--t-plan)"
-                            : "var(--t-faint)",
+                            ? "var(--t-intent-plan)"
+                            : "var(--t-fg-faint)",
                     }))}
                   />
                 </Stack>
@@ -389,7 +391,7 @@ export function App() {
               query={query}
               queryLabel="Find a feature"
               placeholder="Title, id or owner"
-              onQuery={setQuery}
+              onQueryChange={setQuery}
               facets={[
                 ...(["active", "planned", "deprecated"] as const).map((l) => ({
                   key: `life:${l}`,
@@ -420,9 +422,7 @@ export function App() {
                 rows={rows}
                 rowKey={(r) => r.id}
                 sort={sort}
-                onSort={(key) =>
-                  setSort((s) => ({ key, dir: s.key === key && s.dir === "asc" ? "desc" : "asc" }))
-                }
+                onSortChange={setSort}
                 onRowClick={setOpen}
                 selectedKey={open?.id}
               />
@@ -452,7 +452,7 @@ function RecordDetail({ record: r }: { record: FeatureRecord }) {
       <Section title="Scenarios" meta={`${verified(r)} of ${r.scenarios.length} verified`}>
         <Stack gap={2}>
           {r.scenarios.map((s, i) => (
-            <Surface key={i} level="sunken">
+            <Surface key={i} variant="sunken">
               <Row align="start" gap={3}>
                 <Icon
                   name={s.verified ? "check" : "clock"}

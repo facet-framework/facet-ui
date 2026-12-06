@@ -1,8 +1,4 @@
-import Counter from "./Counter";
-import { withCounterLogic } from "./Counter.hoc";
+import { CounterControl } from "./Counter";
 
-export default withCounterLogic(Counter);
-
+export default CounterControl;
 export * from "./Counter";
-export * from "./Counter.hoc";
-export { Counter };

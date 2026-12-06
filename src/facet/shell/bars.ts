@@ -5,7 +5,7 @@ import { useLayoutEffect, type RefObject } from "react";
  * custom property onto a host element, so that everything below the bar can
  * derive its offset from the real height rather than from a token.
  *
- * The tokens `--t-head-h` and `--t-nav-h` name the rows the bars are built
+ * The tokens `--t-size-bar-head` and `--t-size-bar-nav` name the rows the bars are built
  * from, not the bars: the borders add two pixels, the phone head has its own
  * height and no nav, and a strip pinned under the bars grows with every row
  * it holds. A sticky side rail at `top: 16px` and a section at

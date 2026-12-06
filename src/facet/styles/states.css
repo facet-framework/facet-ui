@@ -1,0 +1,1017 @@
+/*
+ * FACET — interaction states: hover, pressed, focus, selected, disabled, loading, invalid and
+ * read-only.
+ *
+ * Every component's states live here, the rules of one state together, so a state looks the
+ * same wherever it appears. Each component reads its state through its own state tokens
+ * (`--t-btn-bg-hover`), and every state token points at the state role named below (see the
+ * States foundation and docs/design-system/component-tokens.md):
+ *
+ * - hover and pressed: a wash (`--t-bg-hover`, `--t-bg-pressed`) laid over whatever the element
+ *   rests on, as a background image, so the rest fill stays underneath; quiet text steps up to
+ *   `--t-fg-default`. A selected item keeps the hover wash while it is pressed.
+ * - focus: one ring (`--t-focus-ring`, `--t-focus-ring-width`). Standalone controls draw it
+ *   outside at `--t-focus-ring-offset`; items that sit flush in a container that clips them
+ *   (rows, menu items, cells, bar items) draw it inside at `--t-focus-ring-inset`.
+ * - selected: the options of a segment, a chip, a page number and a tile are raised:
+ *   `--t-bg-raised`, `--t-shadow-raised` and `--t-fg-default`, without a ring; a pressed toggle
+ *   button takes `--t-bg-selected`, a hairline edge in `--t-intent-signal` and
+ *   `--t-fg-selected`; rows take `--t-bg-selected` and a bar on their start edge; bar items
+ *   (tabs, navigation) take `--t-fg-default` and an indicator line; data marks, whose fill can
+ *   be any colour, take a ring in `--t-fg-default`.
+ * - disabled: colour, never opacity: `--t-fg-disabled`, and `--t-bg-disabled` and
+ *   `--t-border-disabled` where the control has a fill and an outline at rest. No wash, no press.
+ * - loading (`aria-busy`): the control keeps its colours, focus and label; the spinner stands
+ *   before the label, in place of a leading icon.
+ * - invalid (`aria-invalid`): `--t-border-invalid`; the message is `--t-fg-invalid`.
+ * - read-only: the value stays in `--t-fg-default` and the outline drops to `--t-border-readonly`.
+ *
+ * Each rule groups its components with `:where()` under `:root`, so every state has the
+ * specificity of two classes: enough to win over the components' rest rules, low enough that
+ * forced-colors.css, which comes after, wins over it. `:root` rather than `.t-app`, because a
+ * component also renders under a `data-t-theme` root without `.t-app`, and the rest rules do not
+ * require `.t-app` either; states must reach every component the rest rules reach.
+ */
+
+/* Hover and pressed ------------------------------------------------------- */
+/* The washes are translucent tints; under forced colours they are transparent and the
+   system draws the state, so the rules apply only when colours are not forced. */
+@media (forced-colors: none) {
+  :root :where(.t-btn):where(:not(:disabled, [aria-disabled="true"], [aria-busy="true"])):hover,
+  :root
+    :where(.t-btn[aria-haspopup="menu"][aria-expanded="true"]):where(
+      :not([aria-pressed="true"], .t-btn--pressed)
+    ) {
+    background-image: linear-gradient(var(--t-btn-bg-hover), var(--t-btn-bg-hover));
+  }
+  :root
+    :where(button.t-chip):where(:not(:disabled, [aria-disabled="true"], [aria-busy="true"])):hover {
+    background-image: linear-gradient(var(--t-chip-bg-hover), var(--t-chip-bg-hover));
+  }
+  :root
+    :where(.t-segment__opt):where(
+      :not(:disabled, [aria-disabled="true"], [aria-busy="true"])
+    ):hover {
+    background-image: linear-gradient(var(--t-segment-opt-bg-hover), var(--t-segment-opt-bg-hover));
+  }
+  :root
+    :where(.t-pager__num):where(:not(:disabled, [aria-disabled="true"], [aria-busy="true"])):hover {
+    background-image: linear-gradient(var(--t-pager-num-bg-hover), var(--t-pager-num-bg-hover));
+  }
+  :root
+    :where(.t-crumbs > ol > li > a, .t-crumbs > ol > li > button):where(
+      :not(:disabled, [aria-disabled="true"], [aria-busy="true"])
+    ):hover {
+    background-image: linear-gradient(var(--t-crumbs-item-bg-hover), var(--t-crumbs-item-bg-hover));
+  }
+  :root
+    :where(.t-appbar__brand--home):where(
+      :not(:disabled, [aria-disabled="true"], [aria-busy="true"])
+    ):hover {
+    background-image: linear-gradient(
+      var(--t-appbar-brand-home-bg-hover),
+      var(--t-appbar-brand-home-bg-hover)
+    );
+  }
+  :root
+    :where(.t-appbar__command):where(
+      :not(:disabled, [aria-disabled="true"], [aria-busy="true"])
+    ):hover {
+    background-image: linear-gradient(
+      var(--t-appbar-command-bg-hover),
+      var(--t-appbar-command-bg-hover)
+    );
+  }
+  :root
+    :where(.t-more__tile):where(:not(:disabled, [aria-disabled="true"], [aria-busy="true"])):hover {
+    background-image: linear-gradient(var(--t-more-tile-bg-hover), var(--t-more-tile-bg-hover));
+  }
+  :root
+    :where(.t-interactive):where(
+      :not(:disabled, [aria-disabled="true"], [aria-busy="true"])
+    ):hover {
+    background-image: linear-gradient(
+      var(--t-surface-interactive-bg-hover),
+      var(--t-surface-interactive-bg-hover)
+    );
+  }
+  :root
+    :where(.t-list-row:not(.t-list-row--static)):where(
+      :not(:disabled, [aria-disabled="true"], [aria-busy="true"])
+    ):hover {
+    background-image: linear-gradient(var(--t-list-row-bg-hover), var(--t-list-row-bg-hover));
+  }
+  :root
+    :where(.t-table tbody tr):where(
+      :not(:disabled, [aria-disabled="true"], [aria-busy="true"])
+    ):hover {
+    background-image: linear-gradient(var(--t-table-row-bg-hover), var(--t-table-row-bg-hover));
+  }
+  :root
+    :where(.t-table th > button):where(
+      :not(:disabled, [aria-disabled="true"], [aria-busy="true"])
+    ):hover {
+    background-image: linear-gradient(var(--t-table-head-bg-hover), var(--t-table-head-bg-hover));
+  }
+  :root
+    :where(.t-menu-item):where(:not(:disabled, [aria-disabled="true"], [aria-busy="true"])):hover,
+  :root .t-menu-item[data-active="true"] {
+    background-image: linear-gradient(var(--t-menu-item-bg-hover), var(--t-menu-item-bg-hover));
+  }
+  :root
+    :where(.t-bars__row--pick):where(
+      :not(:disabled, [aria-disabled="true"], [aria-busy="true"])
+    ):hover {
+    background-image: linear-gradient(
+      var(--t-bars-row-pick-bg-hover),
+      var(--t-bars-row-pick-bg-hover)
+    );
+  }
+  :root :where(.t-tab):where(:not(:disabled, [aria-disabled="true"], [aria-busy="true"])):hover {
+    background-image: linear-gradient(var(--t-tab-bg-hover), var(--t-tab-bg-hover));
+  }
+  :root
+    :where(.t-nav__item):where(:not(:disabled, [aria-disabled="true"], [aria-busy="true"])):hover {
+    background-image: linear-gradient(var(--t-nav-item-bg-hover), var(--t-nav-item-bg-hover));
+  }
+  :root
+    :where(.t-area-bar__tab):where(
+      :not(:disabled, [aria-disabled="true"], [aria-busy="true"])
+    ):hover {
+    background-image: linear-gradient(
+      var(--t-area-bar-tab-bg-hover),
+      var(--t-area-bar-tab-bg-hover)
+    );
+  }
+  :root
+    :where(.t-tabbar__item):where(
+      :not(:disabled, [aria-disabled="true"], [aria-busy="true"])
+    ):hover {
+    background-image: linear-gradient(var(--t-tabbar-item-bg-hover), var(--t-tabbar-item-bg-hover));
+  }
+  :root
+    :where(button.t-treemap__cell):where(
+      :not(:disabled, [aria-disabled="true"], [aria-busy="true"])
+    ):hover {
+    background-image: linear-gradient(
+      var(--t-treemap-cell-bg-hover),
+      var(--t-treemap-cell-bg-hover)
+    );
+  }
+  :root
+    :where(.t-dist__seg):where(:not(:disabled, [aria-disabled="true"], [aria-busy="true"])):hover {
+    background-image: linear-gradient(var(--t-dist-seg-bg-hover), var(--t-dist-seg-bg-hover));
+  }
+  :root :where(.t-swatch):where(:not(:disabled, [aria-disabled="true"], [aria-busy="true"])):hover {
+    background-image: linear-gradient(var(--t-swatch-bg-hover), var(--t-swatch-bg-hover));
+  }
+  :root :where(.t-btn):where(:not(:disabled, [aria-disabled="true"], [aria-busy="true"])):active {
+    background-image: linear-gradient(var(--t-btn-bg-pressed), var(--t-btn-bg-pressed));
+  }
+  :root
+    :where(button.t-chip):where(
+      :not(:disabled, [aria-disabled="true"], [aria-busy="true"])
+    ):active {
+    background-image: linear-gradient(var(--t-chip-bg-pressed), var(--t-chip-bg-pressed));
+  }
+  :root
+    :where(.t-segment__opt):where(
+      :not(:disabled, [aria-disabled="true"], [aria-busy="true"])
+    ):active {
+    background-image: linear-gradient(
+      var(--t-segment-opt-bg-pressed),
+      var(--t-segment-opt-bg-pressed)
+    );
+  }
+  :root
+    :where(.t-pager__num):where(
+      :not(:disabled, [aria-disabled="true"], [aria-busy="true"])
+    ):active {
+    background-image: linear-gradient(var(--t-pager-num-bg-pressed), var(--t-pager-num-bg-pressed));
+  }
+  :root
+    :where(.t-crumbs > ol > li > a, .t-crumbs > ol > li > button):where(
+      :not(:disabled, [aria-disabled="true"], [aria-busy="true"])
+    ):active {
+    background-image: linear-gradient(
+      var(--t-crumbs-item-bg-pressed),
+      var(--t-crumbs-item-bg-pressed)
+    );
+  }
+  :root
+    :where(.t-appbar__brand--home):where(
+      :not(:disabled, [aria-disabled="true"], [aria-busy="true"])
+    ):active {
+    background-image: linear-gradient(
+      var(--t-appbar-brand-home-bg-pressed),
+      var(--t-appbar-brand-home-bg-pressed)
+    );
+  }
+  :root
+    :where(.t-appbar__command):where(
+      :not(:disabled, [aria-disabled="true"], [aria-busy="true"])
+    ):active {
+    background-image: linear-gradient(
+      var(--t-appbar-command-bg-pressed),
+      var(--t-appbar-command-bg-pressed)
+    );
+  }
+  :root
+    :where(.t-more__tile):where(
+      :not(:disabled, [aria-disabled="true"], [aria-busy="true"])
+    ):active {
+    background-image: linear-gradient(var(--t-more-tile-bg-pressed), var(--t-more-tile-bg-pressed));
+  }
+  :root
+    :where(.t-interactive):where(
+      :not(:disabled, [aria-disabled="true"], [aria-busy="true"])
+    ):active {
+    background-image: linear-gradient(
+      var(--t-surface-interactive-bg-pressed),
+      var(--t-surface-interactive-bg-pressed)
+    );
+  }
+  :root
+    :where(.t-list-row:not(.t-list-row--static)):where(
+      :not(:disabled, [aria-disabled="true"], [aria-busy="true"])
+    ):active {
+    background-image: linear-gradient(var(--t-list-row-bg-pressed), var(--t-list-row-bg-pressed));
+  }
+  :root
+    :where(.t-table tbody tr):where(
+      :not(:disabled, [aria-disabled="true"], [aria-busy="true"])
+    ):active {
+    background-image: linear-gradient(var(--t-table-row-bg-pressed), var(--t-table-row-bg-pressed));
+  }
+  :root
+    :where(.t-table th > button):where(
+      :not(:disabled, [aria-disabled="true"], [aria-busy="true"])
+    ):active {
+    background-image: linear-gradient(
+      var(--t-table-head-bg-pressed),
+      var(--t-table-head-bg-pressed)
+    );
+  }
+  :root
+    :where(.t-menu-item):where(:not(:disabled, [aria-disabled="true"], [aria-busy="true"])):active {
+    background-image: linear-gradient(var(--t-menu-item-bg-pressed), var(--t-menu-item-bg-pressed));
+  }
+  :root
+    :where(.t-bars__row--pick):where(
+      :not(:disabled, [aria-disabled="true"], [aria-busy="true"])
+    ):active {
+    background-image: linear-gradient(
+      var(--t-bars-row-pick-bg-pressed),
+      var(--t-bars-row-pick-bg-pressed)
+    );
+  }
+  :root :where(.t-tab):where(:not(:disabled, [aria-disabled="true"], [aria-busy="true"])):active {
+    background-image: linear-gradient(var(--t-tab-bg-pressed), var(--t-tab-bg-pressed));
+  }
+  :root
+    :where(.t-nav__item):where(:not(:disabled, [aria-disabled="true"], [aria-busy="true"])):active {
+    background-image: linear-gradient(var(--t-nav-item-bg-pressed), var(--t-nav-item-bg-pressed));
+  }
+  :root
+    :where(.t-area-bar__tab):where(
+      :not(:disabled, [aria-disabled="true"], [aria-busy="true"])
+    ):active {
+    background-image: linear-gradient(
+      var(--t-area-bar-tab-bg-pressed),
+      var(--t-area-bar-tab-bg-pressed)
+    );
+  }
+  :root
+    :where(.t-tabbar__item):where(
+      :not(:disabled, [aria-disabled="true"], [aria-busy="true"])
+    ):active {
+    background-image: linear-gradient(
+      var(--t-tabbar-item-bg-pressed),
+      var(--t-tabbar-item-bg-pressed)
+    );
+  }
+  :root
+    :where(button.t-treemap__cell):where(
+      :not(:disabled, [aria-disabled="true"], [aria-busy="true"])
+    ):active {
+    background-image: linear-gradient(
+      var(--t-treemap-cell-bg-pressed),
+      var(--t-treemap-cell-bg-pressed)
+    );
+  }
+  :root
+    :where(.t-dist__seg):where(:not(:disabled, [aria-disabled="true"], [aria-busy="true"])):active {
+    background-image: linear-gradient(var(--t-dist-seg-bg-pressed), var(--t-dist-seg-bg-pressed));
+  }
+  :root
+    :where(.t-swatch):where(:not(:disabled, [aria-disabled="true"], [aria-busy="true"])):active {
+    background-image: linear-gradient(var(--t-swatch-bg-pressed), var(--t-swatch-bg-pressed));
+  }
+  /* The pressed wash over the selected surface falls below the text contrast in some
+     palettes, so a selected item keeps the hover wash while it is pressed. */
+  :root
+    :where(.t-btn--pressed, .t-btn[aria-pressed="true"]):where(
+      :not(:disabled, [aria-disabled="true"])
+    ):active {
+    background-image: linear-gradient(
+      var(--t-btn-bg-selected-pressed),
+      var(--t-btn-bg-selected-pressed)
+    );
+  }
+  :root
+    :where(.t-chip[aria-pressed="true"], .t-chip[aria-checked="true"]):where(
+      :not(:disabled, [aria-disabled="true"])
+    ):active {
+    background-image: linear-gradient(
+      var(--t-chip-bg-selected-pressed),
+      var(--t-chip-bg-selected-pressed)
+    );
+  }
+  :root
+    :where(
+      .t-segment__opt[aria-checked="true"],
+      .t-segment__opt[aria-pressed="true"],
+      .t-segment__opt[aria-selected="true"]
+    ):where(:not(:disabled, [aria-disabled="true"])):active {
+    background-image: linear-gradient(
+      var(--t-segment-opt-bg-selected-pressed),
+      var(--t-segment-opt-bg-selected-pressed)
+    );
+  }
+  :root
+    :where(.t-pager__num[aria-current="page"]):where(
+      :not(:disabled, [aria-disabled="true"])
+    ):active {
+    background-image: linear-gradient(
+      var(--t-pager-num-bg-selected-pressed),
+      var(--t-pager-num-bg-selected-pressed)
+    );
+  }
+  :root
+    :where(.t-menu-item[aria-checked="true"], .t-menu-item[aria-current="true"]):where(
+      :not(:disabled, [aria-disabled="true"])
+    ):active {
+    background-image: linear-gradient(
+      var(--t-menu-item-bg-selected-pressed),
+      var(--t-menu-item-bg-selected-pressed)
+    );
+  }
+  :root
+    :where(.t-list-row[aria-current="true"], .t-list-row[aria-current="page"]):where(
+      :not(:disabled, [aria-disabled="true"])
+    ):active {
+    background-image: linear-gradient(
+      var(--t-list-row-bg-selected-pressed),
+      var(--t-list-row-bg-selected-pressed)
+    );
+  }
+  :root
+    :where(.t-table tbody tr[aria-selected="true"]):where(
+      :not(:disabled, [aria-disabled="true"])
+    ):active {
+    background-image: linear-gradient(
+      var(--t-table-row-bg-selected-pressed),
+      var(--t-table-row-bg-selected-pressed)
+    );
+  }
+  :root
+    :where(.t-bars__row--pick[aria-pressed="true"]):where(
+      :not(:disabled, [aria-disabled="true"])
+    ):active {
+    background-image: linear-gradient(
+      var(--t-bars-row-pick-bg-selected-pressed),
+      var(--t-bars-row-pick-bg-selected-pressed)
+    );
+  }
+  /* A selected card carries its selection as a wash too, so the hover wash goes over it. */
+  :root .t-interactive.t-selected:hover {
+    background-image:
+      linear-gradient(var(--t-surface-interactive-bg-hover), var(--t-surface-interactive-bg-hover)),
+      linear-gradient(var(--t-surface-bg-selected), var(--t-surface-bg-selected));
+  }
+  /* The caret's target is larger than its chip; the chip is the pseudo-element. */
+  :root .t-crumbs__caret:hover::before {
+    background: var(--t-crumbs-caret-chip-bg-hover);
+  }
+  /* Pyramid layers are a stack of washes; hover adds one on top. */
+  :root .t-pyramid__layer--pick:hover {
+    background:
+      linear-gradient(var(--t-pyramid-layer-bg-hover), var(--t-pyramid-layer-bg-hover)),
+      linear-gradient(var(--t-pyramid-layer-wash), var(--t-pyramid-layer-wash)),
+      var(--t-pyramid-layer-bg);
+  }
+  /* Select: the trigger takes the hover wash on hover and while its list is open; the active
+     option, reached by the pointer or the keys, takes it too. */
+  :root :where(.t-select):where(:not(:disabled, [aria-disabled="true"])):hover,
+  :root :where(.t-select[aria-expanded="true"]) {
+    background-image: linear-gradient(var(--t-select-bg-hover), var(--t-select-bg-hover));
+  }
+  :root :where(.t-select):where(:not(:disabled, [aria-disabled="true"])):active {
+    background-image: linear-gradient(var(--t-select-bg-pressed), var(--t-select-bg-pressed));
+  }
+  :root :where(.t-select__option[data-active="true"]):where(:not([aria-disabled="true"])) {
+    background-image: linear-gradient(
+      var(--t-select-option-bg-hover),
+      var(--t-select-option-bg-hover)
+    );
+  }
+  :root :where(.t-select__option[data-active="true"]):where(:not([aria-disabled="true"])):active {
+    background-image: linear-gradient(
+      var(--t-select-option-bg-pressed),
+      var(--t-select-option-bg-pressed)
+    );
+  }
+  /* Checkbox: the wash lies over the box, empty or filled. */
+  :root .t-checkbox__input:not(:disabled):hover + .t-checkbox__face {
+    background-image: linear-gradient(
+      var(--t-checkbox-box-bg-hover),
+      var(--t-checkbox-box-bg-hover)
+    );
+  }
+  :root .t-checkbox__input:not(:disabled):active + .t-checkbox__face {
+    background-image: linear-gradient(
+      var(--t-checkbox-box-bg-pressed),
+      var(--t-checkbox-box-bg-pressed)
+    );
+  }
+}
+
+/* Quiet text steps up to the default text colour on hover and press. */
+:root
+  :where(.t-btn--quiet):where(
+    :not(
+      :disabled,
+      [aria-disabled="true"],
+      [aria-pressed="true"],
+      [aria-checked="true"],
+      [aria-selected="true"],
+      [aria-current="page"],
+      .t-btn--pressed
+    )
+  ):is(:hover, :active, [aria-haspopup="menu"][aria-expanded="true"]) {
+  color: var(--t-btn-quiet-fg-hover);
+}
+:root
+  :where(button.t-chip):where(
+    :not(
+      :disabled,
+      [aria-disabled="true"],
+      [aria-pressed="true"],
+      [aria-checked="true"],
+      [aria-selected="true"],
+      [aria-current="page"],
+      .t-btn--pressed
+    )
+  ):is(:hover, :active) {
+  color: var(--t-chip-fg-hover);
+}
+:root
+  :where(.t-segment__opt):where(
+    :not(
+      :disabled,
+      [aria-disabled="true"],
+      [aria-pressed="true"],
+      [aria-checked="true"],
+      [aria-selected="true"],
+      [aria-current="page"],
+      .t-btn--pressed
+    )
+  ):is(:hover, :active) {
+  color: var(--t-segment-opt-fg-hover);
+}
+:root
+  :where(.t-pager__num):where(
+    :not(
+      :disabled,
+      [aria-disabled="true"],
+      [aria-pressed="true"],
+      [aria-checked="true"],
+      [aria-selected="true"],
+      [aria-current="page"],
+      .t-btn--pressed
+    )
+  ):is(:hover, :active) {
+  color: var(--t-pager-num-fg-hover);
+}
+:root
+  :where(.t-crumbs > ol > li > a, .t-crumbs > ol > li > button):where(
+    :not(
+      :disabled,
+      [aria-disabled="true"],
+      [aria-pressed="true"],
+      [aria-checked="true"],
+      [aria-selected="true"],
+      [aria-current="page"],
+      .t-btn--pressed
+    )
+  ):is(:hover, :active) {
+  color: var(--t-crumbs-item-fg-hover);
+}
+:root
+  :where(.t-crumbs__caret):where(
+    :not(
+      :disabled,
+      [aria-disabled="true"],
+      [aria-pressed="true"],
+      [aria-checked="true"],
+      [aria-selected="true"],
+      [aria-current="page"],
+      .t-btn--pressed
+    )
+  ):is(:hover, :active) {
+  color: var(--t-crumbs-caret-fg-hover);
+}
+:root
+  :where(.t-appbar__command):where(
+    :not(
+      :disabled,
+      [aria-disabled="true"],
+      [aria-pressed="true"],
+      [aria-checked="true"],
+      [aria-selected="true"],
+      [aria-current="page"],
+      .t-btn--pressed
+    )
+  ):is(:hover, :active) {
+  color: var(--t-appbar-command-fg-hover);
+}
+:root
+  :where(.t-more__tile):where(
+    :not(
+      :disabled,
+      [aria-disabled="true"],
+      [aria-pressed="true"],
+      [aria-checked="true"],
+      [aria-selected="true"],
+      [aria-current="page"],
+      .t-btn--pressed
+    )
+  ):is(:hover, :active) {
+  color: var(--t-more-tile-fg-hover);
+}
+:root
+  :where(.t-table th > button):where(
+    :not(
+      :disabled,
+      [aria-disabled="true"],
+      [aria-pressed="true"],
+      [aria-checked="true"],
+      [aria-selected="true"],
+      [aria-current="page"],
+      .t-btn--pressed
+    )
+  ):is(:hover, :active) {
+  color: var(--t-table-head-fg-hover);
+}
+:root
+  :where(.t-bars__row--pick):where(
+    :not(
+      :disabled,
+      [aria-disabled="true"],
+      [aria-pressed="true"],
+      [aria-checked="true"],
+      [aria-selected="true"],
+      [aria-current="page"],
+      .t-btn--pressed
+    )
+  ):is(:hover, :active) {
+  color: var(--t-bars-row-pick-fg-hover);
+}
+:root
+  :where(.t-tab):where(
+    :not(
+      :disabled,
+      [aria-disabled="true"],
+      [aria-pressed="true"],
+      [aria-checked="true"],
+      [aria-selected="true"],
+      [aria-current="page"],
+      .t-btn--pressed
+    )
+  ):is(:hover, :active) {
+  color: var(--t-tab-fg-hover);
+}
+:root
+  :where(.t-nav__item):where(
+    :not(
+      :disabled,
+      [aria-disabled="true"],
+      [aria-pressed="true"],
+      [aria-checked="true"],
+      [aria-selected="true"],
+      [aria-current="page"],
+      .t-btn--pressed
+    )
+  ):is(:hover, :active) {
+  color: var(--t-nav-item-fg-hover);
+}
+:root
+  :where(.t-area-bar__tab):where(
+    :not(
+      :disabled,
+      [aria-disabled="true"],
+      [aria-pressed="true"],
+      [aria-checked="true"],
+      [aria-selected="true"],
+      [aria-current="page"],
+      .t-btn--pressed
+    )
+  ):is(:hover, :active) {
+  color: var(--t-area-bar-tab-fg-hover);
+}
+:root
+  :where(.t-tabbar__item):where(
+    :not(
+      :disabled,
+      [aria-disabled="true"],
+      [aria-pressed="true"],
+      [aria-checked="true"],
+      [aria-selected="true"],
+      [aria-current="page"],
+      .t-btn--pressed
+    )
+  ):is(:hover, :active) {
+  color: var(--t-tabbar-item-fg-hover);
+}
+
+/* A discrete control gives way under the pointer; rows and marks do not move. */
+:root
+  :where(.t-btn, button.t-chip, .t-segment__opt, .t-pager__num):where(
+    :not(:disabled, [aria-disabled="true"], [aria-busy="true"])
+  ):active {
+  transform: scale(var(--t-motion-scale-press));
+}
+
+/* On the inverse surface of a toast the hover wash disappears; the quiet button gains an
+   outline in the inverse text colour instead. */
+:root .t-toast .t-btn--quiet:hover {
+  background: none;
+  color: var(--t-toast-btn-quiet-fg-hover);
+  box-shadow: inset 0 0 0 var(--t-size-hairline) var(--t-toast-btn-quiet-border-hover);
+}
+
+/* Focus ------------------------------------------------------------------- */
+/* The ring itself is set on every focusable element in base.css; here only its placement. */
+:root
+  :where(
+    .t-segment__opt,
+    .t-list-row,
+    .t-table tbody tr,
+    .t-table th > button,
+    .t-menu-item,
+    .t-bars__row--pick,
+    .t-tab,
+    .t-nav__item,
+    .t-area-bar__tab,
+    .t-tabbar__item,
+    .t-treemap__cell
+  ):focus-visible {
+  outline-offset: calc(-1 * var(--t-focus-ring-inset));
+}
+/* A field shows the ring whenever it holds the caret, also after a pointer click. */
+:root :where(.t-input, .t-textarea, .t-select--native):focus,
+:root .t-search:focus-within {
+  outline: var(--t-focus-ring-width) solid var(--t-focus-ring);
+  outline-offset: var(--t-focus-ring-offset);
+}
+/* The checkbox's input is unseen; its box draws the ring. */
+:root .t-checkbox__input:focus-visible + .t-checkbox__face {
+  outline: var(--t-focus-ring-width) solid var(--t-focus-ring);
+  outline-offset: var(--t-focus-ring-offset);
+}
+/* An open select hands the ring to the option the keys reach: one ring, inside the list. */
+:root .t-select[aria-expanded="true"]:focus-visible {
+  outline: none;
+}
+:root .t-select__option[data-keyboard="true"] {
+  outline: var(--t-focus-ring-width) solid var(--t-focus-ring);
+  outline-offset: calc(-1 * var(--t-focus-ring-inset));
+}
+/* The caret's ring surrounds its visible chip, not its larger target. */
+:root .t-crumbs__caret:focus-visible {
+  outline-offset: calc(var(--t-focus-ring-offset) - var(--t-crumbs-caret-outset));
+}
+/* The treemap clips its cells, so the inset ring has a band of page ground inside it: the
+   ring is measured against the ground, not the cell's fill. */
+:root .t-treemap__cell:focus-visible {
+  box-shadow: inset 0 0 0 calc(2 * var(--t-focus-ring-width)) var(--t-treemap-cell-border-focus);
+}
+/* The page's ring would have no contrast on the inverse surface of a toast. */
+:root .t-toast :focus-visible {
+  outline-color: var(--t-toast-focus-ring);
+}
+
+/* Selected ---------------------------------------------------------------- */
+/* A pressed toggle button: the selected surface, a hairline edge and the selected text colour.
+   The options of a segment, a chip, a page number and a tile are raised instead, without a ring. */
+:root :where(.t-btn--pressed, .t-btn[aria-pressed="true"]) {
+  background-color: var(--t-btn-bg-selected);
+  color: var(--t-btn-fg-selected);
+  box-shadow: inset 0 0 0 var(--t-size-hairline) var(--t-btn-border-selected);
+}
+:root :where(.t-chip[aria-pressed="true"], .t-chip[aria-checked="true"]) {
+  background-color: var(--t-chip-bg-selected);
+  color: var(--t-chip-fg-selected);
+  box-shadow: var(--t-chip-shadow-selected);
+}
+:root
+  :where(
+    .t-segment__opt[aria-checked="true"],
+    .t-segment__opt[aria-pressed="true"],
+    .t-segment__opt[aria-selected="true"]
+  ) {
+  background-color: var(--t-segment-opt-bg-selected);
+  color: var(--t-segment-opt-fg-selected);
+  box-shadow: var(--t-segment-opt-shadow-selected);
+}
+:root :where(.t-pager__num[aria-current="page"]) {
+  background-color: var(--t-pager-num-bg-selected);
+  color: var(--t-pager-num-fg-selected);
+  box-shadow: var(--t-pager-num-shadow-selected);
+}
+:root :where(.t-more__tile[aria-current="page"]) {
+  background-color: var(--t-more-tile-bg-selected);
+  color: var(--t-more-tile-fg-selected);
+  box-shadow: var(--t-more-tile-shadow-selected);
+}
+/* The chosen option of a select: the tint and a check, never a ring. */
+:root :where(.t-select__option[aria-selected="true"]) {
+  background-color: var(--t-select-option-bg-selected);
+}
+:root .t-select__option[aria-selected="true"] .t-select__check {
+  visibility: visible;
+  color: var(--t-select-option-check-fg);
+}
+/* A ticked or mixed checkbox: the box fills with the signal and shows its mark. */
+:root .t-checkbox__input:is(:checked, :indeterminate) + .t-checkbox__face {
+  background-color: var(--t-checkbox-box-bg-checked);
+  box-shadow: none;
+}
+:root .t-checkbox__input:is(:checked, :indeterminate) + .t-checkbox__face .t-checkbox__mark {
+  visibility: visible;
+}
+:root .t-checkbox__input:checked:not(:indeterminate) + .t-checkbox__face .t-checkbox__check,
+:root .t-checkbox__input:indeterminate + .t-checkbox__face .t-checkbox__dash {
+  display: inline;
+}
+/* A card keeps its surface; the selection lies over it as a wash with the selected edge. */
+:root .t-selected {
+  background-image: linear-gradient(var(--t-surface-bg-selected), var(--t-surface-bg-selected));
+  box-shadow:
+    inset 0 0 0 var(--t-size-hairline) var(--t-surface-border-selected),
+    var(--t-surface-shadow-selected);
+}
+/* Rows: the selected surface and a bar on the start edge. */
+:root :where(.t-menu-item[aria-checked="true"], .t-menu-item[aria-current="true"]) {
+  background-color: var(--t-menu-item-bg-selected);
+  box-shadow: inset calc(var(--facet-inline-sign, 1) * var(--t-size-rule)) 0 0
+    var(--t-menu-item-border-selected);
+}
+:root :where(.t-list-row[aria-current="true"], .t-list-row[aria-current="page"]) {
+  background-color: var(--t-list-row-bg-selected);
+  box-shadow: inset calc(var(--facet-inline-sign, 1) * var(--t-size-rule)) 0 0
+    var(--t-list-row-border-selected);
+}
+:root :where(.t-table tbody tr[aria-selected="true"]) {
+  background-color: var(--t-table-row-bg-selected);
+  box-shadow: inset calc(var(--facet-inline-sign, 1) * var(--t-size-rule)) 0 0
+    var(--t-table-row-border-selected);
+}
+:root :where(.t-bars__row--pick[aria-pressed="true"]) {
+  background-color: var(--t-bars-row-pick-bg-selected);
+  box-shadow: inset calc(var(--facet-inline-sign, 1) * var(--t-size-rule)) 0 0
+    var(--t-bars-row-pick-border-selected);
+}
+/* A selected row inside a group keeps the hairline to the row above it. */
+:root .t-list-row + :where(.t-list-row[aria-current="true"], .t-list-row[aria-current="page"]) {
+  box-shadow:
+    inset calc(var(--facet-inline-sign, 1) * var(--t-size-rule)) 0 0
+      var(--t-list-row-border-selected),
+    0 calc(-1 * var(--t-size-hairline)) 0 var(--t-list-row-border);
+}
+:root .t-bars__row--pick[aria-pressed="true"] {
+  color: var(--t-bars-row-pick-fg-selected);
+}
+/* Bar items: the default text colour; their indicator line is drawn by each bar. */
+:root :where(.t-tab[aria-selected="true"]) {
+  color: var(--t-tab-fg-selected);
+}
+:root :where(.t-nav__item[aria-current="page"]) {
+  color: var(--t-nav-item-fg-selected);
+}
+:root :where(.t-area-bar__tab[aria-selected="true"], .t-area-bar__tab[aria-current="page"]) {
+  color: var(--t-area-bar-tab-fg-selected);
+}
+:root :where(.t-tabbar__item[aria-current="page"], .t-tabbar__item[aria-expanded="true"]) {
+  color: var(--t-tabbar-item-fg-selected);
+}
+/* Data marks: their fill can be any colour, so the selection is a ring in the text colour. */
+:root .t-dist__seg[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 var(--t-size-rule) var(--t-dist-seg-ring-selected);
+}
+:root :where(.t-treemap__cell[aria-pressed="true"], .t-treemap__cell[data-selected]) {
+  box-shadow:
+    inset 0 0 0 var(--t-size-rule) var(--t-treemap-cell-ring-selected),
+    inset 0 0 0 var(--t-focus-spread-inner) var(--t-treemap-cell-border-selected);
+}
+:root :where(.t-treemap__cell[aria-pressed="true"], .t-treemap__cell[data-selected]):focus-visible {
+  box-shadow:
+    inset 0 0 0 calc(2 * var(--t-focus-ring-width)) var(--t-treemap-cell-border-focus),
+    inset 0 0 0 calc(2 * var(--t-focus-ring-width) + var(--t-size-rule))
+      var(--t-treemap-cell-ring-selected),
+    inset 0 0 0 calc(2 * var(--t-focus-ring-width) + var(--t-focus-spread-inner))
+      var(--t-treemap-cell-border-focus);
+}
+:root .t-swatch[aria-checked="true"] {
+  box-shadow:
+    0 0 0 var(--t-size-rule) var(--t-swatch-border-selected),
+    0 0 0 var(--t-focus-spread-outer) var(--t-swatch-ring-selected);
+}
+/* The selected swatch's ring lies around it, so the focus ring goes around that ring. */
+:root .t-swatch[aria-checked="true"]:focus-visible {
+  outline-offset: calc(var(--t-focus-ring-offset) + var(--t-focus-spread-outer));
+}
+/* Pyramid layers: the selected surface over their wash, with the selected edge. */
+:root :where(.t-pyramid__layer[aria-pressed="true"], .t-pyramid__layer[data-selected]) {
+  background:
+    linear-gradient(var(--t-pyramid-layer-bg-selected), var(--t-pyramid-layer-bg-selected)),
+    linear-gradient(var(--t-pyramid-layer-wash), var(--t-pyramid-layer-wash)),
+    var(--t-pyramid-layer-bg);
+  box-shadow: inset 0 0 0 var(--t-size-hairline) var(--t-pyramid-layer-border-selected);
+}
+
+/* A layer that was not measured shows no state: its dashed edge and plain ground stay. */
+:root .t-pyramid__layer--unmeasured:is(:hover, [aria-pressed="true"], [data-selected]) {
+  background: var(--t-pyramid-layer-unmeasured-bg);
+  box-shadow: none;
+}
+
+/* Disabled ---------------------------------------------------------------- */
+/* Disabled is drawn in colour, never with opacity, which would escape the contrast check. */
+:root
+  :where(
+    .t-btn,
+    .t-chip,
+    .t-segment__opt,
+    .t-pager__num,
+    .t-menu-item,
+    .t-tab,
+    .t-area-bar__tab,
+    .t-input,
+    .t-textarea,
+    .t-select
+  ):is(:disabled, [aria-disabled="true"]) {
+  cursor: not-allowed;
+  transform: none;
+}
+:root :where(.t-btn):is(:disabled, [aria-disabled="true"]) {
+  color: var(--t-btn-fg-disabled);
+}
+:root :where(.t-chip):is(:disabled, [aria-disabled="true"]) {
+  color: var(--t-chip-fg-disabled);
+}
+:root :where(.t-segment__opt):is(:disabled, [aria-disabled="true"]) {
+  color: var(--t-segment-opt-fg-disabled);
+}
+:root :where(.t-pager__num):is(:disabled, [aria-disabled="true"]) {
+  color: var(--t-pager-num-fg-disabled);
+}
+:root :where(.t-menu-item):is(:disabled, [aria-disabled="true"]) {
+  color: var(--t-menu-item-fg-disabled);
+}
+:root :where(.t-tab):is(:disabled, [aria-disabled="true"]) {
+  color: var(--t-tab-fg-disabled);
+}
+:root :where(.t-area-bar__tab):is(:disabled, [aria-disabled="true"]) {
+  color: var(--t-area-bar-tab-fg-disabled);
+}
+:root :where(.t-input):is(:disabled, [aria-disabled="true"]) {
+  color: var(--t-input-fg-disabled);
+}
+:root :where(.t-textarea):is(:disabled, [aria-disabled="true"]) {
+  color: var(--t-textarea-fg-disabled);
+}
+:root :where(.t-select):is(:disabled, [aria-disabled="true"]) {
+  color: var(--t-select-fg-disabled);
+}
+:root :where(.t-select__option[aria-disabled="true"]) {
+  color: var(--t-select-option-fg-disabled);
+  cursor: not-allowed;
+}
+:root .t-checkbox__input:disabled,
+:root .t-checkbox--disabled .t-checkbox__label {
+  cursor: not-allowed;
+}
+:root .t-checkbox--disabled .t-checkbox__label {
+  color: var(--t-checkbox-label-fg-disabled);
+}
+/* A control with a fill and an outline at rest keeps both, in their disabled colours; a quiet
+   control has neither. */
+:root :where(.t-btn:not(.t-btn--quiet)):is(:disabled, [aria-disabled="true"]) {
+  background-color: var(--t-btn-bg-disabled);
+  box-shadow: inset 0 0 0 var(--t-size-hairline) var(--t-btn-border-disabled);
+}
+:root :where(.t-chip):is(:disabled, [aria-disabled="true"]) {
+  background-color: var(--t-chip-bg-disabled);
+  box-shadow: inset 0 0 0 var(--t-size-hairline) var(--t-chip-border-disabled);
+}
+:root :where(.t-input):is(:disabled, [aria-disabled="true"]) {
+  background-color: var(--t-input-bg-disabled);
+  box-shadow: inset 0 0 0 var(--t-size-hairline) var(--t-input-border-disabled);
+}
+:root :where(.t-textarea):is(:disabled, [aria-disabled="true"]) {
+  background-color: var(--t-textarea-bg-disabled);
+  box-shadow: inset 0 0 0 var(--t-size-hairline) var(--t-textarea-border-disabled);
+}
+:root :where(.t-select):is(:disabled, [aria-disabled="true"]) {
+  background-color: var(--t-select-bg-disabled);
+  box-shadow: inset 0 0 0 var(--t-size-hairline) var(--t-select-border-disabled);
+}
+:root .t-checkbox__input:disabled + .t-checkbox__face {
+  background-color: var(--t-checkbox-box-bg-disabled);
+  box-shadow: inset 0 0 0 var(--t-size-hairline) var(--t-checkbox-box-border-disabled);
+}
+:root .t-checkbox__input:disabled + .t-checkbox__face .t-checkbox__mark {
+  color: var(--t-checkbox-mark-fg-disabled);
+}
+:root .t-search:has(input:disabled) {
+  background-color: var(--t-search-bg-disabled);
+  box-shadow: inset 0 0 0 var(--t-size-hairline) var(--t-search-border-disabled);
+  color: var(--t-search-fg-disabled);
+}
+:root .t-search input:disabled {
+  color: var(--t-search-input-fg-disabled);
+  cursor: not-allowed;
+}
+:root .t-switch[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+:root .t-switch[aria-disabled="true"] .t-switch__track {
+  background: var(--t-switch-track-bg-disabled);
+  box-shadow: inset 0 0 0 var(--t-size-hairline) var(--t-switch-track-border-disabled);
+}
+:root .t-switch[aria-disabled="true"] .t-switch__thumb {
+  background: var(--t-switch-thumb-bg-disabled);
+}
+
+/* Loading ----------------------------------------------------------------- */
+/* A busy button keeps its colours, focus and label. The spinner stands at the inline start of
+   the label, at the button's gap, in the label's colour. It has the size of the button's icon
+   (16 px, 14 px on a small button, as ButtonLead draws the icon), so it takes a leading icon's
+   box one to one and the button keeps its width. A button without an icon grows by the spinner
+   and the gap on purpose. Keeping its width would mean reserving that room at rest, where the
+   button spends nearly all its time: every button that can load would stand wider than its
+   neighbours, with its label off centre. */
+:root .t-btn[aria-busy="true"] {
+  cursor: progress;
+}
+:root .t-btn[aria-busy="true"] .t-btn__spinner {
+  flex: none;
+  box-sizing: border-box;
+  inline-size: 16px;
+  block-size: 16px;
+  border: var(--t-size-rule) solid var(--t-btn-spinner-border-busy);
+  border-block-start-color: currentColor;
+  border-radius: 50%;
+  animation: t-spin var(--t-motion-duration-spin) linear infinite;
+}
+:root .t-btn--small[aria-busy="true"] .t-btn__spinner {
+  inline-size: 14px;
+  block-size: 14px;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root .t-btn[aria-busy="true"] .t-btn__spinner {
+    animation: none;
+  }
+}
+
+/* Invalid and read-only --------------------------------------------------- */
+:root :where(.t-input)[aria-invalid="true"] {
+  box-shadow: inset 0 0 0 var(--t-size-hairline) var(--t-input-border-invalid);
+}
+:root :where(.t-textarea)[aria-invalid="true"] {
+  box-shadow: inset 0 0 0 var(--t-size-hairline) var(--t-textarea-border-invalid);
+}
+:root :where(.t-select)[aria-invalid="true"] {
+  box-shadow:
+    inset 0 0 0 var(--t-size-hairline) var(--t-select-border-invalid),
+    var(--t-select-shadow);
+}
+:root :where(.t-select--native)[aria-invalid="true"] {
+  box-shadow: inset 0 0 0 var(--t-size-hairline) var(--t-select-border-invalid);
+}
+:root .t-checkbox__input[aria-invalid="true"]:not(:checked, :indeterminate) + .t-checkbox__face {
+  box-shadow: inset 0 0 0 var(--t-size-hairline) var(--t-checkbox-box-border-invalid);
+}
+/* A ticked or mixed box stays filled; the invalid edge rings the fill. */
+:root .t-checkbox__input[aria-invalid="true"]:is(:checked, :indeterminate) + .t-checkbox__face {
+  box-shadow: 0 0 0 var(--t-size-hairline) var(--t-checkbox-box-border-invalid);
+}
+:root :where(.t-input)[readonly] {
+  color: var(--t-input-fg-readonly);
+  box-shadow: inset 0 0 0 var(--t-size-hairline) var(--t-input-border-readonly);
+}
+:root :where(.t-textarea)[readonly] {
+  color: var(--t-textarea-fg-readonly);
+  box-shadow: inset 0 0 0 var(--t-size-hairline) var(--t-textarea-border-readonly);
+}

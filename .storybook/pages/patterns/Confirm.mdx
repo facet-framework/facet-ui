@@ -1,0 +1,40 @@
+import { Canvas, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "../../../src/facet/patterns/Confirm.stories";
+import { PatternGuide } from "../../blocks/PatternGuide";
+
+<Meta of={Stories} />
+
+# Confirm and undo
+
+An action cannot be undone, and one stray click must not do it.
+
+<Canvas of={Stories.Flow} />
+
+<PatternGuide
+  solution={[
+    "`ConfirmButton` asks for a second press on the button itself: the first press arms it, the second acts, and it disarms after a pause.",
+    "`Dialog` asks when the consequence needs a sentence: it names what goes and how many, and its action repeats that verb.",
+    "A reversible action needs neither: it is done at once and `Toast` offers `Undo` for a limited window, only when the app can restore the data for real. Otherwise the toast says `Cannot be undone`.",
+    "Success is one state word (`Done`, `Undone`), not a sentence.",
+  ]}
+  whenNot={[
+    "For an action that is cheap and reversible by repeating it, such as a toggle; just do it.",
+    "For a choice with several outcomes; use `Dialog` with a button for each outcome.",
+    "As a replacement for permissions; a missing right is `ErrorState` with `variant=forbidden`.",
+  ]}
+  dos={[
+    'Name the action with a verb and the thing: "Remove 3 records".',
+    "Put the safe choice first and the destructive one last.",
+    "Say what happens to the thing that is removed.",
+  ]}
+  donts={[
+    'Do not ask "Are you sure?".',
+    "Do not confirm an action that can be undone.",
+    'Do not label both buttons "OK".',
+  ]}
+  keyboard={[
+    "On a ConfirmButton, Enter or Space arms it and a second press confirms.",
+    "A modal Dialog takes focus when it opens, keeps Tab inside, closes on Escape and returns focus to the button that opened it.",
+  ]}
+  components={["ConfirmButton", "Toast", "Dialog", "Button"]}
+/>

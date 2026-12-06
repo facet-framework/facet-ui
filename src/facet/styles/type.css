@@ -1,0 +1,99 @@
+/* Typography roles: one class per role sets size, line height, weight and tracking. The
+   seven sizes are meta, base, body, heading, title, display and figure; hero, subheading,
+   lead, compact, label, caption and micro are compositions of them (a label is meta in the
+   medium weight). Tracking is part of the class, never a public token.
+   The shorthand `font` is never used here, because it would reset an inherited
+   tabular-nums. A figure keeps its digits aligned in columns; mono is a family
+   chosen on top of a role, never a role of its own. */
+
+.t-text-figure {
+  font-size: var(--t-text-figure-size);
+  line-height: var(--t-text-figure-line);
+  font-weight: var(--t-font-weight-light);
+  letter-spacing: var(--t-text-figure-tracking);
+  font-variant-numeric: tabular-nums;
+}
+.t-text-hero {
+  font-size: var(--t-text-figure-size);
+  line-height: var(--t-text-figure-line);
+  font-weight: var(--t-font-weight-light);
+  letter-spacing: var(--t-text-figure-tracking);
+}
+.t-text-display {
+  font-size: var(--t-text-display-size);
+  line-height: var(--t-text-display-line);
+  font-weight: var(--t-font-weight-light);
+  letter-spacing: var(--t-text-display-tracking);
+}
+.t-text-title {
+  font-size: var(--t-text-title-size);
+  line-height: var(--t-text-title-line);
+  font-weight: var(--t-font-weight-regular);
+}
+.t-text-heading {
+  font-size: var(--t-text-heading-size);
+  line-height: var(--t-text-heading-line);
+  font-weight: var(--t-font-weight-regular);
+  letter-spacing: var(--t-text-heading-tracking);
+}
+.t-text-subheading {
+  font-size: var(--t-text-body-size);
+  line-height: var(--t-text-body-line);
+  font-weight: var(--t-font-weight-medium);
+}
+.t-text-lead {
+  font-size: var(--t-text-body-size);
+  line-height: var(--t-text-body-line);
+  font-weight: var(--t-font-weight-regular);
+}
+.t-text-body {
+  font-size: var(--t-text-body-size);
+  line-height: var(--t-text-body-line);
+  font-weight: var(--t-font-weight-regular);
+}
+.t-text-base {
+  font-size: var(--t-text-base-size);
+  line-height: var(--t-text-base-line);
+  font-weight: var(--t-font-weight-regular);
+}
+.t-text-compact {
+  font-size: var(--t-text-base-size);
+  line-height: var(--t-text-base-line);
+  font-weight: var(--t-font-weight-regular);
+}
+.t-text-label {
+  font-size: var(--t-text-meta-size);
+  line-height: var(--t-text-meta-line);
+  font-weight: var(--t-font-weight-medium);
+}
+.t-text-meta {
+  font-size: var(--t-text-meta-size);
+  line-height: var(--t-text-meta-line);
+  font-weight: var(--t-font-weight-regular);
+}
+.t-text-caption {
+  font-size: var(--t-text-meta-size);
+  line-height: var(--t-text-meta-line);
+  font-weight: var(--t-font-weight-regular);
+}
+.t-text-micro {
+  font-size: var(--t-text-meta-size);
+  line-height: var(--t-text-meta-line);
+  font-weight: var(--t-font-weight-regular);
+}
+
+/* Digits that form columns or change in place keep one width per figure. */
+.t-num,
+.t-pager__num,
+.t-chip__count,
+.t-meter__value,
+.t-counter,
+.t-ring__value,
+.t-offline__since,
+.t-toast__seconds,
+.t-area-bar__count,
+.t-nav__badge,
+.t-linechart__axis,
+.t-chart-text {
+  font-variant-numeric: tabular-nums;
+}

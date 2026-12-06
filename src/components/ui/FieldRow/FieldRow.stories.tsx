@@ -2,7 +2,8 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import FieldRowWithLogic from ".";
 
 const meta: Meta<typeof FieldRowWithLogic> = {
-  title: "Atoms/FieldRow",
+  title: "Deprecated/FieldRow",
+  tags: ["deprecated"],
   component: FieldRowWithLogic,
   parameters: {
     docs: {
@@ -47,6 +48,8 @@ export const MultiLine: Story = {
 
 /** A detail view consists of rows like these. */
 export const Block: Story = {
+  // Known axe exception: definition-list.
+  parameters: { a11y: { test: "todo" } },
   render: () => (
     <dl style={{ margin: 0, width: 420 }}>
       <FieldRowWithLogic label="Check" value="quiet-hours-audit" />

@@ -1,0 +1,26 @@
+{
+  "fg": {
+    "selected": {
+      "$type": "color",
+      "$value": "{intent.signal-text}",
+      "$description": "Text and icon of a selected control, such as a pressed toggle, a checked chip, the chosen segment or the current page; drawn on bg-selected."
+    },
+    "invalid": {
+      "$type": "color",
+      "$value": "{intent.bad-text}",
+      "$description": "The error message of a field whose value is invalid."
+    }
+  },
+  "border": {
+    "invalid": {
+      "$type": "color",
+      "$value": "{intent.bad}",
+      "$description": "Outline of a field whose value is invalid, at 3:1 against every opaque background."
+    },
+    "readonly": {
+      "$type": "color",
+      "$value": "{border.default}",
+      "$description": "Outline of a read-only field: a hairline, because the value can be read and copied but not changed."
+    }
+  }
+}

@@ -1,0 +1,35 @@
+import { Canvas, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "../../../src/facet/patterns/FindingsAndFigures.stories";
+import { PatternGuide } from "../../blocks/PatternGuide";
+
+<Meta of={Stories} />
+
+# Findings and figures
+
+A page starts with the answer: one result in a sentence, and the figures that back it up.
+
+<Canvas of={Stories.Example} />
+
+<PatternGuide
+  solution={[
+    "`Finding` leads the page with one result: an eyebrow, the figure, and a sentence that says what it means.",
+    "`Metric` shows one measured figure with its label; `Grid` lays several side by side and wraps them.",
+    "A figure that was not measured is `null`, and the metric says so. It never shows a zero.",
+  ]}
+  whenNot={[
+    "For a value that needs no sentence; use `Metric` alone.",
+    "For a trend over time; use a chart from the data visualisation set.",
+  ]}
+  dos={[
+    "Write the finding as a sentence a reader can act on.",
+    "Show the whole next to the part (`30 of 42`).",
+    "Colour a tone only when it means a state, and say the state in words too.",
+  ]}
+  donts={[
+    "Do not show more than one finding at the head of a page.",
+    'Do not show "0" for a figure that was not measured.',
+    "Do not fill a grid of metrics that nobody reads.",
+  ]}
+  keyboard={["None of the parts takes focus; the figures are plain text for a screen reader."]}
+  components={["Finding", "Metric", "Grid"]}
+/>

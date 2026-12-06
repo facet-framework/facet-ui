@@ -1,0 +1,60 @@
+{
+  "scale": {
+    "seq-1": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": {
+          "$ref": "#/ref/color/blue/70/$value/components"
+        },
+        "alpha": 0.16,
+        "hex": {
+          "$ref": "#/ref/color/blue/70/$value/hex"
+        }
+      },
+      "$description": "Level 1 of the sequential signal scale on dark grounds: the signal colour at a rising alpha, so a higher level is lighter."
+    },
+    "seq-2": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": {
+          "$ref": "#/ref/color/blue/70/$value/components"
+        },
+        "alpha": 0.32,
+        "hex": {
+          "$ref": "#/ref/color/blue/70/$value/hex"
+        }
+      },
+      "$description": "Level 2 of the sequential signal scale on dark grounds: the signal colour at a rising alpha, so a higher level is lighter."
+    },
+    "seq-3": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": {
+          "$ref": "#/ref/color/blue/70/$value/components"
+        },
+        "alpha": 0.52,
+        "hex": {
+          "$ref": "#/ref/color/blue/70/$value/hex"
+        }
+      },
+      "$description": "Level 3 of the sequential signal scale on dark grounds: the signal colour at a rising alpha, so a higher level is lighter."
+    },
+    "seq-4": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": {
+          "$ref": "#/ref/color/blue/70/$value/components"
+        },
+        "alpha": 0.76,
+        "hex": {
+          "$ref": "#/ref/color/blue/70/$value/hex"
+        }
+      },
+      "$description": "Level 4 of the sequential signal scale on dark grounds: the signal colour at a rising alpha, so a higher level is lighter."
+    }
+  }
+}

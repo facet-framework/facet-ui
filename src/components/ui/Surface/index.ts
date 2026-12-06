@@ -1,8 +1,4 @@
-import Surface from "./Surface";
-import { withSurfaceLogic } from "./Surface.hoc";
+import { SurfaceControl } from "./Surface";
 
-export default withSurfaceLogic(Surface);
-
+export default SurfaceControl;
 export * from "./Surface";
-export * from "./Surface.hoc";
-export { Surface };

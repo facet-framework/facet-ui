@@ -1,12 +1,27 @@
-import { useState, type KeyboardEvent, type ReactNode } from "react";
+import { deprecatedProp, useControllableValue } from "../../component-state";
+import {
+  forwardRef,
+  type Ref,
+  type ReactElement,
+  type RefAttributes,
+  useId,
+  useState,
+  type ComponentPropsWithRef,
+  type KeyboardEvent,
+  type ReactNode,
+} from "react";
+import { type DataAttributes, type DomProps, mergeClassNames } from "../../component-dom";
 import { useText } from "../i18n/TextProvider";
 import { Icon, type IconName } from "./Icon";
 import { Button, Chip, SearchField, Segment } from "./controls";
 import { EmptyState, LoadingState } from "./display";
+import { Select } from "./select";
 
 /* Data table ------------------------------------------------------------ */
 
 export type SortDir = "asc" | "desc";
+
+export type TableSort = { key: string; dir: SortDir };
 
 export type Column<R> = {
   key: string;
@@ -20,17 +35,28 @@ export type Column<R> = {
   hideOnMobile?: boolean;
 };
 
-export type DataTableProps<R> = {
+type TableSlot<T extends "div" | "thead" | "th" | "tr" | "td"> = DataAttributes &
+  Omit<ComponentPropsWithRef<T>, "children" | "dangerouslySetInnerHTML">;
+
+export type DataTableProps<R> = DomProps & {
   label: string;
   columns: Column<R>[];
   rows: R[];
   rowKey: (row: R) => string;
-  sort?: { key: string; dir: SortDir };
+  /** The current sort. The caller supplies rows in that order. */
+  sort?: TableSort | null;
+  onSortChange?: (sort: TableSort) => void;
+  /** @deprecated Use onSortChange. This alias receives only the column key. */
   onSort?: (key: string) => void;
   onRowClick?: (row: R) => void;
   /** Key of the selected row (`aria-selected`); only with `onRowClick`. */
   selectedKey?: string;
   dense?: boolean;
+  scrollProps?: TableSlot<"div">;
+  headProps?: TableSlot<"thead">;
+  headerProps?: (columnKey: string) => TableSlot<"th"> | undefined;
+  rowProps?: (rowId: string) => TableSlot<"tr"> | undefined;
+  cellProps?: (rowId: string, columnKey: string) => TableSlot<"td"> | undefined;
 };
 
 /**
@@ -43,17 +69,39 @@ export type DataTableProps<R> = {
  * between rows, Home and End jump, Enter or Space activate, as a click does.
  * The scroll box is a named region that the keyboard can reach and scroll.
  */
-export function DataTable<R>({
-  label,
-  columns,
-  rows,
-  rowKey,
-  sort,
-  onSort,
-  onRowClick,
-  selectedKey,
-  dense,
-}: DataTableProps<R>) {
+export const DataTable = forwardRef(DataTableRender) as <R>(
+  props: DataTableProps<R> & RefAttributes<HTMLTableElement>,
+) => ReactElement | null;
+
+function DataTableRender<R>(
+  {
+    label,
+    columns,
+    rows,
+    rowKey,
+    sort,
+    onSort,
+    onSortChange,
+    onRowClick,
+    selectedKey,
+    dense,
+    scrollProps,
+    headProps,
+    headerProps,
+    rowProps,
+    cellProps,
+    className,
+    ...rest
+  }: DataTableProps<R>,
+  forwardedRef: Ref<HTMLTableElement>,
+) {
+  const notifySort = deprecatedProp(
+    "DataTable",
+    "onSort",
+    "onSortChange",
+    onSortChange,
+    onSort && ((next: TableSort) => onSort(next.key)),
+  );
   const [focusKey, setFocusKey] = useState<string>();
   const keys = rows.map(rowKey);
   const stop = focusKey != null && keys.includes(focusKey) ? focusKey : keys[0];
@@ -79,18 +127,21 @@ export function DataTable<R>({
       .find((el) => el.dataset.row === keys[to])
       ?.focus();
   };
+  // A table wider than the screen scrolls; the keyboard must reach that scroll too.
+  const regionProps = { role: "region", "aria-label": label, tabIndex: 0, ...scrollProps };
   return (
-    // A table wider than the screen scrolls; the keyboard must reach that scroll too.
-    // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
-    <div className="t-table-wrap" role="region" aria-label={label} tabIndex={0}>
+    <div {...regionProps} className={mergeClassNames("t-table-wrap", scrollProps?.className)}>
       <table
-        className={dense ? "t-table t-table--dense" : "t-table"}
+        ref={forwardedRef}
+        className={mergeClassNames(dense ? "t-table t-table--dense" : "t-table", className)}
         aria-label={label}
         role={interactive ? "grid" : undefined}
+        {...rest}
       >
-        <thead>
+        <thead {...headProps}>
           <tr>
             {columns.map((c) => {
+              const attrs = headerProps?.(c.key);
               const active = sort?.key === c.key;
               const ariaSort = active
                 ? sort.dir === "asc"
@@ -104,15 +155,20 @@ export function DataTable<R>({
                   key={c.key}
                   scope="col"
                   aria-sort={ariaSort}
-                  className={
-                    [c.numeric ? "t-num" : "", c.hideOnMobile ? "t-hide-mobile" : ""]
-                      .join(" ")
-                      .trim() || undefined
-                  }
-                  style={{ width: c.width }}
+                  {...attrs}
+                  className={columnClassName(c, attrs?.className)}
+                  style={attrs?.style ? { width: c.width, ...attrs.style } : { width: c.width }}
                 >
                   {c.sortable ? (
-                    <button type="button" onClick={() => onSort?.(c.key)}>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        notifySort?.({
+                          key: c.key,
+                          dir: active && sort.dir === "asc" ? "desc" : "asc",
+                        })
+                      }
+                    >
                       {c.label}
                       <span aria-hidden="true" className={active ? "t-ink2" : "t-muted"}>
                         {active ? (sort.dir === "asc" ? "▲" : "▼") : "↕"}
@@ -129,43 +185,72 @@ export function DataTable<R>({
         <tbody>
           {rows.map((r) => {
             const key = rowKey(r);
+            const attrs = rowProps?.(key);
             return (
               <tr
                 key={key}
-                data-row={key}
-                data-clickable={interactive ? "true" : undefined}
                 aria-selected={interactive ? key === selectedKey : undefined}
                 tabIndex={interactive ? (key === stop ? 0 : -1) : undefined}
+                {...attrs}
+                data-row={key}
+                data-clickable={interactive ? "true" : undefined}
                 onClick={
                   interactive
-                    ? () => {
+                    ? (e) => {
+                        attrs?.onClick?.(e);
+                        if (e.defaultPrevented) return;
                         setFocusKey(key);
                         onRowClick(r);
                       }
-                    : undefined
+                    : attrs?.onClick
                 }
-                onFocus={interactive ? () => setFocusKey(key) : undefined}
-                onKeyDown={interactive ? (e) => onRowKeyDown(r, e) : undefined}
+                onFocus={
+                  interactive
+                    ? (e) => {
+                        attrs?.onFocus?.(e);
+                        if (!e.defaultPrevented) setFocusKey(key);
+                      }
+                    : attrs?.onFocus
+                }
+                onKeyDown={
+                  interactive
+                    ? (e) => {
+                        attrs?.onKeyDown?.(e);
+                        if (!e.defaultPrevented) onRowKeyDown(r, e);
+                      }
+                    : attrs?.onKeyDown
+                }
               >
-                {columns.map((c) => (
-                  <td
-                    key={c.key}
-                    data-label={c.label}
-                    className={
-                      [c.numeric ? "t-num" : "", c.hideOnMobile ? "t-hide-mobile" : ""]
-                        .join(" ")
-                        .trim() || undefined
-                    }
-                  >
-                    {c.render(r)}
-                  </td>
-                ))}
+                {columns.map((c) => {
+                  const attrs = cellProps?.(key, c.key);
+                  return (
+                    <td
+                      key={c.key}
+                      {...attrs}
+                      data-label={c.label}
+                      className={columnClassName(c, attrs?.className)}
+                    >
+                      {c.render(r)}
+                    </td>
+                  );
+                })}
               </tr>
             );
           })}
         </tbody>
       </table>
     </div>
+  );
+}
+
+function columnClassName(
+  column: Pick<Column<unknown>, "numeric" | "hideOnMobile">,
+  className?: string,
+) {
+  return (
+    [column.numeric && "t-num", column.hideOnMobile && "t-hide-mobile", className]
+      .filter(Boolean)
+      .join(" ") || undefined
   );
 }
 
@@ -204,27 +289,59 @@ export function pageWindow(page: number, pages: number): (number | "gap")[] {
   return out;
 }
 
-export type PaginationProps = {
-  page: number;
-  pageSize: number;
+export type PaginationProps = DomProps & {
+  page?: number;
+  defaultPage?: number;
+  pageSize?: number;
+  defaultPageSize?: number;
   total: number;
   pageSizes?: number[];
+  onPageChange?: (page: number) => void;
+  onPageSizeChange?: (size: number) => void;
+  /** @deprecated Use onPageChange. */
   onPage?: (page: number) => void;
+  /** @deprecated Use onPageSizeChange. */
   onPageSize?: (size: number) => void;
   /** Mobile form: a "load more" button with the range instead of numbers. */
   compact?: boolean;
 };
 
-export function Pagination({
-  page,
-  pageSize,
-  total,
-  pageSizes = [25, 50, 100],
-  onPage,
-  onPageSize,
-  compact,
-}: PaginationProps) {
+export const Pagination = forwardRef(PaginationRender);
+
+function PaginationRender(
+  {
+    page: givenPage,
+    defaultPage = 1,
+    pageSize: givenPageSize,
+    defaultPageSize,
+    total,
+    pageSizes = [25, 50, 100],
+    onPage,
+    onPageChange,
+    onPageSize,
+    onPageSizeChange,
+    compact,
+    className,
+    ...rest
+  }: PaginationProps,
+  forwardedRef: Ref<HTMLElement>,
+) {
   const { t } = useText();
+  const sizeId = useId();
+  const notifyPage = deprecatedProp("Pagination", "onPage", "onPageChange", onPageChange, onPage);
+  const notifyPageSize = deprecatedProp(
+    "Pagination",
+    "onPageSize",
+    "onPageSizeChange",
+    onPageSizeChange,
+    onPageSize,
+  );
+  const [page, setPage] = useControllableValue(givenPage, defaultPage, notifyPage);
+  const [pageSize, setPageSize] = useControllableValue(
+    givenPageSize,
+    defaultPageSize ?? pageSizes[0] ?? 25,
+    notifyPageSize,
+  );
   const pages = Math.max(1, Math.ceil(total / pageSize));
   const from = total === 0 ? 0 : (page - 1) * pageSize + 1;
   const to = Math.min(total, page * pageSize);
@@ -235,10 +352,15 @@ export function Pagination({
   );
   if (compact) {
     return (
-      <nav className="t-pager t-pager--compact" aria-label={t("primitives.pager.label")}>
+      <nav
+        ref={forwardedRef}
+        className={mergeClassNames("t-pager t-pager--compact", className)}
+        aria-label={t("primitives.pager.label")}
+        {...rest}
+      >
         {range}
         {to < total ? (
-          <Button onClick={() => onPage?.(page + 1)}>
+          <Button onClick={() => setPage(page + 1)}>
             {t("primitives.pager.loadMore", { count: Math.min(pageSize, total - to) })}
           </Button>
         ) : null}
@@ -246,7 +368,12 @@ export function Pagination({
     );
   }
   return (
-    <nav className="t-pager" aria-label={t("primitives.pager.label")}>
+    <nav
+      ref={forwardedRef}
+      className={mergeClassNames("t-pager", className)}
+      aria-label={t("primitives.pager.label")}
+      {...rest}
+    >
       {range}
       <span className="t-spacer" />
       <Button
@@ -255,7 +382,7 @@ export function Pagination({
         icon="back"
         aria-label={t("primitives.pager.previous")}
         disabled={page <= 1}
-        onClick={() => onPage?.(page - 1)}
+        onClick={() => setPage(page - 1)}
       />
       {pageWindow(page, pages).map((p, i) =>
         p === "gap" ? (
@@ -269,7 +396,7 @@ export function Pagination({
             className="t-pager__num"
             aria-current={p === page ? "page" : undefined}
             aria-label={t("primitives.pager.page", { page: p })}
-            onClick={() => onPage?.(p)}
+            onClick={() => setPage(p)}
           >
             {p}
           </button>
@@ -281,23 +408,20 @@ export function Pagination({
         icon="forward"
         aria-label={t("primitives.pager.next")}
         disabled={page >= pages}
-        onClick={() => onPage?.(page + 1)}
+        onClick={() => setPage(page + 1)}
       />
-      <label className="t-row t-meta" style={{ gap: 6 }}>
-        {t("primitives.pager.perPage")}
-        <select
-          className="t-select"
-          style={{ width: 72, minHeight: 28, padding: "2px 8px" }}
-          value={pageSize}
-          onChange={(e) => onPageSize?.(Number(e.target.value))}
-        >
-          {pageSizes.map((s) => (
-            <option key={s} value={s}>
-              {s}
-            </option>
-          ))}
-        </select>
-      </label>
+      <span className="t-pager__size">
+        <label className="t-meta" htmlFor={sizeId}>
+          {t("primitives.pager.perPage")}
+        </label>
+        <Select
+          id={sizeId}
+          size="small"
+          value={String(pageSize)}
+          onValueChange={(v) => setPageSize(Number(v))}
+          options={pageSizes.map((s) => ({ value: String(s), label: String(s) }))}
+        />
+      </span>
     </nav>
   );
 }
@@ -313,49 +437,95 @@ export type Facet = {
   active?: boolean;
 };
 
-export type CollectionToolbarProps<V extends string> = {
-  query: string;
+export type CollectionToolbarProps<V extends string> = DomProps & {
+  query?: string;
+  defaultQuery?: string;
   queryLabel: string;
   placeholder?: string;
   facets?: Facet[];
   views?: ViewOption<V>[];
   view?: V;
+  defaultView?: V;
+  /**
+   * A button that opens a sort choice, for a collection without column headers, such as the
+   * cards a table becomes on a narrow screen. Where a `DataTable` header is visible, sorting is
+   * the click on that header and this button is left out.
+   */
   sortLabel?: string;
   groupLabel?: string;
+  onQueryChange?: (q: string) => void;
+  /** @deprecated Use onQueryChange. */
   onQuery?: (q: string) => void;
   onFacet?: (key: string) => void;
+  onViewChange?: (v: V) => void;
+  /** @deprecated Use onViewChange. */
   onView?: (v: V) => void;
   onSortOpen?: () => void;
   onGroupOpen?: () => void;
   onReset?: () => void;
 };
 
-export function CollectionToolbar<V extends string>({
-  query,
-  queryLabel,
-  placeholder,
-  facets = [],
-  views,
-  view,
-  sortLabel,
-  groupLabel,
-  onQuery,
-  onFacet,
-  onView,
-  onSortOpen,
-  onGroupOpen,
-  onReset,
-}: CollectionToolbarProps<V>) {
+export const CollectionToolbar = forwardRef(CollectionToolbarRender) as <V extends string>(
+  props: CollectionToolbarProps<V> & RefAttributes<HTMLDivElement>,
+) => ReactElement | null;
+
+function CollectionToolbarRender<V extends string>(
+  {
+    query: givenQuery,
+    defaultQuery = "",
+    queryLabel,
+    placeholder,
+    facets = [],
+    views,
+    view: givenView,
+    defaultView,
+    sortLabel,
+    groupLabel,
+    onQuery,
+    onQueryChange,
+    onFacet,
+    onView,
+    onViewChange,
+    onSortOpen,
+    onGroupOpen,
+    onReset,
+    className,
+    ...rest
+  }: CollectionToolbarProps<V>,
+  forwardedRef: Ref<HTMLDivElement>,
+) {
   const { t } = useText();
+  const notifyQuery = deprecatedProp(
+    "CollectionToolbar",
+    "onQuery",
+    "onQueryChange",
+    onQueryChange,
+    onQuery,
+  );
+  const notifyView = deprecatedProp(
+    "CollectionToolbar",
+    "onView",
+    "onViewChange",
+    onViewChange,
+    onView,
+  );
+  const [query, setQuery] = useControllableValue(givenQuery, defaultQuery, notifyQuery);
+  const view = givenView ?? defaultView;
   const anyActive = facets.some((f) => f.active) || query.length > 0;
   return (
-    <div className="t-toolbar" role="toolbar" aria-label={t("primitives.toolbar.label")}>
+    <div
+      ref={forwardedRef}
+      className={mergeClassNames("t-toolbar", className)}
+      role="toolbar"
+      aria-label={t("primitives.toolbar.label")}
+      {...rest}
+    >
       <div className="t-toolbar__search">
         <SearchField
           label={queryLabel}
           value={query}
           placeholder={placeholder}
-          onChange={onQuery}
+          onValueChange={setQuery}
         />
       </div>
       {facets.length ? (
@@ -386,13 +556,14 @@ export function CollectionToolbar<V extends string>({
         {views && view ? (
           <Segment
             label={t("primitives.toolbar.view")}
-            value={view}
+            value={givenView}
+            defaultValue={defaultView}
             options={views.map((v) => ({
               value: v.value,
               label: <span className="t-hide-mobile">{v.label}</span>,
               icon: v.icon,
             }))}
-            onChange={onView}
+            onValueChange={notifyView}
           />
         ) : null}
       </div>
@@ -404,7 +575,7 @@ export function CollectionToolbar<V extends string>({
 
 export type CollectionState = "ready" | "loading" | "empty" | "filtered-empty" | "error";
 
-export type CollectionProps = {
+export type CollectionProps = DomProps & {
   state: CollectionState;
   toolbar?: ReactNode;
   distribution?: ReactNode;
@@ -421,20 +592,33 @@ export type CollectionProps = {
  * The frame every list in Atlas stands in: toolbar, optional distribution
  * band, body, pagination — and one defined form for each state.
  */
-export function Collection({
-  state,
-  toolbar,
-  distribution,
-  children,
-  pagination,
-  empty,
-  filteredEmpty,
-  error,
-  skeletonRows = 8,
-}: CollectionProps) {
+export const Collection = forwardRef(CollectionRender);
+
+function CollectionRender(
+  {
+    state,
+    toolbar,
+    distribution,
+    children,
+    pagination,
+    empty,
+    filteredEmpty,
+    error,
+    skeletonRows = 8,
+    className,
+    ...rest
+  }: CollectionProps,
+  forwardedRef: Ref<HTMLDivElement>,
+) {
   const { t } = useText();
   return (
-    <div className="t-collection" data-state={state} aria-busy={state === "loading" || undefined}>
+    <div
+      ref={forwardedRef}
+      className={mergeClassNames("t-collection", className)}
+      data-state={state}
+      aria-busy={state === "loading" || undefined}
+      {...rest}
+    >
       {toolbar}
       {distribution}
       {state === "loading" ? <LoadingState rows={skeletonRows} /> : null}
@@ -480,9 +664,19 @@ export function Collection({
   );
 }
 
-export function SortHint({ label, dir }: { label: string; dir: SortDir }) {
+export const SortHint = forwardRef(SortHintRender);
+
+function SortHintRender(
+  { label, dir, className, ...rest }: DomProps & { label: string; dir: SortDir },
+  forwardedRef: Ref<HTMLSpanElement>,
+) {
   return (
-    <span className="t-row t-meta" style={{ gap: 4 }}>
+    <span
+      ref={forwardedRef}
+      className={mergeClassNames("t-row t-meta", className)}
+      style={{ gap: 4 }}
+      {...rest}
+    >
       <Icon name="sort" size={12} />
       {label} {dir === "asc" ? "▲" : "▼"}
     </span>

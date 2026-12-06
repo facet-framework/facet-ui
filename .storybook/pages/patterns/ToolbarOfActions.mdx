@@ -1,0 +1,38 @@
+import { Canvas, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "../../../src/facet/patterns/ToolbarOfActions.stories";
+import { PatternGuide } from "../../blocks/PatternGuide";
+
+<Meta of={Stories} />
+
+# Toolbar of actions
+
+Several related actions sit together, and the keyboard must not need a stop for each of them.
+
+<Canvas of={Stories.Example} />
+
+<PatternGuide
+  solution={[
+    "`Toolbar` groups the controls into one tab stop and moves between them with the arrow keys.",
+    "`ToolbarSeparator` divides the groups.",
+    "An `IconButton` always carries a `label`, which names it for a screen reader and shows as its tooltip.",
+  ]}
+  whenNot={[
+    "For one primary action; a single `Button` needs no toolbar.",
+    "For navigation between areas; use `NavBar` or `Tabs`.",
+  ]}
+  dos={[
+    "Name the toolbar with `label`.",
+    "Group actions that belong together and separate the groups.",
+    "Put the same action in the same place everywhere.",
+  ]}
+  donts={[
+    "Do not use a toolbar for two buttons; use a row.",
+    "Do not use an icon the reader has to guess.",
+    "Do not put a form field in a toolbar.",
+  ]}
+  keyboard={[
+    "Tab enters the toolbar on one control and leaves it again; the arrow keys move between the controls.",
+    "Home and End go to the first and last control.",
+  ]}
+  components={["Toolbar", "ToolbarSeparator", "IconButton", "Button"]}
+/>

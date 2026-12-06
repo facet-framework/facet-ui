@@ -1,4 +1,9 @@
+import { deprecatedProp, useControllableValue } from "../../component-state";
 import {
+  forwardRef,
+  type Ref,
+  type ReactElement,
+  type RefAttributes,
   useId,
   useRef,
   type AnchorHTMLAttributes,
@@ -7,34 +12,45 @@ import {
   type MouseEvent,
   type ReactNode,
 } from "react";
+import {
+  type DomProps,
+  type DataAttributes,
+  mergeClassNames,
+  useMergedRef,
+} from "../../component-dom";
 import { useText } from "../i18n/TextProvider";
+import { ButtonLead } from "./buttonLead";
 import { Icon, type IconName } from "./Icon";
 
 const cx = (...parts: (string | false | null | undefined)[]) => parts.filter(Boolean).join(" ");
 
-export type ButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "type"> & {
-  variant?: "default" | "primary" | "quiet" | "danger";
-  size?: "default" | "small";
-  icon?: IconName;
-  iconAfter?: IconName;
-  pressed?: boolean;
-  /** Renders a link that looks like a button. */
-  href?: string;
-  type?: "button" | "submit" | "reset";
-  /**
-   * Why the action is unavailable. The button stays visible and focusable but is marked
-   * `aria-disabled` and ignores clicks; the reason is shown next to it and is its accessible
-   * description, so it never lives in a tooltip only.
-   */
-  disabledReason?: string;
-  /**
-   * The action is running: the button is marked `aria-busy`, keeps its place and focus, and
-   * ignores activation until it is done, so a second press never sends twice.
-   */
-  busy?: boolean;
-  /** Takes the full width of its container. */
-  block?: boolean;
-};
+export type ButtonProps = DataAttributes &
+  Omit<ButtonHTMLAttributes<HTMLButtonElement>, "type"> & {
+    variant?: "default" | "primary" | "quiet" | "danger";
+    size?: "default" | "small";
+    icon?: IconName;
+    iconAfter?: IconName;
+    pressed?: boolean;
+    /** Renders a link that looks like a button. */
+    href?: string;
+    type?: "button" | "submit" | "reset";
+    /**
+     * Why the action is unavailable. The button stays visible and focusable but is marked
+     * `aria-disabled` and ignores clicks; the reason is shown next to it and is its accessible
+     * description, so it never lives in a tooltip only.
+     */
+    disabledReason?: string;
+    /**
+     * The action is running: the button is marked `aria-busy`, keeps its place and focus, and
+     * ignores activation until it is done, so a second press never sends twice. A spinner
+     * stands before the label, which stays visible; it takes the place of a leading `icon`.
+     */
+    loading?: boolean;
+    /** @deprecated Use loading. */
+    busy?: boolean;
+    /** Takes the full width of its container. */
+    block?: boolean;
+  };
 
 /** Copies the attributes without any React event handler (`onClick`, `onKeyDown`, ...). */
 function withoutEventHandlers<T extends object>(attrs: T): Partial<T> {
@@ -43,21 +59,28 @@ function withoutEventHandlers<T extends object>(attrs: T): Partial<T> {
   ) as Partial<T>;
 }
 
-export function Button({
-  variant = "default",
-  size = "default",
-  icon,
-  iconAfter,
-  pressed,
-  href,
-  className,
-  children,
-  type = "button",
-  disabledReason,
-  busy,
-  block,
-  ...rest
-}: ButtonProps) {
+export const Button = forwardRef(ButtonRender);
+
+function ButtonRender(
+  {
+    variant = "default",
+    size = "default",
+    icon,
+    iconAfter,
+    pressed,
+    href,
+    className,
+    children,
+    type = "button",
+    disabledReason,
+    busy,
+    loading: givenLoading,
+    block,
+    ...rest
+  }: ButtonProps,
+  forwardedRef: Ref<HTMLButtonElement | HTMLAnchorElement>,
+) {
+  const loading = deprecatedProp("Button", "busy", "loading", givenLoading, busy);
   const reasonId = useId();
   const cls = cx(
     "t-btn",
@@ -67,9 +90,11 @@ export function Button({
     block && "t-btn--block",
     className,
   );
+  // Only a native button that can act shows the spinner: a reason or a link wins over it.
+  const spinning = !!loading && !disabledReason && !href;
   const inner = (
     <>
-      {icon ? <Icon name={icon} size={size === "small" ? 14 : 16} /> : null}
+      <ButtonLead icon={icon} size={size} loading={spinning} />
       {children}
       {iconAfter ? <Icon name={iconAfter} size={14} /> : null}
     </>
@@ -83,6 +108,7 @@ export function Button({
     return (
       <span className="t-btn-reason">
         <button
+          ref={forwardedRef as Ref<HTMLButtonElement>}
           type="button"
           className={cls}
           aria-pressed={pressed}
@@ -102,15 +128,21 @@ export function Button({
     // A link keeps every attribute and handler it was given; `disabled` has no meaning on it.
     const { disabled: _disabled, ...linkAttrs } = rest;
     return (
-      <a className={cls} href={href} {...(linkAttrs as AnchorHTMLAttributes<HTMLAnchorElement>)}>
+      <a
+        ref={forwardedRef as Ref<HTMLAnchorElement>}
+        className={cls}
+        href={href}
+        {...(linkAttrs as AnchorHTMLAttributes<HTMLAnchorElement>)}
+      >
         {inner}
       </a>
     );
   }
-  if (busy) {
+  if (spinning) {
     const { onClick: _onClick, ...attrs } = rest;
     return (
       <button
+        ref={forwardedRef as Ref<HTMLButtonElement>}
         type={type}
         className={cls}
         aria-pressed={pressed}
@@ -126,7 +158,13 @@ export function Button({
     );
   }
   return (
-    <button type={type} className={cls} aria-pressed={pressed} {...rest}>
+    <button
+      ref={forwardedRef as Ref<HTMLButtonElement>}
+      type={type}
+      className={cls}
+      aria-pressed={pressed}
+      {...rest}
+    >
       {inner}
     </button>
   );
@@ -138,12 +176,28 @@ export type IconButtonProps = Omit<ButtonProps, "children" | "icon"> & {
 };
 
 /** A square button with only an icon; the label is required and becomes its name. */
-export function IconButton({ icon, label, ...rest }: IconButtonProps) {
-  return <Button icon={icon} aria-label={label} title={label} variant="quiet" {...rest} />;
+export const IconButton = forwardRef(IconButtonRender);
+
+function IconButtonRender(
+  { icon, label, ...rest }: IconButtonProps,
+  forwardedRef: Ref<HTMLButtonElement | HTMLAnchorElement>,
+) {
+  return (
+    <Button
+      ref={forwardedRef}
+      icon={icon}
+      aria-label={label}
+      title={label}
+      variant="quiet"
+      {...rest}
+    />
+  );
 }
 
-export type SwitchProps = {
-  checked: boolean;
+export type SwitchProps = DomProps & {
+  checked?: boolean;
+  defaultChecked?: boolean;
+  onCheckedChange?: (next: boolean) => void;
   label: string;
   disabled?: boolean;
   /**
@@ -159,24 +213,47 @@ export type SwitchProps = {
    * description: a control that is simply dead reads as a broken surface.
    */
   disabledReason?: string;
+  /** @deprecated Use onCheckedChange. */
   onChange?: (next: boolean) => void;
 };
 
-export function Switch({ checked, label, disabled, hint, disabledReason, onChange }: SwitchProps) {
+export const Switch = forwardRef(SwitchRender);
+
+function SwitchRender(
+  {
+    checked: givenChecked,
+    defaultChecked = false,
+    onCheckedChange,
+    onChange,
+    label,
+    disabled,
+    hint,
+    disabledReason,
+    className,
+    "aria-describedby": description,
+    ...rest
+  }: SwitchProps,
+  forwardedRef: Ref<HTMLButtonElement>,
+) {
+  const notify = deprecatedProp("Switch", "onChange", "onCheckedChange", onCheckedChange, onChange);
+  const [checked, setChecked] = useControllableValue(givenChecked, defaultChecked, notify);
   const hintId = useId();
   const reasonId = useId();
   const locked = disabled || !!disabledReason;
-  const describedBy = cx(hint != null && hintId, disabledReason && reasonId) || undefined;
+  const describedBy =
+    cx(description, hint != null && hintId, disabledReason && reasonId) || undefined;
   const button = (
     <button
+      ref={forwardedRef}
       type="button"
       role="switch"
-      className="t-switch"
+      className={mergeClassNames("t-switch", className)}
       aria-checked={checked}
       aria-label={label}
       aria-disabled={locked || undefined}
       aria-describedby={describedBy}
-      onClick={() => !locked && onChange?.(!checked)}
+      onClick={() => !locked && setChecked(!checked)}
+      {...rest}
     >
       <span className="t-switch__track">
         <span className="t-switch__thumb" />
@@ -211,10 +288,15 @@ export type SegmentOption<V extends string> = {
   reason?: string;
 };
 
-export type SegmentProps<V extends string> = {
+export type SegmentProps<V extends string> = DomProps & {
   label: string;
-  value: V;
+  value?: V;
+  defaultValue?: V;
+  onValueChange?: (value: V) => void;
   options: SegmentOption<V>[];
+  /** DOM props for the radio identified by its value. */
+  optionProps?: (value: V) => DomProps | undefined;
+  /** @deprecated Use onValueChange. */
   onChange?: (value: V) => void;
   /** The options share the full width of the container. */
   full?: boolean;
@@ -224,21 +306,47 @@ export type SegmentProps<V extends string> = {
  * A choice among few options: a radio group with one tab stop. The arrows move and choose,
  * Home and End jump to the ends, and disabled options are skipped and never chosen.
  */
-export function Segment<V extends string>({
-  label,
-  value,
-  options,
-  onChange,
-  full,
-}: SegmentProps<V>) {
+export const Segment = forwardRef(SegmentRender) as <V extends string>(
+  props: SegmentProps<V> & RefAttributes<HTMLDivElement>,
+) => ReactElement | null;
+
+function SegmentRender<V extends string>(
+  {
+    label,
+    value: givenValue,
+    defaultValue,
+    options,
+    optionProps,
+    onValueChange,
+    onChange,
+    full,
+    className,
+    ...rest
+  }: SegmentProps<V>,
+  forwardedRef: Ref<HTMLDivElement>,
+) {
   const group = useRef<HTMLDivElement>(null);
+  const targetRef = useMergedRef(group, forwardedRef);
   const reasonBase = useId();
-  const enabled = options.filter((o) => !o.disabled);
+  const notify = deprecatedProp("Segment", "onChange", "onValueChange", onValueChange, onChange);
+  const radios = options.map((option) => {
+    const attrs = optionProps?.(option.value);
+    const disabled =
+      option.disabled || attrs?.["aria-disabled"] === true || attrs?.["aria-disabled"] === "true";
+    return { ...option, attrs, disabled };
+  });
+  const enabled = radios.filter((o) => !o.disabled);
+  const [selection, setValue] = useControllableValue<V>(
+    givenValue,
+    defaultValue ?? enabled[0]?.value,
+    notify,
+  );
+  const value = selection ?? enabled[0]?.value;
   const stop = enabled.some((o) => o.value === value) ? value : enabled[0]?.value;
   const choose = (next: V) => {
-    const option = options.find((o) => o.value === next);
+    const option = radios.find((o) => o.value === next);
     if (!option || option.disabled || next === value) return;
-    onChange?.(next);
+    setValue(next);
   };
   const onKeyDown = (e: KeyboardEvent<HTMLButtonElement>) => {
     if (!enabled.length) return;
@@ -257,22 +365,27 @@ export function Segment<V extends string>({
   };
   return (
     <div
-      ref={group}
-      className={cx("t-segment", full && "t-segment--full")}
+      ref={targetRef}
+      className={cx("t-segment", full && "t-segment--full", className)}
       role="radiogroup"
       aria-label={label}
+      {...rest}
     >
-      {options.map((o, i) => (
+      {radios.map((o, i) => (
         <button
           key={o.value}
           type="button"
           role="radio"
-          className="t-segment__opt"
+          {...o.attrs}
+          className={mergeClassNames("t-segment__opt", o.attrs?.className)}
           aria-checked={o.value === value}
-          aria-disabled={o.disabled || undefined}
-          aria-describedby={o.disabled && o.reason ? `${reasonBase}-${i}` : undefined}
+          aria-disabled={o.disabled || o.attrs?.["aria-disabled"]}
+          aria-describedby={
+            cx(o.attrs?.["aria-describedby"], o.disabled && o.reason && `${reasonBase}-${i}`) ||
+            undefined
+          }
           title={o.disabled ? o.reason : undefined}
-          tabIndex={o.value === stop ? 0 : -1}
+          tabIndex={o.attrs?.tabIndex ?? (o.value === stop ? 0 : -1)}
           data-value={o.value}
           onClick={() => choose(o.value)}
           onKeyDown={onKeyDown}
@@ -282,7 +395,7 @@ export function Segment<V extends string>({
         </button>
       ))}
       {/* Outside the options, so a reason describes its option and never becomes its name. */}
-      {options.map((o, i) =>
+      {radios.map((o, i) =>
         o.disabled && o.reason ? (
           <span key={o.value} id={`${reasonBase}-${i}`} className="t-sr-only">
             {o.reason}
@@ -295,10 +408,13 @@ export function Segment<V extends string>({
 
 export type TabItem<V extends string> = { value: V; label: ReactNode; count?: ReactNode };
 
-export type TabsProps<V extends string> = {
+export type TabsProps<V extends string> = DomProps & {
   label: string;
-  value: V;
+  value?: V;
+  defaultValue?: V;
+  onValueChange?: (value: V) => void;
   items: TabItem<V>[];
+  /** @deprecated Use onValueChange. */
   onChange?: (value: V) => void;
   /** Id of the panel the tabs control (`TabPanel` with the same id). */
   panelId?: string;
@@ -313,16 +429,34 @@ export function tabId(idPrefix: string, value: string): string {
 
 /**
  * Tabs inside a page: one tab stop, the arrows move to the next tab and select it, Home and End
- * jump to the ends. `value` is the only truth; a press only reports `onChange`.
+ * jump to the ends. A change is reported through `onValueChange`.
  */
-export function Tabs<V extends string>({
-  label,
-  value,
-  items,
-  onChange,
-  panelId,
-  idPrefix,
-}: TabsProps<V>) {
+export const Tabs = forwardRef(TabsRender) as <V extends string>(
+  props: TabsProps<V> & RefAttributes<HTMLDivElement>,
+) => ReactElement | null;
+
+function TabsRender<V extends string>(
+  {
+    label,
+    value: givenValue,
+    defaultValue,
+    items,
+    onValueChange,
+    onChange,
+    panelId,
+    idPrefix,
+    className,
+    ...rest
+  }: TabsProps<V>,
+  forwardedRef: Ref<HTMLDivElement>,
+) {
+  const notify = deprecatedProp("Tabs", "onChange", "onValueChange", onValueChange, onChange);
+  const [selection, setValue] = useControllableValue<V>(
+    givenValue,
+    defaultValue ?? items[0]?.value,
+    notify,
+  );
+  const value = selection ?? items[0]?.value;
   const generated = useId();
   const prefix = idPrefix ?? generated;
   const onKeyDown = (e: KeyboardEvent<HTMLButtonElement>) => {
@@ -341,11 +475,17 @@ export function Tabs<V extends string>({
     if (to < 0 || !n) return;
     e.preventDefault();
     const next = items[to].value;
-    if (next !== value) onChange?.(next);
+    if (next !== value) setValue(next);
     document.getElementById(tabId(prefix, next))?.focus();
   };
   return (
-    <div className="t-tabs" role="tablist" aria-label={label}>
+    <div
+      ref={forwardedRef}
+      className={mergeClassNames("t-tabs", className)}
+      role="tablist"
+      aria-label={label}
+      {...rest}
+    >
       {items.map((t) => (
         <button
           key={t.value}
@@ -356,7 +496,7 @@ export function Tabs<V extends string>({
           aria-selected={t.value === value}
           aria-controls={panelId}
           tabIndex={t.value === value ? 0 : -1}
-          onClick={() => t.value !== value && onChange?.(t.value)}
+          onClick={() => t.value !== value && setValue(t.value)}
           onKeyDown={onKeyDown}
         >
           {t.label}
@@ -367,10 +507,12 @@ export function Tabs<V extends string>({
   );
 }
 
-export type ChipProps = {
+export type ChipProps = DomProps & {
   children: ReactNode;
   count?: ReactNode;
   pressed?: boolean;
+  defaultPressed?: boolean;
+  onPressedChange?: (pressed: boolean) => void;
   icon?: IconName;
   onClick?: () => void;
   onRemove?: () => void;
@@ -378,8 +520,27 @@ export type ChipProps = {
 };
 
 /** A chip is a button when it does something, otherwise a plain label. */
-export function Chip({ children, count, pressed, icon, onClick, onRemove, mono }: ChipProps) {
+export const Chip = forwardRef(ChipRender);
+
+function ChipRender(
+  {
+    children,
+    count,
+    pressed: givenPressed,
+    defaultPressed,
+    onPressedChange,
+    icon,
+    onClick,
+    onRemove,
+    mono,
+    className,
+    ...rest
+  }: ChipProps,
+  forwardedRef: Ref<HTMLSpanElement | HTMLButtonElement>,
+) {
   const { t } = useText();
+  const [pressed, setPressed] = useControllableValue(givenPressed, defaultPressed, onPressedChange);
+  const toggle = defaultPressed !== undefined || onPressedChange !== undefined;
   const inner = (
     <>
       {icon ? <Icon name={icon} size={12} /> : null}
@@ -390,12 +551,16 @@ export function Chip({ children, count, pressed, icon, onClick, onRemove, mono }
   );
   if (onRemove) {
     return (
-      <span className="t-chip">
+      <span
+        ref={forwardedRef as Ref<HTMLSpanElement>}
+        className={mergeClassNames("t-chip", className)}
+        {...rest}
+      >
         {inner}
         <button
           type="button"
           className="t-btn t-btn--quiet t-btn--small t-btn--icon"
-          style={{ width: 18, minHeight: 18, marginRight: -6 }}
+          style={{ width: 18, minHeight: 18, marginInlineEnd: -6 }}
           aria-label={t("primitives.chip.remove")}
           onClick={onRemove}
         >
@@ -404,100 +569,222 @@ export function Chip({ children, count, pressed, icon, onClick, onRemove, mono }
       </span>
     );
   }
-  if (onClick || pressed != null) {
+  if (onClick || pressed != null || toggle) {
     return (
-      <button type="button" className="t-chip" aria-pressed={pressed} onClick={onClick}>
+      <button
+        ref={forwardedRef as Ref<HTMLButtonElement>}
+        type="button"
+        className={mergeClassNames("t-chip", className)}
+        aria-pressed={pressed ?? (toggle ? false : undefined)}
+        onClick={
+          toggle
+            ? () => {
+                setPressed(!pressed);
+                onClick?.();
+              }
+            : onClick
+        }
+        {...rest}
+      >
         {inner}
       </button>
     );
   }
-  return <span className="t-chip">{inner}</span>;
+  return (
+    <span
+      ref={forwardedRef as Ref<HTMLSpanElement>}
+      className={mergeClassNames("t-chip", className)}
+      {...rest}
+    >
+      {inner}
+    </span>
+  );
 }
 
 export type Tone = "neutral" | "ok" | "warn" | "plan" | "bad" | "signal";
 
-export function Badge({
-  tone = "neutral",
-  plain,
-  children,
-}: {
-  tone?: Tone;
-  plain?: boolean;
-  children: ReactNode;
-}) {
+export const Badge = forwardRef(BadgeRender);
+
+function BadgeRender(
+  {
+    tone = "neutral",
+    plain,
+    children,
+    className,
+    ...rest
+  }: DomProps & {
+    tone?: Tone;
+    plain?: boolean;
+    children: ReactNode;
+  },
+  forwardedRef: Ref<HTMLSpanElement>,
+) {
   return (
     <span
-      className={cx("t-badge", tone !== "neutral" && `t-badge--${tone}`, plain && "t-badge--plain")}
+      ref={forwardedRef}
+      className={cx(
+        "t-badge",
+        tone !== "neutral" && `t-badge--${tone}`,
+        plain && "t-badge--plain",
+        className,
+      )}
+      {...rest}
     >
       {children}
     </span>
   );
 }
 
-export function Dot({ tone = "neutral", open }: { tone?: Tone; open?: boolean }) {
+export const Dot = forwardRef(DotRender);
+
+function DotRender(
+  { tone = "neutral", open, className, ...rest }: DomProps & { tone?: Tone; open?: boolean },
+  forwardedRef: Ref<HTMLSpanElement>,
+) {
   return (
     <span
+      ref={forwardedRef}
       aria-hidden="true"
-      className={cx("t-dot", open ? "t-dot--open" : tone !== "neutral" && `t-dot--${tone}`)}
+      className={cx(
+        "t-dot",
+        open ? "t-dot--open" : tone !== "neutral" && `t-dot--${tone}`,
+        className,
+      )}
+      {...rest}
     />
   );
 }
 
-export function Kbd({ children }: { children: ReactNode }) {
-  return <kbd className="t-kbd">{children}</kbd>;
+export const Kbd = forwardRef(KbdRender);
+
+function KbdRender(
+  { children, className, ...rest }: DomProps & { children: ReactNode },
+  forwardedRef: Ref<HTMLElement>,
+) {
+  return (
+    <kbd ref={forwardedRef} className={mergeClassNames("t-kbd", className)} {...rest}>
+      {children}
+    </kbd>
+  );
 }
 
-export type FieldProps = {
+/** What a control inside `Field` spreads, so its hint or error is read with it. */
+export type FieldAria = {
+  /** The hint's or the error's id, whichever is shown. */
+  "aria-describedby"?: string;
+  /** Set while an error is shown. */
+  "aria-invalid"?: true;
+};
+
+export type FieldProps = DomProps & {
   label: string;
   hint?: ReactNode;
   error?: ReactNode;
-  children: (id: string) => ReactNode;
+  /** Renders the control with the field's id; spread the second argument onto the control. */
+  children: (id: string, aria: FieldAria) => ReactNode;
   /** Defaults to a generated id. */
   id?: string;
 };
 
-/** A labelled form field. The children render the control with the given id. */
-export function Field({ label, hint, error, children, id: given }: FieldProps) {
+/**
+ * A labelled form field. The children render the control with the given id; the control spreads
+ * the second argument so the hint or the error is its description and an error marks it invalid.
+ */
+export const Field = forwardRef(FieldRender);
+
+function FieldRender(
+  { label, hint, error, children, id: given, className, ...rest }: FieldProps,
+  forwardedRef: Ref<HTMLDivElement>,
+) {
   const auto = useId();
   const id = given ?? auto;
+  const noteId = `${id}-note`;
+  const note = error ? "error" : hint ? "hint" : null;
+  const aria: FieldAria = {
+    ...(note ? { "aria-describedby": noteId } : {}),
+    ...(error ? { "aria-invalid": true as const } : {}),
+  };
   return (
-    <div className="t-field">
-      <label className="t-field__label" htmlFor={id}>
+    <div ref={forwardedRef} className={mergeClassNames("t-field", className)} {...rest}>
+      <label id={`${id}-label`} className="t-field__label" htmlFor={id}>
         {label}
       </label>
-      {children(id)}
-      {error ? <span className="t-field__error">{error}</span> : null}
-      {!error && hint ? <span className="t-field__hint">{hint}</span> : null}
+      {children(id, aria)}
+      {note === "error" ? (
+        <span id={noteId} className="t-field__error">
+          {error}
+        </span>
+      ) : null}
+      {note === "hint" ? (
+        <span id={noteId} className="t-field__hint">
+          {hint}
+        </span>
+      ) : null}
     </div>
   );
 }
 
-export type SearchFieldProps = {
+export type SearchFieldProps = DomProps & {
   label: string;
-  value: string;
+  value?: string;
+  defaultValue?: string;
+  onValueChange?: (value: string) => void;
   placeholder?: string;
+  disabled?: boolean;
+  variant?: "default" | "hero";
+  /** @deprecated Use variant="hero". */
   hero?: boolean;
   trailing?: ReactNode;
+  /** @deprecated Use onValueChange. */
   onChange?: (value: string) => void;
 };
 
-export function SearchField({
-  label,
-  value,
-  placeholder,
-  hero,
-  trailing,
-  onChange,
-}: SearchFieldProps) {
+export const SearchField = forwardRef(SearchFieldRender);
+
+function SearchFieldRender(
+  {
+    label,
+    value,
+    defaultValue,
+    placeholder,
+    disabled,
+    variant,
+    hero,
+    trailing,
+    onValueChange,
+    onChange,
+    ...rest
+  }: SearchFieldProps,
+  forwardedRef: Ref<HTMLInputElement>,
+) {
+  const notify = deprecatedProp(
+    "SearchField",
+    "onChange",
+    "onValueChange",
+    onValueChange,
+    onChange,
+  );
+  const large =
+    deprecatedProp(
+      "SearchField",
+      "hero",
+      "variant",
+      variant,
+      hero == null ? undefined : hero ? "hero" : "default",
+    ) === "hero";
   return (
-    <label className={cx("t-search", hero && "t-search--hero")}>
-      <Icon name="search" size={hero ? 24 : 16} />
+    <label className={cx("t-search", large && "t-search--hero")}>
+      <Icon name="search" size={large ? 24 : 16} />
       <input
+        ref={forwardedRef}
         type="search"
         aria-label={label}
         value={value}
+        defaultValue={value === undefined ? defaultValue : undefined}
         placeholder={placeholder}
-        onChange={(e) => onChange?.(e.target.value)}
+        disabled={disabled}
+        onChange={(e) => notify?.(e.target.value)}
+        {...rest}
       />
       {trailing}
     </label>

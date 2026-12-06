@@ -1,6 +1,10 @@
 import { de, en, type TextKey } from ".";
 
 /**
+ * The writing rules this guard enforces are in docs/design-system/writing.md, section 7
+ * ("No design explanations in the product"). Principle 5 in docs/design-system/principles.md
+ * names this file as its check.
+ *
  * Visible text states a value, label, state or available action. It must not
  * justify how the UI is drawn or why data is absent. This guard checks both
  * dictionaries for characteristic connectives; it cannot judge tone. Allowlist
@@ -91,6 +95,9 @@ const REASONING: readonly RegExp[] = [
 /** Keys whose text uses a listed word in a sense that is not a reason. */
 const ALLOWED: ReadonlyMap<TextKey, string> = new Map<TextKey, string>([]);
 
+const WRITING_RULES =
+  "Visible text names a state, label, value or action and gives no reason. Rewrite it by the rules in docs/design-system/writing.md (section 7).";
+
 const reasoning = (text: string) => REASONING.find((re) => re.test(text));
 
 describe("no design prose in the FACET dictionaries", () => {
@@ -113,14 +120,14 @@ describe("no design prose in the FACET dictionaries", () => {
     const hits = Object.entries(en)
       .filter(([key, text]) => !ALLOWED.has(key as TextKey) && reasoning(text))
       .map(([key, text]) => `${key}: ${text}`);
-    expect(hits).toEqual([]);
+    expect({ rules: WRITING_RULES, hits }).toEqual({ rules: WRITING_RULES, hits: [] });
   });
 
   it("has no German text that gives a reason", () => {
     const hits = Object.entries(de)
       .filter(([key, text]) => !ALLOWED.has(key as TextKey) && reasoning(text))
       .map(([key, text]) => `${key}: ${text}`);
-    expect(hits).toEqual([]);
+    expect({ rules: WRITING_RULES, hits }).toEqual({ rules: WRITING_RULES, hits: [] });
   });
 
   it("allows only keys that exist and still use the word", () => {

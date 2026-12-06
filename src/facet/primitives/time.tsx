@@ -1,6 +1,9 @@
-import { useMemo } from "react";
+import { useSelection } from "../../component-state";
+import { forwardRef, type Ref, useId, useMemo } from "react";
+import { type DomProps, mergeClassNames } from "../../component-dom";
 import { useText } from "../i18n/TextProvider";
 import { chartColor, type ChartTone } from "./charts";
+import { ChartHatch, svgId } from "./chart-marks";
 
 /**
  * Charts over calendar time: a day heatmap and a histogram of dated events.
@@ -17,11 +20,11 @@ const cx = (...parts: (string | false | null | undefined)[]) => parts.filter(Boo
 export type CalendarDay = {
   /** `YYYY-MM-DD`. */
   date: string;
-  /** `null` is not measured: the cell is outlined, never filled as zero. */
+  /** `null` is not measured: the cell is hatched, never filled as zero. */
   count: number | null;
 };
 
-export type CalendarHeatmapProps = {
+export type CalendarHeatmapProps = DomProps & {
   label: string;
   /** Days with a count. A day of the range that is not listed counts as zero. */
   days: CalendarDay[];
@@ -30,8 +33,13 @@ export type CalendarHeatmapProps = {
   to: string;
   cell?: number;
   tone?: ChartTone;
+  value?: string | null;
+  defaultValue?: string | null;
+  onValueChange?: (key: string | null) => void;
+  /** @deprecated Use value. */
   selected?: string | null;
   /** With it, the busiest days are offered as toggle buttons under the grid. */
+  /** @deprecated Use onValueChange. */
   onPick?: (date: string) => void;
   /** How many of the busiest days `onPick` offers. */
   pickable?: number;
@@ -41,21 +49,43 @@ export type CalendarHeatmapProps = {
 const LABELLED_ROWS = [0, 2, 4];
 
 const shade = (color: string, share: number) =>
-  `color-mix(in srgb, ${color} ${20 + Math.round(share * 80)}%, var(--t-sunken))`;
+  `color-mix(in srgb, ${color} ${20 + Math.round(share * 80)}%, var(--t-bg-sunken))`;
 
 /** Weeks as columns and Monday to Sunday as rows, from the Monday before `from` to `to`. */
-export function CalendarHeatmap({
-  label,
-  days,
-  from,
-  to,
-  cell = 14,
-  tone = "signal",
-  selected,
-  onPick,
-  pickable = 6,
-}: CalendarHeatmapProps) {
+export const CalendarHeatmap = forwardRef(CalendarHeatmapRender);
+
+function CalendarHeatmapRender(
+  {
+    label,
+    days,
+    from,
+    to,
+    cell = 14,
+    tone = "signal",
+    value,
+    defaultValue,
+    selected: legacyValue,
+    onValueChange,
+    onPick: legacyPick,
+    pickable = 6,
+    className,
+    ...rest
+  }: CalendarHeatmapProps,
+  forwardedRef: Ref<HTMLDivElement>,
+) {
+  const selection = useSelection(
+    "CalendarHeatmap",
+    "selected",
+    value,
+    defaultValue,
+    legacyValue,
+    onValueChange,
+    legacyPick,
+  );
+  const selected = selection.value;
+  const onPick = selection.onPick;
   const { t, locale, number } = useText();
+  const hatch = `${svgId(useId())}-hatch`;
   const color = chartColor(tone);
   const names = useMemo(() => {
     const month = new Intl.DateTimeFormat(locale, { month: "short", timeZone: "UTC" });
@@ -104,21 +134,38 @@ export function CalendarHeatmap({
     .sort((a, b) => b.count - a.count || a.date.localeCompare(b.date))
     .slice(0, pickable);
   return (
-    <div className="t-cal">
+    <div ref={forwardedRef} className={mergeClassNames("t-cal", className)} {...rest}>
       <svg
         width={width}
         height={height}
         viewBox={`0 0 ${width} ${height}`}
         role="img"
         aria-label={`${label}: ${summary}`}
+        // Weeks run left to right in every direction; the labels share that physical axis.
+        direction="ltr"
       >
+        {unmeasured ? (
+          <defs>
+            <ChartHatch id={hatch} />
+          </defs>
+        ) : null}
         {monthStarts.map((c) => (
-          <text key={c.date} x={left + c.week * (cell + gap)} y={11} className="t-chart-text">
+          <text
+            key={c.date}
+            x={left + c.week * (cell + gap)}
+            y={11}
+            className="t-chart-tick t-chart-text"
+          >
             {names.month(Number(c.date.slice(5, 7)) - 1)}
           </text>
         ))}
         {LABELLED_ROWS.map((row) => (
-          <text key={row} x={0} y={top + row * (cell + gap) + cell - 3} className="t-chart-text">
+          <text
+            key={row}
+            x={0}
+            y={top + row * (cell + gap) + cell - 3}
+            className="t-chart-tick t-chart-text"
+          >
             {names.weekday(row)}
           </text>
         ))}
@@ -133,8 +180,13 @@ export function CalendarHeatmap({
             height={cell}
             rx={3}
             style={{
-              fill: c.count ? shade(color, c.count / max) : undefined,
-              stroke: selected === c.date ? "var(--t-ink)" : undefined,
+              fill:
+                c.count == null
+                  ? `url(#${hatch})`
+                  : c.count
+                    ? shade(color, c.count / max)
+                    : undefined,
+              stroke: selected === c.date ? "var(--t-fg-default)" : undefined,
               strokeWidth: selected === c.date ? 1.5 : undefined,
             }}
           >
@@ -164,13 +216,13 @@ export function CalendarHeatmap({
           <span
             key={p}
             className="t-chart-legend__swatch"
-            style={{ background: p ? shade(color, p) : "var(--t-sunken)" }}
+            style={{ background: p ? shade(color, p) : "var(--t-bg-sunken)" }}
           />
         ))}
         <span>{t("primitives.calendar.more")}</span>
         {unmeasured ? (
           <>
-            <span className="t-chart-legend__swatch t-chart-legend__swatch--unmeasured" />
+            <span className="t-chart-legend__swatch t-chart-legend__swatch--unmeasured t-chart-hatch" />
             <span>{t("primitives.meter.unmeasured")}</span>
           </>
         ) : null}
@@ -241,7 +293,7 @@ function tickOf(buckets: Bucket[], index: number, mode: Mode): string | null {
   return next === -1 || next >= 3 ? key.slice(0, 4) : null;
 }
 
-export type DateHistogramProps = {
+export type DateHistogramProps = DomProps & {
   /** The accessible name of the columns. */
   label: string;
   events: readonly DatedEvent[];
@@ -254,6 +306,13 @@ export type DateHistogramProps = {
   tone?: ChartTone;
   /** Shown instead of the chart when no event carries a date. */
   empty?: string;
+  /**
+   * Periods that were not measured, as bucket keys: `2026-03` for a month, `2026` for a year.
+   * Such a column is drawn hatched over the full height, says "not measured", and is left out
+   * of the scale, the total and the peak. A period without events that was measured is a
+   * column of zero. Keys outside the range of the events are ignored.
+   */
+  unmeasured?: readonly string[];
   "data-testid"?: string;
 };
 
@@ -263,16 +322,24 @@ export type DateHistogramProps = {
  * reaches screen readers and the pointer alike, and a caption names the total,
  * the range and the peak.
  */
-export function DateHistogram({
-  label,
-  events,
-  unit,
-  bucket = "auto",
-  height = 96,
-  tone = "signal",
-  empty,
-  "data-testid": testId,
-}: DateHistogramProps) {
+export const DateHistogram = forwardRef(DateHistogramRender);
+
+function DateHistogramRender(
+  {
+    label,
+    events,
+    unit,
+    bucket = "auto",
+    height = 96,
+    tone = "signal",
+    empty,
+    unmeasured = [],
+    "data-testid": testId,
+    className,
+    ...rest
+  }: DateHistogramProps,
+  forwardedRef: Ref<HTMLDivElement>,
+) {
   const { t, locale, number } = useText();
   const what = unit ?? t("primitives.histogram.unit");
   const monthName = useMemo(() => {
@@ -284,20 +351,33 @@ export function DateHistogram({
     mode === "year" ? key : `${monthName(Number(key.slice(5, 7)))} ${key.slice(0, 4)}`;
   if (!buckets.length) {
     return (
-      <div className="t-hist" data-testid={testId}>
+      <div
+        ref={forwardedRef}
+        className={mergeClassNames("t-hist", className)}
+        data-testid={testId}
+        {...rest}
+      >
         <p className="t-hist__caption">{empty ?? t("primitives.histogram.empty")}</p>
       </div>
     );
   }
-  const max = buckets.reduce((n, b) => Math.max(n, b.count), 0);
-  const total = buckets.reduce((n, b) => n + b.count, 0);
-  const peak = buckets.reduce((best, b) => (b.count > best.count ? b : best));
+  const missing = new Set(unmeasured);
+  const counted = buckets.filter((b) => !missing.has(b.key));
+  const max = counted.reduce((n, b) => Math.max(n, b.count), 0);
+  const total = counted.reduce((n, b) => n + b.count, 0);
+  const peak = counted.length
+    ? counted.reduce((best, b) => (b.count > best.count ? b : best))
+    : null;
+  const gaps = buckets.length - counted.length;
   const first = nameOf(buckets[0].key);
   const last = nameOf(buckets[buckets.length - 1].key);
   const caption = [
     `${number(total)} ${what}`,
     first === last ? first : t("primitives.histogram.range", { first, last }),
-    t("primitives.histogram.peak", { name: nameOf(peak.key), count: number(peak.count) }),
+    peak
+      ? t("primitives.histogram.peak", { name: nameOf(peak.key), count: number(peak.count) })
+      : null,
+    gaps ? t("primitives.histogram.unmeasured", { count: number(gaps) }) : null,
     undated ? t("primitives.histogram.undated", { count: number(undated) }) : null,
   ]
     .filter(Boolean)
@@ -308,22 +388,44 @@ export function DateHistogram({
   };
   const color = chartColor(tone);
   return (
-    <div className="t-hist" data-testid={testId}>
+    <div
+      ref={forwardedRef}
+      className={mergeClassNames("t-hist", className)}
+      data-testid={testId}
+      {...rest}
+    >
       <ol className="t-hist__plot" aria-label={label} style={{ ...columns, height }}>
         {buckets.map((b) => {
+          const gap = missing.has(b.key);
           const text = `${nameOf(b.key)} · ${
-            b.count ? `${number(b.count)} ${what}` : t("primitives.histogram.nothing")
+            gap
+              ? t("primitives.meter.unmeasured")
+              : b.count
+                ? `${number(b.count)} ${what}`
+                : t("primitives.histogram.nothing")
           }`;
           return (
-            <li key={b.key} className="t-hist__column" title={text} data-bucket={b.key}>
+            <li
+              key={b.key}
+              className="t-hist__column"
+              title={text}
+              data-bucket={b.key}
+              data-state={gap ? "unmeasured" : undefined}
+            >
               <span className="t-sr">{text}</span>
               <span
-                className="t-hist__block"
+                className={cx("t-hist__block", gap && "t-chart-hatch")}
                 aria-hidden="true"
-                style={{
-                  height: b.count ? Math.max(MIN_BLOCK, Math.round((b.count / max) * height)) : 0,
-                  background: color,
-                }}
+                style={
+                  gap
+                    ? { height }
+                    : {
+                        height: b.count
+                          ? Math.max(MIN_BLOCK, Math.round((b.count / max) * height))
+                          : 0,
+                        background: color,
+                      }
+                }
               />
             </li>
           );

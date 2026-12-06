@@ -1,0 +1,151 @@
+{
+  "source": "The approved colour design: the sRGB value of every primitive tone and of every public colour role per mode.",
+  "primitives": {
+    "slate": {
+      "10": "#020306",
+      "16": "#0b0d12",
+      "18": "#0f1218",
+      "21": "#151820",
+      "22": "#161a23",
+      "24": "#1a1f2a",
+      "25": "#1c212d",
+      "28": "#232936",
+      "35": "#343a4a",
+      "40": "#404858",
+      "45": "#4d5566",
+      "50": "#5b6375",
+      "60": "#788093",
+      "70": "#969eb0",
+      "72": "#9da5b6",
+      "75": "#a6aebf",
+      "80": "#b6bece",
+      "82": "#bdc4d3",
+      "86": "#cbd1de",
+      "92": "#e0e5ee",
+      "94": "#e7ebf3",
+      "97": "#f3f5f9",
+      "100": "#ffffff"
+    },
+    "blue": {
+      "45": "#2a43bf",
+      "50": "#3250d8",
+      "60": "#4c71fb",
+      "70": "#6f96ff",
+      "75": "#85a9ff",
+      "80": "#9cbbff"
+    },
+    "azure": {
+      "45": "#0050b3",
+      "65": "#2a8eff"
+    },
+    "green": {
+      "45": "#006a37",
+      "50": "#007a42",
+      "60": "#009c58",
+      "75": "#4fc98b",
+      "80": "#7ad4a2"
+    },
+    "yellow": {
+      "35": "#573100",
+      "40": "#673d00",
+      "80": "#d5bc70",
+      "85": "#decd96"
+    },
+    "orange": {
+      "45": "#8e3700",
+      "50": "#a34200",
+      "75": "#f39252",
+      "80": "#f8a978"
+    },
+    "red": {
+      "40": "#890026",
+      "45": "#a3002e",
+      "70": "#ff5d70",
+      "80": "#ff999f"
+    },
+    "pink": {
+      "40": "#80104c",
+      "60": "#d14186"
+    },
+    "violet": {
+      "60": "#8b61e3",
+      "80": "#c4adff"
+    }
+  },
+  "sets": {
+    "facet-dark": {
+      "--t-bg-float": "#232936",
+      "--t-bg-ground": "#0b0d12",
+      "--t-bg-hover": "#e7ebf30f",
+      "--t-bg-raised": "#1a1f2a",
+      "--t-bg-selected": "#6f96ff24",
+      "--t-bg-sunken": "#0f1218",
+      "--t-bg-surface": "#151820",
+      "--t-border-default": "#b6bece1f",
+      "--t-border-strong": "#788093",
+      "--t-fg-default": "#e7ebf3",
+      "--t-fg-faint": "#4d5566",
+      "--t-fg-muted": "#9da5b6",
+      "--t-fg-on-fill": "#0b0d12",
+      "--t-fg-secondary": "#bdc4d3",
+      "--t-focus-ring": "#85a9ff",
+      "--t-intent-bad": "#ff5d70",
+      "--t-intent-bad-text": "#ff999f",
+      "--t-intent-bad-wash": "#ff5d7029",
+      "--t-intent-ok": "#4fc98b",
+      "--t-intent-ok-text": "#7ad4a2",
+      "--t-intent-ok-wash": "#4fc98b29",
+      "--t-intent-plan": "#d5bc70",
+      "--t-intent-plan-text": "#decd96",
+      "--t-intent-plan-wash": "#d5bc7029",
+      "--t-intent-signal": "#6f96ff",
+      "--t-intent-signal-text": "#9cbbff",
+      "--t-intent-signal-wash": "#6f96ff29",
+      "--t-intent-warn": "#f39252",
+      "--t-intent-warn-text": "#f8a978",
+      "--t-intent-warn-wash": "#f3925229",
+      "--t-overlay-scrim": "#020306a3",
+      "--t-series-1": "#2a8eff",
+      "--t-series-2": "#7ad4a2",
+      "--t-series-3": "#c4adff",
+      "--t-series-4": "#d14186"
+    },
+    "facet-light": {
+      "--t-bg-float": "#ffffff",
+      "--t-bg-ground": "#f3f5f9",
+      "--t-bg-hover": "#1518200d",
+      "--t-bg-raised": "#ffffff",
+      "--t-bg-selected": "#3250d81c",
+      "--t-bg-sunken": "#e7ebf3",
+      "--t-bg-surface": "#ffffff",
+      "--t-border-default": "#1c212d1a",
+      "--t-border-strong": "#788093",
+      "--t-fg-default": "#151820",
+      "--t-fg-faint": "#a6aebf",
+      "--t-fg-muted": "#5b6375",
+      "--t-fg-on-fill": "#ffffff",
+      "--t-fg-secondary": "#404858",
+      "--t-focus-ring": "#3250d8",
+      "--t-intent-bad": "#a3002e",
+      "--t-intent-bad-text": "#890026",
+      "--t-intent-bad-wash": "#a3002e1f",
+      "--t-intent-ok": "#007a42",
+      "--t-intent-ok-text": "#006a37",
+      "--t-intent-ok-wash": "#007a421f",
+      "--t-intent-plan": "#673d00",
+      "--t-intent-plan-text": "#573100",
+      "--t-intent-plan-wash": "#673d001f",
+      "--t-intent-signal": "#3250d8",
+      "--t-intent-signal-text": "#2a43bf",
+      "--t-intent-signal-wash": "#3250d81f",
+      "--t-intent-warn": "#a34200",
+      "--t-intent-warn-text": "#8e3700",
+      "--t-intent-warn-wash": "#a342001f",
+      "--t-overlay-scrim": "#15182052",
+      "--t-series-1": "#0050b3",
+      "--t-series-2": "#009c58",
+      "--t-series-3": "#8b61e3",
+      "--t-series-4": "#80104c"
+    }
+  }
+}

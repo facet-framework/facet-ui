@@ -9,11 +9,83 @@ import {
 } from "node:fs";
 import { join } from "node:path";
 
-// Inventory exact installed lockfile versions. Build metafiles identify bundled modules.
+// Inventory the lockfile, not the install: the package set and each package's use come from
+// pnpm-lock.yaml, so the result is the same on every machine. Installed manifests only supply
+// license metadata, and a locked package without one fails the run.
 const lock = readFileSync("pnpm-lock.yaml", "utf8");
-const locked = new Set(
-  [...lock.matchAll(/^ {2}['"]?([^\s'"()]+@[^\s:'"()]+)['"]?:/gm)].map((m) => m[1]),
-);
+const unquote = (text) => text.trim().replace(/^['"]|['"]$/g, "");
+const section = (name) => {
+  const start = lock.indexOf(`\n${name}:\n`);
+  if (start < 0) throw new Error(`pnpm-lock.yaml has no ${name} section`);
+  const end = lock.slice(start + name.length + 3).search(/\n\S/);
+  return lock.slice(start + name.length + 3, end < 0 ? undefined : start + name.length + 3 + end);
+};
+// Entries at two spaces of indent. A field without an inline value collects its nested
+// `name: version` lines; an importer's dependency gives its version one level deeper.
+const entries = (name) => {
+  const result = new Map();
+  let entry, field, dependency;
+  for (const line of section(name).split("\n")) {
+    const indent = line.search(/\S/);
+    if (indent < 0) continue;
+    const separator = line.indexOf(
+      ":",
+      line.startsWith("'", indent) ? line.indexOf("'", indent + 1) : indent,
+    );
+    const key = unquote(line.slice(indent, separator));
+    const value = unquote(line.slice(separator + 1));
+    if (indent === 2) result.set(key, (entry = {}));
+    else if (indent === 4) entry[(field = key)] = value && value !== "{}" ? value : {};
+    else if (indent === 6 && typeof entry[field] === "object")
+      entry[field][(dependency = key)] = value;
+    else if (indent === 8 && key === "version" && typeof entry[field] === "object")
+      entry[field][dependency] = value;
+  }
+  return result;
+};
+const importers = entries("importers");
+const lockPackages = entries("packages");
+const snapshots = entries("snapshots");
+const nameOf = (key) => key.slice(0, key.indexOf("@", 1));
+const baseKey = (key) => key.replace(/\(.*$/, "");
+const own = (name) => name.startsWith("@facet-tools/");
+// A native binary selected by os, cpu or libc installs on one platform only.
+const platformSpecific = (key) => {
+  const entry = lockPackages.get(baseKey(key)) ?? {};
+  return Boolean(entry.os || entry.cpu || entry.libc);
+};
+// A dependency value is a version, or `name@version` for an npm alias.
+const target = (name, version) =>
+  version.replace(/\(.*$/, "").includes("@") ? version : `${name}@${version}`;
+const closure = (deps) => {
+  const seen = new Set();
+  const queue = Object.entries(deps)
+    .filter(([name, version]) => !own(name) && !version.startsWith("link:"))
+    .map(([name, version]) => target(name, version));
+  while (queue.length) {
+    const key = queue.pop();
+    if (seen.has(key) || platformSpecific(key)) continue;
+    seen.add(key);
+    const snapshot = snapshots.get(key) ?? {};
+    for (const group of [snapshot.dependencies, snapshot.optionalDependencies])
+      for (const [name, version] of Object.entries(group ?? {}))
+        if (!own(name)) queue.push(target(name, version));
+  }
+  return new Set([...seen].map(baseKey));
+};
+// Runtime dependencies of the published sub-packages; everything else is development.
+const runtimeOf = new Map();
+for (const [importer, entry] of importers) {
+  if (!importer.startsWith("packages/")) continue;
+  const manifest = JSON.parse(readFileSync(join(importer, "package.json"), "utf8"));
+  for (const key of closure(entry.dependencies ?? {}))
+    runtimeOf.set(key, [...(runtimeOf.get(key) ?? []), manifest.name]);
+}
+const inventory = new Set();
+for (const entry of importers.values())
+  for (const group of [entry.dependencies, entry.devDependencies, entry.optionalDependencies])
+    for (const key of closure(group ?? {})) inventory.add(key);
+
 const meta = JSON.parse(readFileSync("dist/metafile-esm.json", "utf8"));
 const bundled = new Set(
   Object.keys(meta.inputs).flatMap((input) => {
@@ -35,33 +107,34 @@ const bundledKeys = new Set(
     return [`${pkg.name}@${pkg.version}`];
   }),
 );
-const packages = new Map();
-for (const folder of readdirSync("node_modules/.pnpm")) {
-  const modules = join("node_modules/.pnpm", folder, "node_modules");
-  if (!existsSync(modules)) continue;
-  for (const scope of readdirSync(modules)) {
-    if (scope.startsWith(".")) continue;
-    const names = scope.startsWith("@")
-      ? readdirSync(join(modules, scope)).map((n) => `${scope}/${n}`)
-      : [scope];
-    for (const name of names) {
-      const root = join(modules, name),
-        file = join(root, "package.json");
-      if (!existsSync(file)) continue;
-      const p = JSON.parse(readFileSync(file, "utf8")),
-        key = `${p.name}@${p.version}`;
-      if (!locked.has(key) || packages.has(key)) continue;
-      const license = typeof p.license === "string" ? p.license : p.license?.type;
-      if (!license) throw new Error(`Missing license metadata: ${key}`);
-      const texts = readdirSync(root).filter((f) =>
-        /^(licen[sc]e|copying|notice)(\.|$|-)/i.test(f),
-      );
-      const shipped = bundledKeys.has(key);
-      if (shipped && (/\b(?:AGPL|GPL)-/.test(license) || !texts.length))
-        throw new Error(`Review shipped license: ${key}: ${license}`);
-      packages.set(key, { name: p.name, version: p.version, license, root, texts, shipped });
-    }
+const store = readdirSync("node_modules/.pnpm");
+const installedRoot = (key) => {
+  const name = nameOf(key);
+  const version = key.slice(name.length + 1);
+  const prefix = `${name.replace("/", "+")}@${version}`;
+  for (const folder of store) {
+    if (folder !== prefix && !folder.startsWith(`${prefix}_`) && !folder.startsWith(`${prefix}(`))
+      continue;
+    const root = join("node_modules/.pnpm", folder, "node_modules", name);
+    const file = join(root, "package.json");
+    if (existsSync(file) && JSON.parse(readFileSync(file, "utf8")).version === version) return root;
   }
+  throw new Error(`No installed manifest for locked package ${key}; run pnpm install`);
+};
+const packages = new Map();
+for (const key of [...inventory].sort()) {
+  const root = installedRoot(key);
+  const p = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
+  const licenseField = typeof p.license === "string" ? p.license : p.license?.type;
+  // Older npm manifests can declare a single license in the legacy array.
+  const license = licenseField ?? (p.licenses?.length === 1 ? p.licenses[0].type : undefined);
+  if (!license) throw new Error(`Missing license metadata: ${key}`);
+  const texts = readdirSync(root).filter((f) => /^(licen[sc]e|copying|notice)(\.|$|-)/i.test(f));
+  const shipped = bundledKeys.has(key);
+  if (shipped && (/\b(?:AGPL|GPL)-/.test(license) || !texts.length))
+    throw new Error(`Review shipped license: ${key}: ${license}`);
+  const runtime = runtimeOf.get(key) ?? [];
+  packages.set(key, { name: p.name, version: p.version, license, root, texts, shipped, runtime });
 }
 for (const key of bundledKeys)
   if (!packages.has(key)) throw new Error(`Uninventoried bundle input: ${key}`);
@@ -76,18 +149,31 @@ const list = [...packages.values()].sort((a, b) =>
   `${a.name}@${a.version}`.localeCompare(`${b.name}@${b.version}`, "en"),
 );
 const header =
-  "# Third-party dependencies\n\nGenerated by `pnpm run licenses:generate` from pnpm-lock.yaml and installed package metadata.\nBundled modules are verified against the build metafile. License texts\nfor bundled packages are included in `dist/licenses/` and the npm package.\nReact and React DOM are also peer dependencies supplied by React consumers.\nDevelopment dependencies are not shipped. Platform-specific optional tools absent\nfrom this Linux installation are not inventoried here. Third-party terms remain\nin force independently of the project’s Apache-2.0 license.\n\n";
+  "# Third-party dependencies\n\nGenerated by `pnpm run licenses:generate` from pnpm-lock.yaml, with license metadata from the\npackage manifests. Bundled modules are verified against the build metafile. License texts\nfor bundled packages are included in `dist/licenses/` and the npm package.\nReact and React DOM are peer dependencies supplied by React consumers.\nA runtime dependency is installed with the package that names it. Development dependencies\nare not shipped. Platform-specific native binaries (packages restricted by operating\nsystem or CPU) are not inventoried. Third-party terms remain in force independently of the\nproject’s Apache-2.0 license.\n\n";
 const table = "| Package | Version | License | Use |\n| --- | --- | --- | --- |\n";
+const use = (p) =>
+  [
+    ...(p.shipped ? ["Bundled in @facet-tools/ui"] : []),
+    ...(p.runtime.length ? [`Runtime dependency of ${p.runtime.join(", ")}`] : []),
+  ].join("; ") || "Development";
 const rows = (values) =>
   values
-    .map(
-      (p) =>
-        `| ${p.name} | ${p.version} | ${p.license.replaceAll("|", "\\|")} | ${p.shipped ? "Bundled runtime" : "Development"} |`,
-    )
+    .map((p) => `| ${p.name} | ${p.version} | ${p.license.replaceAll("|", "\\|")} | ${use(p)} |`)
     .join("\n") + "\n";
 writeFileSync("THIRD_PARTY.md", header + table + rows(list));
 writeFileSync("dist/THIRD_PARTY.md", header + table + rows(list.filter((p) => p.shipped)));
 const runtime = list.filter((p) => p.shipped);
+// The FACET logo and name are outside the Apache-2.0 grant; every generated NOTICE carries this section.
+const brandNotice = `
+FACET name and logo
+
+The FACET logo (the mark and the wordmark drawn by .storybook/blocks/FacetMark.tsx
+and the mark, logo and favicon generated by scripts/storybook-brand.mjs) is not
+covered by the Apache License 2.0. Forks and derived works must not use it. The
+icons of the components, including offsetBlocks, are covered by the Apache
+License 2.0. The FACET name is not licensed either (Apache License 2.0,
+section 6).
+`;
 writeFileSync(
   "NOTICE",
   "FACET UI\nCopyright 2026 Pascal Malbranche\n\nLicensed under the Apache License, Version 2.0; see LICENSE.\n" +
@@ -96,7 +182,8 @@ writeFileSync(
         runtime.map((p) => `${p.name}@${p.version} (${p.license})`).join(", ") +
         ".\nLicense texts are included in dist/licenses/.\n"
       : "The package contains no bundled third-party runtime dependencies.\n") +
-    "See THIRD_PARTY.md.\n",
+    "See THIRD_PARTY.md.\n" +
+    brandNotice,
 );
 copyFileSync("NOTICE", "dist/NOTICE");
 console.log(

@@ -1,8 +1,4 @@
-import Bar from "./Bar";
-import { withBarLogic } from "./Bar.hoc";
+import { BarControl } from "./Bar";
 
-export default withBarLogic(Bar);
-
+export default BarControl;
 export * from "./Bar";
-export * from "./Bar.hoc";
-export { Bar };

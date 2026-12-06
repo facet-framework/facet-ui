@@ -1,0 +1,87 @@
+/*
+ * Storybook's own code blocks and sidebar icons in FACET colours. Storybook themes these from
+ * its fixed palettes, not from the theme variables, so the colours come in as custom
+ * properties: in the manager from the generated manager stylesheet, in the docs from the
+ * FACET tokens (docs.css). `!important` wins over Storybook's emotion styles, whatever their
+ * order in the document.
+ */
+.docblock-source,
+.docblock-source pre,
+.docblock-source .prismjs {
+  background: var(--facet-code-bg) !important;
+  color: var(--facet-code-fg) !important;
+}
+
+.docblock-source {
+  border-color: var(--facet-code-border) !important;
+  box-shadow: none !important;
+}
+
+.docblock-source .token.comment,
+.docblock-source .token.prolog,
+.docblock-source .token.doctype,
+.docblock-source .token.cdata {
+  color: var(--facet-code-comment) !important;
+}
+
+.docblock-source .token.punctuation,
+.docblock-source .token.operator {
+  color: var(--facet-code-punctuation) !important;
+}
+
+.docblock-source .token.keyword,
+.docblock-source .token.tag,
+.docblock-source .token.selector,
+.docblock-source .token.atrule {
+  color: var(--facet-code-keyword) !important;
+}
+
+.docblock-source .token.string,
+.docblock-source .token.char,
+.docblock-source .token.attr-value,
+.docblock-source .token.url,
+.docblock-source .token.regex {
+  color: var(--facet-code-string) !important;
+}
+
+.docblock-source .token.function,
+.docblock-source .token.class-name,
+.docblock-source .token.builtin {
+  color: var(--facet-code-function) !important;
+}
+
+.docblock-source .token.number,
+.docblock-source .token.boolean,
+.docblock-source .token.constant,
+.docblock-source .token.symbol {
+  color: var(--facet-code-number) !important;
+}
+
+.docblock-source .token.attr-name,
+.docblock-source .token.property,
+.docblock-source .token.variable {
+  color: var(--facet-code-attribute) !important;
+}
+
+[data-nodetype="document"]:not([data-selected="true"]) svg {
+  color: var(--facet-sidebar-docs-icon) !important;
+}
+
+[data-nodetype="story"]:not([data-selected="true"]) svg {
+  color: var(--facet-sidebar-story-icon) !important;
+}
+
+/* The selected sidebar entry follows FACET's selection rule for rows: the selected tint, the
+   default text, a signal icon and a bar at the start edge, never a solid fill. Hover keeps the
+   theme's quieter hover tint. */
+[data-nodetype][data-selected="true"],
+[data-nodetype][data-selected="true"]:hover,
+[data-nodetype][data-selected="true"]:focus {
+  background: var(--facet-sidebar-selected-bg) !important;
+  color: var(--facet-sidebar-selected-fg) !important;
+  box-shadow: inset 2px 0 0 var(--facet-sidebar-selected-bar) !important;
+}
+
+[data-nodetype][data-selected="true"] svg {
+  color: var(--facet-sidebar-selected-icon) !important;
+}

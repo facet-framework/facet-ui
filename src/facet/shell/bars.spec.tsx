@@ -52,10 +52,10 @@ describe("the bars' height", () => {
       </AppShell>,
     );
     const shell = screen.getByTestId("app-shell");
-    expect(shell.style.getPropertyValue("--t-bars-h")).toBe("119px");
+    expect(shell.style.getPropertyValue("--t-layout-chrome-height")).toBe("119px");
     // The head wraps to a second line: the observer reports, the value follows.
     heights.set("shell-head", 171);
     resize();
-    expect(shell.style.getPropertyValue("--t-bars-h")).toBe("171px");
+    expect(shell.style.getPropertyValue("--t-layout-chrome-height")).toBe("171px");
   });
 });

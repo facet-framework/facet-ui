@@ -1,0 +1,68 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Row, Spinner, Text } from "../../../src/facet";
+import { DoDont } from "../../blocks/DoDont";
+import { MotionScale } from "../../blocks/foundations";
+import { IndexList } from "../../blocks/IndexList";
+
+<Meta title="Foundations/Motion" />
+
+# Motion
+
+Motion moves things in three durations on a 120 ms grid and two curves, and stops when the reader
+asks for less of it. Press Play to run each duration and each curve.
+
+<MotionScale />
+
+## When to use which
+
+- `duration-hit` answers an input: hover, press, an exit. `duration-enter` is something appearing.
+  `duration-move` is a surface or an object moving, such as a sheet.
+- `ease-out` is the curve of every entrance and movement. `ease-spring` overshoots, for a sheet and
+  a confirmation.
+- Loops and lifetimes (a spinner, a pulse, the time a toast stays) belong to their components.
+- Under `prefers-reduced-motion: reduce`, `hit` drops to zero and `enter` and `move` shrink to a
+  short fade. The shell's `data-motion="reduced"` turns every duration to zero.
+
+## Do and don’t
+
+<DoDont
+  rule="Never carry meaning only in movement"
+  why="A reader with reduced motion sees no movement at all; the words must still say what happens."
+  do={{
+    caption: "The spinner stands beside words that say what runs.",
+    render: () => (
+      <Row gap={2}>
+        <Spinner />
+        <Text>Saving the record</Text>
+      </Row>
+    ),
+  }}
+  dont={{
+    caption: "A spinner alone, with nothing that says what runs.",
+    render: () => <Spinner />,
+  }}
+/>
+
+## Rules
+
+- Animate opacity and transform; they are cheap and survive reduced motion as a fade.
+- Keep an animation interruptible, and never let it block input.
+- Do not write a duration in milliseconds, and do not add a loop that cannot be stopped.
+
+## Related
+
+<IndexList
+  label="Related"
+  items={[
+    {
+      title: "Toast",
+      sub: "A message with a lifetime of its own.",
+      path: "?path=/docs/components-feedback-toast--docs",
+    },
+    {
+      title: "Sheet",
+      sub: "A surface that moves in.",
+      path: "?path=/docs/components-feedback-sheet--docs",
+    },
+  ]}
+/>
