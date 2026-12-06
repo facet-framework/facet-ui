@@ -1,0 +1,83 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ListRow, Surface } from "../../../src/facet";
+import { DoDont } from "../../blocks/DoDont";
+import { LayerStack, ShadowScale } from "../../blocks/foundations";
+import { IndexList } from "../../blocks/IndexList";
+
+<Meta title="Foundations/Elevation and layers" />
+
+# Elevation and layers
+
+Depth is three shadows and a scrim: the higher an element floats, the longer its shadow. Five layer
+roles decide what draws over what; a stylesheet never writes a number for `z-index`.
+
+## Elevation
+
+<ShadowScale />
+
+## Layers
+
+The cards below are stacked by their own `z-index` roles.
+
+<LayerStack />
+
+## When to use which
+
+- `shadow-raised` lifts a card, and the selected option of a segment, a chip, a page number or a
+  tile. `shadow-float` is a menu or popover. `shadow-overlay` is a dialog or sheet over the scrim.
+- `layer-raised` lifts a part inside a component, such as a sticky table header. `sticky` holds the
+  bars that stay while the page scrolls, `dropdown` popovers and menus, `modal` dialogs and sheets
+  with their scrim, `toast` transient notices.
+- Normal flow is `z-index: auto`. Tooltips open in the browser's top layer and need no role.
+- A shadow carries no contrast target: pair it with a hairline so the edge survives forced colours.
+
+## Do and don’t
+
+<DoDont
+  rule="Rows are tinted, not raised"
+  why="A raised row breaks the rhythm of the hairlines in a list; a row shows selection with a tint and a bar."
+  do={{
+    caption: "The current row takes the selected tint and the bar.",
+    render: () => (
+      <Surface pad={false} style={{ inlineSize: "100%" }}>
+        <ListRow title="Commit gate" sub="guardrails" onClick={() => undefined} current />
+        <ListRow title="Drift notice" sub="guardrails" onClick={() => undefined} />
+      </Surface>
+    ),
+  }}
+  dont={{
+    caption: "The current row is a raised card inside the list.",
+    render: () => (
+      <Surface pad={false} style={{ inlineSize: "100%" }}>
+        <Surface variant="raised" style={{ boxShadow: "var(--t-shadow-float)" }}>
+          Commit gate
+        </Surface>
+        <ListRow title="Drift notice" sub="guardrails" onClick={() => undefined} />
+      </Surface>
+    ),
+  }}
+/>
+
+## Rules
+
+- Do not write a `box-shadow` with colours of your own.
+- Do not raise a layer to win against another; choose the layer that matches the role.
+- Give a popover inside a modal the `modal` layer. Put nothing above `toast`.
+
+## Related
+
+<IndexList
+  label="Related"
+  items={[
+    {
+      title: "Sheet",
+      sub: "A panel at the side, over the scrim.",
+      path: "?path=/docs/components-feedback-sheet--docs",
+    },
+    {
+      title: "DepthDeck",
+      sub: "Cards that recede behind the one in focus.",
+      path: "?path=/docs/components-data-display-depthdeck--docs",
+    },
+  ]}
+/>

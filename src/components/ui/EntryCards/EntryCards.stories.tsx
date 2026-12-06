@@ -3,7 +3,8 @@ import EntryCardsWithLogic from ".";
 import Bar from "../Bar";
 
 const meta: Meta<typeof EntryCardsWithLogic> = {
-  title: "FACET/EntryCards",
+  title: "Deprecated/EntryCards",
+  tags: ["deprecated"],
   component: EntryCardsWithLogic,
   parameters: {
     docs: {

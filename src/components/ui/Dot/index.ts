@@ -1,8 +1,4 @@
-import Dot from "./Dot";
-import { withDotLogic } from "./Dot.hoc";
+import { DotControl } from "./Dot";
 
-export default withDotLogic(Dot);
-
+export default DotControl;
 export * from "./Dot";
-export * from "./Dot.hoc";
-export { Dot };

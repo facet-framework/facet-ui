@@ -1,0 +1,41 @@
+import { Canvas, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "../../../src/facet/patterns/Form.stories";
+import { PatternGuide } from "../../blocks/PatternGuide";
+
+<Meta of={Stories} />
+
+# Form with validation
+
+The reader enters data, and must learn what is wrong where it is wrong and how to fix it.
+
+<Canvas of={Stories.Flow} />
+
+<PatternGuide
+  solution={[
+    "`Field` ties the label, the hint and the error to its control, so the error is read with it and marks it invalid.",
+    "Nothing is judged before the first submit; after a failed submit the errors follow the input.",
+    "`ErrorSummary` lists the errors once at the top, takes the focus and links to each field.",
+    "The submit button shows that it works with `loading` and ignores a second press; success is a short `Toast`.",
+    "The form has `noValidate`, so the browser's own bubbles do not speak next to it.",
+  ]}
+  whenNot={[
+    "For one value that applies at once, such as a switch or a segment; use the control, with no submit.",
+    "For a search or a filter; use `SearchField` or `CollectionToolbar`, which act while the reader types.",
+    "For a choice that destroys data; add a confirmation (see confirm and undo).",
+  ]}
+  dos={[
+    "Say what is the case and what to enter: `Email is not valid. Use name@example.org.`",
+    "Show each error at its field and, once, in the summary.",
+    "Keep the typed values when an error is shown.",
+  ]}
+  donts={[
+    "Do not judge a field while the reader is still typing in it for the first time.",
+    "Do not show an error without saying what to do.",
+    "Do not clear the form on a failed submit.",
+  ]}
+  keyboard={[
+    "A failed submit moves the focus to the summary; Tab reaches its links, and Enter moves the focus to the field.",
+    "Enter in a field submits the form.",
+  ]}
+  components={["Field", "TextInput", "ErrorSummary", "Button", "Toast"]}
+/>

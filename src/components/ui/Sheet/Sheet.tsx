@@ -1,59 +1,52 @@
-import type { CSSProperties, KeyboardEvent, ReactNode } from "react";
+import { forwardRef, type CSSProperties, type ReactNode } from "react";
+import type { DomProps } from "../../../component-dom";
+import { Sheet as CurrentSheet } from "../../../facet/primitives/overlay";
+import { legacyLogic, warnClassic } from "../legacy";
 
-export type SheetProps = {
-  scrimStyle: CSSProperties;
-  panelStyle: CSSProperties;
+export type WithSheetProps = DomProps & {
   open: boolean;
-  /** Label of the area, e.g. "Register". */
+  /** Label of the area, e.g. "Register"; it is the sheet's title. */
   label: string;
   children: ReactNode;
-  onScrimClick: () => void;
-  onKeyDown: (event: KeyboardEvent<HTMLDivElement>) => void;
-  panelRef?: (element: HTMLDivElement | null) => void;
+  /** Esc, the scrim and the close button go back exactly one level. */
+  onClose?: () => void;
+  /** Height of the register, e.g. `"86%"`; the content's height by default. */
+  height?: string;
+  style?: CSSProperties;
   "data-testid"?: string;
 };
 
+/** @deprecated Use `WithSheetProps`. */
+export type SheetProps = WithSheetProps;
+
 /**
- * Register — slides in from below. Mechanic 9 · direction of origin:
- * looking things up comes from the filing tray, hence from below and back down.
+ * Register from below, drawn by the current `Sheet` with `side="bottom"`. The ref addresses the
+ * panel.
+ *
+ * @deprecated Use `Sheet` from `@facet-tools/ui` with `side="bottom"`.
  */
-export function Sheet({
-  scrimStyle,
-  panelStyle,
-  open,
-  label,
-  children,
-  onScrimClick,
-  onKeyDown,
-  panelRef,
-  ...rest
-}: SheetProps) {
-  if (!open) return null;
-
-  // The veil is a surface, not a control: clicking it is a
-  // convenience for the mouse, and the keyboard way to close is Esc on the
-  // dialog. A focusable veil would be an extra stop before the
-  // dialog that can do nothing other than what Esc already does. The click on the
-  // dialog itself only stops the event and operates nothing.
-  /* eslint-disable jsx-a11y/no-noninteractive-element-interactions */
+export const SheetControl = forwardRef<HTMLElement, WithSheetProps>(function SheetControl(
+  { open, label, children, onClose, height, style, ...rest },
+  ref,
+) {
+  warnClassic("SheetControl", 'Sheet side="bottom"');
   return (
-    <div style={scrimStyle} role="presentation" onClick={onScrimClick} data-in {...rest}>
-      <div
-        ref={panelRef}
-        style={panelStyle}
-        role="dialog"
-        aria-modal="true"
-        aria-label={label}
-        tabIndex={-1}
-        onClick={(event) => event.stopPropagation()}
-        onKeyDown={onKeyDown}
-        data-up
-      >
-        {children}
-      </div>
-    </div>
+    <CurrentSheet
+      ref={ref}
+      side="bottom"
+      open={open}
+      title={label}
+      onOpenChange={onClose ? (next) => next || onClose() : undefined}
+      {...{ style: height ? { height, ...style } : style }}
+      {...rest}
+    >
+      {children}
+    </CurrentSheet>
   );
-  /* eslint-enable jsx-a11y/no-noninteractive-element-interactions */
-}
+});
 
-export default Sheet;
+/** @deprecated Use `Sheet` from `@facet-tools/ui` with `side="bottom"`. */
+export const Sheet = SheetControl;
+
+/** @deprecated Use `Sheet` from `@facet-tools/ui` with `side="bottom"`. */
+export const withSheetLogic = legacyLogic("withSheetLogic", "SheetControl", SheetControl);

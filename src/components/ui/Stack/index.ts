@@ -1,8 +1,4 @@
-import Stack from "./Stack";
-import { withStackLogic } from "./Stack.hoc";
+import { StackControl } from "./Stack";
 
-export default withStackLogic(Stack);
-
+export default StackControl;
 export * from "./Stack";
-export * from "./Stack.hoc";
-export { Stack };

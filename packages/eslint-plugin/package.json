@@ -1,0 +1,42 @@
+{
+  "name": "@facet-tools/eslint-plugin",
+  "version": "0.1.0-rc.4",
+  "description": "ESLint rules for the FACET design system.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/facet-framework/facet-ui.git",
+    "directory": "packages/eslint-plugin"
+  },
+  "type": "module",
+  "files": [
+    "*.mjs",
+    "LICENSE",
+    "README.md"
+  ],
+  "exports": {
+    ".": "./index.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "@facet-tools/ui": "^0.1.0-rc.3",
+    "eslint": "^9.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@facet-tools/ui": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "color-name": "^2.0.0",
+    "postcss-value-parser": "^4.2.0"
+  }
+}

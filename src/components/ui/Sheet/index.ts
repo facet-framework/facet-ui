@@ -1,8 +1,4 @@
-import Sheet from "./Sheet";
-import { withSheetLogic } from "./Sheet.hoc";
+import { SheetControl } from "./Sheet";
 
-export default withSheetLogic(Sheet);
-
+export default SheetControl;
 export * from "./Sheet";
-export * from "./Sheet.hoc";
-export { Sheet };

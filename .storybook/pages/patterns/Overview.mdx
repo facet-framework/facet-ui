@@ -1,0 +1,60 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { IndexList } from "../../blocks/IndexList";
+
+<Meta title="Patterns/Overview" />
+
+# Patterns
+
+Components working together to solve one problem the same way in every product. Each pattern
+shows the live flow, its rules and the keys of the whole composition.
+
+<IndexList
+  label="Patterns"
+  items={[
+    {
+      title: "Browse a collection",
+      sub: "The reader looks for one item in a long list and needs search, filters, sorting and paging that behave the same everywhere.",
+      path: "?path=/docs/patterns-filter-and-sort--docs",
+    },
+    {
+      title: "Confirm and undo",
+      sub: "An action cannot be undone, and one stray click must not do it.",
+      path: "?path=/docs/patterns-confirm-and-undo--docs",
+    },
+    {
+      title: "Empty and error states",
+      sub: "A list or a page has nothing to show, and the reader must know whether it is still coming, was never there, failed or cannot be reached.",
+      path: "?path=/docs/patterns-loading-empty-error-and-offline--docs",
+    },
+    {
+      title: "Findings and figures",
+      sub: "A page starts with the answer: one result in a sentence, and the figures that back it up.",
+      path: "?path=/docs/patterns-findings-and-figures--docs",
+    },
+    {
+      title: "Form with validation",
+      sub: "The reader enters data, and must learn what is wrong where it is wrong and how to fix it.",
+      path: "?path=/docs/patterns-form--docs",
+    },
+    {
+      title: "Navigate and go back",
+      sub: "The reader moves deep into a product and needs to know where they are and how to get back.",
+      path: "?path=/docs/patterns-navigate-and-go-back--docs",
+    },
+    {
+      title: "Page frame",
+      sub: "Every page of a product needs the same bars, the same width and the same rhythm, so the reader finds their way.",
+      path: "?path=/docs/patterns-page-frame--docs",
+    },
+    {
+      title: "Show a distribution",
+      sub: "The reader wants to see how a whole splits into parts, at a glance, with the numbers still readable.",
+      path: "?path=/docs/patterns-show-a-distribution--docs",
+    },
+    {
+      title: "Toolbar of actions",
+      sub: "Several related actions sit together, and the keyboard must not need a stop for each of them.",
+      path: "?path=/docs/patterns-toolbar-of-actions--docs",
+    },
+  ]}
+/>

@@ -1,5 +1,11 @@
 /* FACET — the whole stylesheet, in cascade order. */
 @import "./tokens.css";
+@import "@facet-tools/design-tokens/internal/components.css";
+@import "./type.css";
 @import "./base.css";
 @import "./patterns.css";
+@import "./content.css";
+@import "./layout.css";
 @import "./shell.css";
+@import "./states.css";
+@import "./forced-colors.css";

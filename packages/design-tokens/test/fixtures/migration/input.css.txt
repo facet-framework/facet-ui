@@ -1,0 +1,10 @@
+/* Keep this file's formatting. */
+.a {
+  padding-inline: var(--t-s-2);
+  row-gap: calc(var(--t-s-2) + var(--t-s-1));
+  margin-block: var(--t-s-3, var(--t-s-2));
+  color: var(--t-ink, var(--t-ink-2));
+  outline-color: var(--t-ink-local);
+}
+.t-meta { font-size: var(--t-fs-12); }
+.t-labelled { font-size: var(--t-fs-12); }

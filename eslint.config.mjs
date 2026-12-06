@@ -1,3 +1,4 @@
+import facet from "@facet-tools/eslint-plugin";
 import js from "@eslint/js";
 import jest from "eslint-plugin-jest";
 import a11y from "eslint-plugin-jsx-a11y";
@@ -26,17 +27,26 @@ export default tseslint.config(
       // Generated build output.
       "dist/**",
       "examples/*/dist/**",
+      "packages/*/dist/**",
       "storybook-static/**",
-      "storybook-facet-static/**",
+      // Written by scripts/storybook-brand.mjs from the token build.
+      ".storybook/generated/**",
       // Generated story data (see its header).
       "src/facet/fixtures/registry.ts",
       "coverage/**",
+      // The audit fixtures deliberately contain violations.
+      "scripts/fixtures/design-audit/**",
+      "scripts/fixtures/conformance/**",
       "**/node_modules/**",
     ],
   },
 
-  { files: ["scripts/**/*.mjs"], languageOptions: { globals: globals.node } },
+  {
+    files: ["scripts/**/*.mjs", "packages/**/*.mjs", "test/**/*.mjs"],
+    languageOptions: { globals: globals.node },
+  },
   js.configs.recommended,
+  facet.configs.recommended,
   ...tseslint.configs.recommended,
 
   /* Everything that is TypeScript. */
@@ -91,12 +101,32 @@ export default tseslint.config(
     },
   },
 
+  /*
+   * The keyboard checks of the accessibility contract are a table of async functions that one
+   * `it` per contract entry runs; the counting test proves every entry has one. The assertions
+   * live in the table, not directly in an `it`.
+   */
+  {
+    files: ["src/a11y/contracts.spec.tsx"],
+    rules: {
+      "jest/no-standalone-expect": "off",
+      "jest/no-conditional-expect": "off",
+      "jest/expect-expect": "off",
+    },
+  },
+
+  /* The Chromium tests pass functions to the page, where the browser globals exist. */
+  {
+    files: ["test/browser/**/*.mjs"],
+    languageOptions: { globals: { ...globals.node, ...globals.browser } },
+  },
+
   /* Storybook. */
   ...storybook.configs["flat/recommended"],
 
   /* Configuration files run in Node, not in the browser. */
   {
-    files: ["*.{ts,mjs,js}", ".storybook/**/*.{ts,tsx}", ".storybook-facet/**/*.{ts,tsx}"],
+    files: ["*.{ts,mjs,js}", ".storybook/**/*.{ts,tsx}"],
     languageOptions: { globals: globals.node },
     rules: { "no-console": "off" },
   },

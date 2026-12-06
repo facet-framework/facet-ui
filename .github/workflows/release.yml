@@ -93,13 +93,10 @@ jobs:
       - run: pnpm format:check
       - run: pnpm build
       - run: pnpm test:coverage --runInBand
-      - name: Pack and checksum the npm tarball
+      - name: Pack and checksum npm tarballs
         env:
           VERSION: ${{ needs.plan.outputs.version }}
-        run: |
-          mkdir out
-          npm pack --pack-destination out
-          (cd out && sha256sum -- "facet-tools-ui-$VERSION.tgz" > checksums.txt)
+        run: sh scripts/release-pack.sh "$VERSION" out
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: package

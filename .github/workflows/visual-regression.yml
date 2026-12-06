@@ -1,0 +1,37 @@
+name: Visual regression
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    container: node:24-bookworm
+    timeout-minutes: 15
+    env:
+      CHROME_VERSION: "156.0.8078.4"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Chrome for Testing and system fonts
+        shell: bash
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends curl unzip libasound2 libatk-bridge2.0-0 \
+            libdrm2 libgbm1 libglib2.0-0 libnspr4 libnss3 libxcomposite1 libxdamage1 \
+            libxfixes3 libxkbcommon0 libxrandr2 fonts-dejavu-core fonts-freefont-ttf \
+            fonts-liberation fonts-noto-cjk fonts-noto-color-emoji
+          chrome_dir=$(mktemp -d)
+          curl --fail --silent --show-error --location \
+            "https://storage.googleapis.com/chrome-for-testing-public/${CHROME_VERSION}/linux64/chrome-headless-shell-linux64.zip" \
+            --output "$chrome_dir/chrome.zip"
+          unzip -q "$chrome_dir/chrome.zip" -d "$chrome_dir"
+          rm "$chrome_dir/chrome.zip"
+          printf 'CHROME_BIN=%s\n' "$chrome_dir/chrome-headless-shell-linux64/chrome-headless-shell" >> "$GITHUB_ENV"
+      - run: npm install --global pnpm@10.33.0
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test:visual

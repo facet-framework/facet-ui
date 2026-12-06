@@ -1,0 +1,28 @@
+{
+  "text": {
+    "meta": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{ref.text-size.14px}",
+        "$description": "Meta text in focus mode: one step up, the base size."
+      },
+      "line": {
+        "$type": "number",
+        "$value": "{ref.line-height.1-5}",
+        "$description": "Line height of meta text in focus mode."
+      }
+    },
+    "base": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{ref.text-size.16px}",
+        "$description": "Base text in focus mode: one step up, the body size."
+      },
+      "line": {
+        "$type": "number",
+        "$value": "{ref.line-height.1-6}",
+        "$description": "Line height of base text in focus mode."
+      }
+    }
+  }
+}

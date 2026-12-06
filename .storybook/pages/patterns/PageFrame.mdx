@@ -1,0 +1,38 @@
+import { Canvas, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "../../../src/facet/patterns/PageFrame.stories";
+import { PatternGuide } from "../../blocks/PatternGuide";
+
+<Meta of={Stories} />
+
+# Page frame
+
+Every page of a product needs the same bars, the same width and the same rhythm, so the reader finds their way.
+
+<Canvas of={Stories.Example} />
+
+<PatternGuide
+  solution={[
+    "`AppShell` is the frame: it holds the palette, the motion and the focus setting, and places the bars and the page.",
+    "`AppBar` is the top bar: brand, title, key figures and actions. `NavBar` is the row of areas below it; the current one is underlined.",
+    "`Page` is the padded, centred column; `narrow` for reading, `wide` for tables and charts. A page is made of `Section`s.",
+    "On a phone the shell switches to `mobile`: no nav bar, a `MobileTabBar` at the bottom.",
+  ]}
+  whenNot={[
+    "For a dialog or sheet that sits on a page already framed; it has no frame of its own.",
+  ]}
+  dos={[
+    "Use one shell for the whole product.",
+    "Put the areas of the product in the nav bar and the pages of an area in an `AreaBar`.",
+    "Give every section a title.",
+  ]}
+  donts={[
+    "Do not nest a shell in a shell.",
+    "Do not put a page's own navigation in the app bar.",
+    "Do not size the page column yourself.",
+  ]}
+  keyboard={[
+    "Tab visits the app bar, the nav bar and then the page, in that order.",
+    "The nav bar marks the current area with `aria-current`.",
+  ]}
+  components={["AppShell", "AppBar", "NavBar", "Page", "Section"]}
+/>

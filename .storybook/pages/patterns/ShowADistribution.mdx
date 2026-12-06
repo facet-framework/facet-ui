@@ -1,0 +1,37 @@
+import { Canvas, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "../../../src/facet/patterns/ShowADistribution.stories";
+import { PatternGuide } from "../../blocks/PatternGuide";
+
+<Meta of={Stories} />
+
+# Show a distribution
+
+The reader wants to see how a whole splits into parts, at a glance, with the numbers still readable.
+
+<Canvas of={Stories.Example} />
+
+<PatternGuide
+  solution={[
+    "`Distribution` is a band with a legend: each part has its colour, its label and its value.",
+    "`ShareBar` is the thin inline form of the same idea, for a row of a table or a card.",
+    "Both take their colours from the series or the intent roles and name every part in words.",
+  ]}
+  whenNot={[
+    "For a single share of a whole; use `Meter` or `RingMeter`.",
+    "For values that need exact reading; use a table.",
+  ]}
+  dos={[
+    "Name every part; the legend or a direct label carries it, never colour alone.",
+    "Keep the parts in the same order everywhere they appear.",
+    "Show the value beside the shape.",
+  ]}
+  donts={[
+    "Do not split a whole into more than eight parts.",
+    "Do not use intent colours for parts that are not states.",
+    "Do not compare two wholes by their bars alone.",
+  ]}
+  keyboard={[
+    "With `onPick`, Tab reaches each part and Enter picks it; otherwise nothing takes focus.",
+  ]}
+  components={["Distribution", "ShareBar"]}
+/>

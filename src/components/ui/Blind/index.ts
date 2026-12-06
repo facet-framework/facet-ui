@@ -1,8 +1,4 @@
-import Blind from "./Blind";
-import { withBlindLogic } from "./Blind.hoc";
+import { BlindControl } from "./Blind";
 
-export default withBlindLogic(Blind);
-
+export default BlindControl;
 export * from "./Blind";
-export * from "./Blind.hoc";
-export { Blind };

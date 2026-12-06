@@ -332,6 +332,20 @@ describe("display", () => {
     expect(screen.getByRole("link", { name: /Link/ })).toHaveAttribute("href", "/r/x");
   });
 
+  it("sets the ListRow sub line in the text family unless it holds an identifier", () => {
+    render(
+      <>
+        <ListRow title="Sentence" sub="Refuses a commit while the lint is red." />
+        <ListRow title="Path" sub="authoring/guardrails/commit-gate" subMono />
+      </>,
+    );
+    const sentence = screen.getByText("Refuses a commit while the lint is red.");
+    const path = screen.getByText("authoring/guardrails/commit-gate");
+    expect(sentence).toHaveClass("t-list-row__sub");
+    expect(sentence).not.toHaveClass("t-list-row__sub--mono");
+    expect(path).toHaveClass("t-list-row__sub", "t-list-row__sub--mono");
+  });
+
   it("renders empty and error states with their actions", async () => {
     const onRetry = jest.fn();
     render(
@@ -359,7 +373,7 @@ describe("display", () => {
         label="State"
         onPick={onPick}
         parts={[
-          { key: "a", label: "backed", value: 182, tone: "var(--t-ok)", active: true },
+          { key: "a", label: "backed", value: 182, tone: "var(--t-intent-ok)", active: true },
           { key: "b", label: "open", value: 26 },
         ]}
       />,
@@ -396,7 +410,10 @@ describe("collection", () => {
     await userEvent.click(screen.getByRole("button", { name: "Previous page" }));
     await userEvent.click(screen.getByRole("button", { name: "Page 20" }));
     expect(onPage.mock.calls).toEqual([[4], [2], [20]]);
-    await userEvent.selectOptions(screen.getByRole("combobox"), "100");
+    const size = screen.getByRole("combobox", { name: "per page" });
+    expect(size).toHaveTextContent(/^25/);
+    await userEvent.click(size);
+    await userEvent.click(screen.getByRole("option", { name: "100" }));
     expect(onPageSize).toHaveBeenCalledWith(100);
   });
 

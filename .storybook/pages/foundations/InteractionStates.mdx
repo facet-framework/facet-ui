@@ -1,0 +1,103 @@
+import { Canvas, Meta } from "@storybook/addon-docs/blocks";
+import { Button, Row, Segment } from "../../../src/facet";
+import * as States from "../../../src/facet/primitives/InteractionStates.stories";
+import source from "../../../docs/design-system/states.md?raw";
+import { DoDont } from "../../blocks/DoDont";
+import { DocMarkdown } from "../../blocks/DocMarkdown";
+import { IndexList } from "../../blocks/IndexList";
+
+<Meta of={States} />
+
+# Interaction states
+
+Hover, pressed, focus, selected, disabled, loading, invalid and read-only look the same in every
+component. Each matrix below draws the real rules of `states.css` in every state, without a pointer
+or a keyboard.
+
+## Controls
+
+<Canvas of={States.Controls} />
+
+## Choices
+
+<Canvas of={States.Choices} />
+
+## Fields
+
+<Canvas of={States.Fields} />
+
+## Do and don’t
+
+<DoDont
+  rule="Selection is raised, never ringed"
+  why="A selected option lifts on the raised surface; a ring reads as focus and competes with the real focus ring."
+  do={{
+    caption: "The selected option is raised.",
+    render: () => (
+      <Segment
+        label="View"
+        defaultValue="list"
+        options={[
+          { value: "list", label: "List" },
+          { value: "table", label: "Table" },
+        ]}
+      />
+    ),
+  }}
+  dont={{
+    caption: "A coloured ring marks the chosen option.",
+    render: () => (
+      <Row gap={1}>
+        <Button
+          variant="quiet"
+          style={{ outline: "var(--t-size-rule) solid var(--t-intent-signal)" }}
+        >
+          List
+        </Button>
+        <Button variant="quiet">Table</Button>
+      </Row>
+    ),
+  }}
+/>
+
+<DoDont
+  rule="Disabled is colour, never opacity"
+  why="A faded control lets the ground shine through and loses its contrast; the disabled colours keep the shape readable."
+  do={{
+    caption: "The disabled colours of the button.",
+    render: () => <Button disabled>Publish</Button>,
+  }}
+  dont={{
+    caption: "The button faded to 40 % opacity.",
+    render: () => <Button style={{ opacity: 0.4 }}>Publish</Button>,
+  }}
+/>
+
+## The rules
+
+<DocMarkdown source={source} skipTitle />
+
+## More matrices
+
+Items, navigation and chart marks have their own stories in the sidebar.
+
+<IndexList
+  label="More matrices"
+  items={[
+    {
+      title: "Items",
+      sub: "Menu items, list rows and table rows.",
+      path: "?path=/story/foundations-interaction-states--items",
+    },
+    {
+      title: "Navigation",
+      sub: "Sortable headers and breadcrumbs.",
+      path: "?path=/story/foundations-interaction-states--navigation",
+    },
+    {
+      title: "Marks",
+      sub: "Chart marks that act as filters.",
+      path: "?path=/story/foundations-interaction-states--marks",
+    },
+  ]}
+/>

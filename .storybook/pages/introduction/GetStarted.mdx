@@ -1,0 +1,76 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import pkg from "../../../package.json";
+import { CodeBlock } from "../../blocks/CodeBlock";
+import { IndexList } from "../../blocks/IndexList";
+import { Specimen } from "../../blocks/Specimen";
+import { Overview } from "./FirstPage";
+import firstPage from "./FirstPage.tsx?raw";
+
+<Meta title="Introduction/Get started" />
+
+# Get started
+
+From an empty React project to a first page in the FACET look: install the package, load the
+styles, put the page in the shell.
+
+## 1. Install
+
+The package needs React 18 or later as a peer.
+
+<CodeBlock code={`npm install ${pkg.name} react react-dom`} />
+
+## 2. Import the styles
+
+One stylesheet carries the tokens and the styles of every component. Import it once, at the root
+of the application.
+
+<CodeBlock code={`import "${pkg.name}/styles.css";`} />
+
+The system is set in IBM Plex Sans and IBM Plex Mono and falls back to the system fonts. Load both
+families for the intended look, for example with `@fontsource/ibm-plex-sans` and
+`@fontsource/ibm-plex-mono`.
+
+## 3. Put a page in the shell
+
+`AppShell` holds the palette and places the bars and the page. The theme is `facet`, the mode
+`dark` or `light`. `TextProvider` supplies the text of the components.
+
+<CodeBlock code={firstPage.trim()} />
+
+## The result
+
+<Specimen flush caption="The page above, rendered by this Storybook.">
+  <Overview />
+</Specimen>
+
+## Where next
+
+<IndexList
+  label="Where next"
+  items={[
+    {
+      title: "Foundations",
+      sub: "Choose a mode, the type roles and the spacing.",
+      path: "?path=/docs/foundations-overview--docs",
+      icon: "layers",
+    },
+    {
+      title: "Components",
+      sub: "The component for the next piece of the page.",
+      path: "?path=/docs/components-overview--docs",
+      icon: "grid",
+    },
+    {
+      title: "Patterns",
+      sub: "How components work together, for example a collection.",
+      path: "?path=/docs/patterns-overview--docs",
+      icon: "flow",
+    },
+    {
+      title: "Principles",
+      sub: "The rules every component follows.",
+      path: "?path=/docs/introduction-principles--docs",
+      icon: "book",
+    },
+  ]}
+/>

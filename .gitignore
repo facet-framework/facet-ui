@@ -2,5 +2,10 @@ node_modules/
 dist/
 coverage/
 storybook-static/
-storybook-facet-static/
+.storybook/generated/
 *.tgz
+
+/visual-diffs/
+
+# Output of `pnpm conformance --json/--md`.
+/reports/

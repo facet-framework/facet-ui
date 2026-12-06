@@ -1,6 +1,7 @@
 packages:
   - "."
   - "examples/*"
+  - "packages/*"
 
 # Dependencies whose installation may run a build script.
 onlyBuiltDependencies:

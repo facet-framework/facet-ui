@@ -1,0 +1,230 @@
+/* The docs pages in FACET's typography: roles from the type scale, colours from the mode. The
+   components on a page measure their boxes as they do in an app. */
+.facet-docs *,
+.facet-docs *::before,
+.facet-docs *::after {
+  box-sizing: border-box;
+}
+
+.facet-docs :focus-visible {
+  outline: var(--t-focus-ring-width) solid var(--t-focus-ring);
+  outline-offset: var(--t-focus-ring-offset);
+}
+
+.facet-docs {
+  color: var(--t-fg-default);
+  font-family: var(--t-font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.facet-docs__h1 {
+  margin-block: 0 var(--t-space-lg);
+  color: var(--t-fg-default);
+}
+
+.facet-docs__h2 {
+  margin-block: var(--t-space-3xl) var(--t-space-md);
+  color: var(--t-fg-default);
+}
+
+.facet-docs__h3,
+.facet-docs__h4 {
+  margin-block: var(--t-space-2xl) var(--t-space-sm);
+  color: var(--t-fg-default);
+}
+
+.facet-docs__p,
+.facet-docs__list {
+  max-inline-size: 72ch;
+  margin-block: 0 var(--t-space-md);
+  color: var(--t-fg-secondary);
+}
+
+.facet-docs__list {
+  padding-inline-start: var(--t-space-lg);
+}
+
+.facet-docs__list > li + li {
+  margin-block-start: var(--t-space-xs);
+}
+
+.facet-docs__quote {
+  margin-block: 0 var(--t-space-md);
+  margin-inline: 0;
+  padding-inline-start: var(--t-space-md);
+  border-inline-start: var(--t-size-hairline) solid var(--t-border-strong);
+  color: var(--t-fg-secondary);
+}
+
+.facet-docs__link {
+  color: var(--t-intent-signal-text);
+  text-decoration: underline;
+  text-decoration-thickness: var(--t-size-hairline);
+  text-underline-offset: 0.2em;
+}
+
+.facet-docs__link:hover {
+  color: var(--t-fg-default);
+}
+
+.facet-docs__link:focus-visible {
+  outline: var(--t-focus-ring-width) solid var(--t-focus-ring);
+  outline-offset: var(--t-focus-ring-offset);
+}
+
+.facet-docs__rule {
+  margin-block: var(--t-space-2xl);
+  border: 0;
+  border-block-start: var(--t-size-hairline) solid var(--t-border-default);
+}
+
+/* The "Dark and light side by side" view: the story once per mode, each in its own app scope. */
+.facet-side-by-side {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-block-size: 100vh;
+}
+
+.facet-side-by-side__label {
+  display: block;
+  margin-block-end: var(--t-space-md);
+}
+
+/* The welcome page: the mark, the title and the package stand close together. */
+.facet-intro__head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--t-space-sm);
+  margin-block-end: var(--t-space-lg);
+}
+
+.facet-intro__head .facet-docs__h1,
+.facet-intro__package {
+  margin: 0;
+}
+
+.facet-intro__lead {
+  display: block;
+  max-inline-size: 60ch;
+  margin-block: 0 var(--t-space-2xl);
+}
+
+.facet-intro__ways {
+  margin-block: 0 var(--t-space-2xl);
+}
+
+.facet-intro__way {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--t-radius-panel);
+}
+
+.facet-intro__card {
+  box-sizing: border-box;
+  block-size: 100%;
+}
+
+.facet-intro__way:hover .facet-intro__card {
+  background: var(--t-bg-hover);
+}
+
+.facet-intro__way:focus-visible {
+  outline: var(--t-focus-ring-width) solid var(--t-focus-ring);
+  outline-offset: var(--t-focus-ring-offset);
+}
+
+/* Code samples on the docs pages. */
+.facet-code {
+  position: relative;
+  container-type: inline-size;
+  margin-block: 0 var(--t-space-2xl);
+  border-radius: var(--t-radius-panel);
+  background: var(--t-bg-sunken);
+  box-shadow: inset 0 0 0 var(--t-size-hairline) var(--t-border-default);
+}
+
+.facet-code__pre {
+  margin: 0;
+  padding: var(--t-space-lg);
+  padding-inline-end: var(--t-space-3xl);
+  overflow-x: auto;
+  color: var(--t-fg-default);
+  font-family: var(--t-font-mono);
+  font-size: var(--t-text-base-size);
+  line-height: var(--t-text-base-line);
+}
+
+.facet-code__copy {
+  position: absolute;
+  inset-block-start: var(--t-space-sm);
+  inset-inline-end: var(--t-space-sm);
+}
+
+/* On a narrow block the code scrolls sideways; the first line starts below the copy button. */
+@container (max-width: 480px) {
+  .facet-code__pre {
+    padding-block-start: var(--t-space-3xl);
+  }
+}
+
+/* The colours storybook-chrome.css gives Storybook's code blocks on the docs pages. */
+.facet-docs {
+  --facet-code-bg: var(--t-bg-sunken);
+  --facet-code-border: var(--t-border-default);
+  --facet-code-fg: var(--t-fg-default);
+  --facet-code-comment: var(--t-fg-muted);
+  --facet-code-punctuation: var(--t-fg-secondary);
+  --facet-code-keyword: var(--t-intent-signal-text);
+  --facet-code-string: var(--t-intent-ok-text);
+  --facet-code-function: var(--t-intent-plan-text);
+  --facet-code-number: var(--t-intent-warn-text);
+  --facet-code-attribute: var(--t-fg-secondary);
+}
+
+/* The headings Storybook's own blocks write on component pages, in the same roles. */
+.facet-docs .sbdocs-title {
+  font-size: var(--t-text-display-size);
+  font-weight: var(--t-font-weight-light);
+  line-height: var(--t-text-display-line);
+  color: var(--t-fg-default);
+}
+
+.facet-docs .sbdocs-subtitle {
+  font-size: var(--t-text-body-size);
+  font-weight: var(--t-font-weight-regular);
+  line-height: var(--t-text-body-line);
+  color: var(--t-fg-secondary);
+}
+
+.facet-docs .sbdocs-h2,
+.facet-docs .sbdocs-h3 {
+  font-size: var(--t-text-heading-size);
+  font-weight: var(--t-font-weight-regular);
+  line-height: var(--t-text-heading-line);
+  color: var(--t-fg-default);
+  border-block-end: 0;
+}
+
+/* A story fills the canvas itself: the frame around it pads the content, so Storybook's padded
+   layout must not add a ring of the page background around it. */
+body.sb-main-padded {
+  padding: 0 !important;
+}
+
+/* Inline code may break where a long span does not fit the line, so it never widens the page on
+   a phone; a name, such as a token, stays whole. */
+.facet-docs :not(pre) > code {
+  overflow-wrap: anywhere;
+}
+
+.facet-docs :not(pre) > code.facet-docs__name {
+  white-space: nowrap;
+}
+
+/* A table of contents with fewer than three entries says nothing the page does not; it is
+   hidden, and the page keeps its width. */
+aside:has(> nav > .toc-wrapper):not(:has(.toc-wrapper > .toc-list > .toc-list-item:nth-child(3))) {
+  display: none;
+}

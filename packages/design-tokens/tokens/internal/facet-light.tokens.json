@@ -1,0 +1,112 @@
+{
+  "bg": {
+    "ground-translucent": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": {
+          "$ref": "#/ref/color/slate/97/$value/components"
+        },
+        "alpha": 0.84,
+        "hex": {
+          "$ref": "#/ref/color/slate/97/$value/hex"
+        }
+      },
+      "$description": "Chrome over scrolling content, such as the sticky head bar; the page shows through."
+    },
+    "pressed": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": {
+          "$ref": "#/ref/color/slate/21/$value/components"
+        },
+        "alpha": 0.09,
+        "hex": {
+          "$ref": "#/ref/color/slate/21/$value/hex"
+        }
+      },
+      "$description": "Pressed row, item or quiet control, laid over its background."
+    },
+    "disabled": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": {
+          "$ref": "#/ref/color/slate/21/$value/components"
+        },
+        "alpha": 0.05,
+        "hex": {
+          "$ref": "#/ref/color/slate/21/$value/hex"
+        }
+      },
+      "$description": "Fill of a disabled control."
+    },
+    "inverse": {
+      "$type": "color",
+      "$value": "{ref.color.slate.22}",
+      "$description": "Inverse surface for tooltips and toasts: light in dark mode, dark in light mode."
+    },
+    "selection": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": {
+          "$ref": "#/ref/color/blue/60/$value/components"
+        },
+        "alpha": 0.24,
+        "hex": {
+          "$ref": "#/ref/color/blue/60/$value/hex"
+        }
+      },
+      "$description": "Text selection highlight."
+    },
+    "skeleton": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": {
+          "$ref": "#/ref/color/slate/21/$value/components"
+        },
+        "alpha": 0.06,
+        "hex": {
+          "$ref": "#/ref/color/slate/21/$value/hex"
+        }
+      },
+      "$description": "Loading placeholder."
+    },
+    "skeleton-highlight": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": {
+          "$ref": "#/ref/color/slate/21/$value/components"
+        },
+        "alpha": 0.1,
+        "hex": {
+          "$ref": "#/ref/color/slate/21/$value/hex"
+        }
+      },
+      "$description": "Highlight that sweeps across a loading placeholder."
+    }
+  },
+  "fg": {
+    "disabled": {
+      "$type": "color",
+      "$value": "{ref.color.slate.70}",
+      "$description": "Text and icons of a disabled control."
+    },
+    "inverse": {
+      "$type": "color",
+      "$value": "{ref.color.slate.97}",
+      "$description": "Text on the inverse surface."
+    }
+  },
+  "border": {
+    "disabled": {
+      "$type": "color",
+      "$value": "{ref.color.slate.86}",
+      "$description": "Outline of a disabled control."
+    }
+  }
+}

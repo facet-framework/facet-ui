@@ -21,12 +21,15 @@ export type View = { x: number; y: number; zoom: number };
 
 export const STORAGE_KEY = "facet-ui-example.sticky-board";
 
+// An opaque note colour: a quarter of a data colour on the raised surface, with fg-default text.
+const noteColor = (role: string) => `color-mix(in oklch, var(${role}) 24%, var(--t-bg-raised))`;
+
 export const colors: { value: NoteColor; label: string; color: string }[] = [
-  { value: "yellow", label: "Yellow", color: "#f7e08a" },
-  { value: "pink", label: "Pink", color: "#f4b6c8" },
-  { value: "blue", label: "Blue", color: "#b5d3f5" },
-  { value: "green", label: "Green", color: "#bfe3c4" },
-  { value: "violet", label: "Violet", color: "#d6c8f2" },
+  { value: "yellow", label: "Yellow", color: noteColor("--t-intent-warn") },
+  { value: "pink", label: "Pink", color: noteColor("--t-series-4") },
+  { value: "blue", label: "Blue", color: noteColor("--t-series-1") },
+  { value: "green", label: "Green", color: noteColor("--t-series-2") },
+  { value: "violet", label: "Violet", color: noteColor("--t-series-3") },
 ];
 
 export const colorOf = (c: NoteColor) => colors.find((x) => x.value === c)!.color;

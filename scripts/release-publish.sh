@@ -9,7 +9,11 @@ here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 version=$1 repo=$2 dist=$3
 sh "$here/release-assets-check.sh" "$version" "$dist"
 tag="v$version"
-tarball="facet-tools-ui-$version.tgz"
+. "$here/release-packages.sh"
+assets="checksums.txt"
+for package in $release_packages; do
+  assets="$assets facet-tools-$package-$version.tgz"
+done
 title="FACET UI $version"
 prerelease=false
 case "$version" in *-rc.*) prerelease=true ;; esac
@@ -25,9 +29,10 @@ if result=$(gh release view "$tag" --repo "$repo" --json isDraft,isImmutable,tag
       scratch=$(mktemp -d)
       trap 'rm -rf -- "$scratch"' EXIT
       trap 'exit 2' HUP INT TERM
-      gh release download "$tag" --repo "$repo" --dir "$scratch" --pattern "$tarball" --pattern checksums.txt
-      cmp -s "$dist/checksums.txt" "$scratch/checksums.txt" && cmp -s "$dist/$tarball" "$scratch/$tarball" ||
-        fail "$tag has different published assets"
+      release_download "$scratch"
+      for asset in $assets; do
+        cmp -s "$dist/$asset" "$scratch/$asset" || fail "$tag has different published assets"
+      done
       echo "release-publish: $tag already has these published assets"
       exit 0
       ;;
@@ -41,12 +46,16 @@ else
   esac
 fi
 
-gh release upload "$tag" "$dist/$tarball" "$dist/checksums.txt" --repo "$repo" --clobber
+set --
+for asset in $assets; do
+  set -- "$@" "$dist/$asset"
+done
+gh release upload "$tag" "$@" --repo "$repo" --clobber
 result=$(gh release view "$tag" --repo "$repo" --json isDraft,tagName,assets) ||
   fail "cannot verify uploaded assets for $tag"
-printf '%s\n' "$result" | jq -e --arg tag "$tag" --arg tarball "$tarball" '
+printf '%s\n' "$result" | jq -e --arg tag "$tag" --arg assets "$assets" '
   .isDraft == true and .tagName == $tag
-  and ([.assets[].name] | sort) == (["checksums.txt", $tarball] | sort)
+  and ([.assets[].name] | sort) == ($assets | split(" ") | sort)
 ' >/dev/null || fail "$tag does not contain exactly the expected assets"
 gh release edit "$tag" --repo "$repo" --prerelease="$prerelease" --title "$title" \
   --notes-file CHANGELOG.md --draft=false

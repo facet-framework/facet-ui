@@ -1,0 +1,119 @@
+{
+  "size": {
+    "bar-head": {
+      "$type": "dimension",
+      "$value": "{ref.size.64px}",
+      "$description": "Height of the head bar."
+    },
+    "bar-nav": {
+      "$type": "dimension",
+      "$value": "{ref.size.52px}",
+      "$description": "Height of the nav bar."
+    },
+    "bar-tab": {
+      "$type": "dimension",
+      "$value": "{ref.size.64px}",
+      "$description": "Height of the tab bar."
+    }
+  },
+  "focus": {
+    "ring-inset": {
+      "$type": "dimension",
+      "$value": "{ref.size.2px}",
+      "$description": "Depth at which the focus ring is drawn inside an item that sits flush in a container that clips it: rows, menu items, cells and bar items. The CSS negates it as the outline offset."
+    },
+    "ring-width-strong": {
+      "$type": "dimension",
+      "$value": "{ref.size.3px}",
+      "$description": "Stroke width of the focus ring when colours are forced."
+    }
+  },
+  "overlay": {
+    "depth-blur": {
+      "$type": "dimension",
+      "$value": "{ref.overlay.2-4px}",
+      "$description": "Blur applied to receding layers."
+    },
+    "depth-dim": {
+      "$type": "number",
+      "$value": "{ref.overlay.0-42}",
+      "$description": "Dim amount applied to receding layers."
+    }
+  },
+  "motion": {
+    "duration-loop": {
+      "$type": "duration",
+      "$value": "{ref.duration.1-4s}",
+      "$description": "Duration of one shimmer cycle."
+    },
+    "duration-pulse": {
+      "$type": "duration",
+      "$value": "{ref.duration.1-6s}",
+      "$description": "Duration of one pulse cycle."
+    },
+    "duration-ring": {
+      "$type": "duration",
+      "$value": "{ref.duration.1-2s}",
+      "$description": "Duration of one expanding confirmation ring."
+    },
+    "duration-spin": {
+      "$type": "duration",
+      "$value": "{ref.duration.0-8s}",
+      "$description": "Duration of one spinner turn."
+    },
+    "duration-toast": {
+      "$type": "duration",
+      "$value": "{ref.duration.8s}",
+      "$description": "Time a toast stays before it dismisses itself."
+    },
+    "stagger": {
+      "$type": "duration",
+      "$value": "{ref.duration.24ms}",
+      "$description": "Delay between neighbouring items in a staggered entrance."
+    },
+    "ease-in": {
+      "$type": "cubicBezier",
+      "$value": "{ref.easing.in}",
+      "$description": "In motion easing."
+    },
+    "scale-press": {
+      "$type": "number",
+      "$value": "{ref.scale.0-97}",
+      "$description": "Scale of a control while it is pressed."
+    }
+  },
+  "layer": {
+    "base": {
+      "$type": "number",
+      "$value": "{ref.layer.0}",
+      "$description": "Normal flow; content that does not stack."
+    },
+    "overlay": {
+      "$type": "number",
+      "$value": "{ref.layer.300}",
+      "$description": "The scrim behind a modal layer."
+    },
+    "tooltip": {
+      "$type": "number",
+      "$value": "{ref.layer.600}",
+      "$description": "Tooltips, above every other layer."
+    }
+  },
+  "text": {
+    "display-tracking": {
+      "$type": "number",
+      "$value": "{ref.tracking.minus-0-02}",
+      "$description": "Tracking for display text."
+    },
+    "heading-tracking": {
+      "$type": "number",
+      "$value": "{ref.tracking.minus-0-01}",
+      "$description": "Tracking for heading text."
+    },
+    "figure-tracking": {
+      "$type": "number",
+      "$value": "{ref.tracking.minus-0-045}",
+      "$description": "Tracking for figure text."
+    }
+  }
+}

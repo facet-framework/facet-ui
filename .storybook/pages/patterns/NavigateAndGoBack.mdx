@@ -1,0 +1,36 @@
+import { Canvas, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "../../../src/facet/patterns/NavigateAndGoBack.stories";
+import { PatternGuide } from "../../blocks/PatternGuide";
+
+<Meta of={Stories} />
+
+# Navigate and go back
+
+The reader moves deep into a product and needs to know where they are and how to get back.
+
+<Canvas of={Stories.Example} />
+
+<PatternGuide
+  solution={[
+    "`Breadcrumbs` shows the path to the current page; each step can open its siblings.",
+    "`HistoryNav` holds the back and forward buttons; `HistoryMenu` opens the pages visited, filterable.",
+    "The path says where the page is; the history says where the reader has been. Use both side by side and do not mix them.",
+  ]}
+  whenNot={[
+    "For a flat page with no history to return through; a plain link is enough.",
+    "For switching views of the same data; use `Tabs` or `Segment`.",
+  ]}
+  dos={[
+    "Make every step of the path a link except the last.",
+    "Keep back and forward in the same place on every page.",
+  ]}
+  donts={[
+    "Do not use breadcrumbs for moving between sibling pages; use `AreaBar`.",
+    "Do not rebuild the browser's history.",
+  ]}
+  keyboard={[
+    "Tab reaches back, forward, the history menu and each link of the path in reading order.",
+    "In the history menu, the arrow keys move between entries and Enter opens one.",
+  ]}
+  components={["Breadcrumbs", "HistoryNav", "HistoryMenu"]}
+/>

@@ -3,7 +3,8 @@ import BarWithLogic from ".";
 import Text from "../Text";
 
 const meta: Meta<typeof BarWithLogic> = {
-  title: "Atoms/Bar",
+  title: "Deprecated/Bar",
+  tags: ["deprecated"],
   component: BarWithLogic,
   parameters: {
     docs: {
